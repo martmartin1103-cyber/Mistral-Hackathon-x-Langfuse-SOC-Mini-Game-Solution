@@ -1,0 +1,25 @@
+# Astreinte de nuit
+
+Mini-jeu mobile du projet **Six hours ahead** : un agent d'astreinte SOC qui prévoit l'escalade des attaques SSH 6 h à l'avance (Mistral Large 4, Timestral, ClickHouse, Langfuse).
+
+Tu es d'astreinte de 23:00 à 06:00. Coupe les bots qui vont grossir, laisse passer le bruit, ne touche jamais un humain. Trois niveaux éclair, puis le botnet du Baron Brute-Force.
+
+**Jouer :** https://claude.ai/artifact/DNCktJafZ9zdivhWrqy55A
+
+- Un seul fichier `index.html`, sans dépendance : canvas 2D, pixel art généré, sons synthétisés en WebAudio.
+- Jouable au doigt sur téléphone et à la souris.
+- Les 4 briques de la solution sont des bonus en jeu, et le bouton « Six hours ahead » active le pilote auto.
+- Fin de partie : dashboard façon Langfuse / ClickHouse, succès, partage LinkedIn.
+
+Pour le lancer en local, ouvre `index.html` dans un navigateur.
+
+## Crédits
+
+Conception et game design : [Martin Alquier](https://www.linkedin.com/in/martin-alquier).
+Équipe Six hours ahead : Aroua Biri, Julien Nicolas, Gabriel Concordel, Stephan Lagerwaard, Martin Alquier, Alexis Gaucher.
+
+Projet du hackathon : https://github.com/nicolaj0/ahead-of-time-hack
+
+## Licence
+
+GPL v3, voir [LICENSE](LICENSE).
