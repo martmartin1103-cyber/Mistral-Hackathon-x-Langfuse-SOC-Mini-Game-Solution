@@ -160,7 +160,7 @@ blockquote{margin:16px 0 0;padding:0;font:700 17px/1.4 Sora,sans-serif;text-wrap
 .rpick button[aria-pressed=true],.tpick button[aria-pressed=true]{animation:selp .35s cubic-bezier(.2,1.8,.4,1)}@keyframes selp{50%{transform:scale(1.07)}}
 .vote:not(.done){animation:wpop .5s cubic-bezier(.2,1.5,.4,1) both,vglow 1.6s ease-in-out infinite alternate}@keyframes vglow{to{box-shadow:0 0 22px #6aa3ff55}}
 .rpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}.rpick button{background:#1b1b1b;border:2px solid #3a3a3a;border-radius:14px;color:#fff;font:700 14px Sora,sans-serif;padding:10px;cursor:pointer;text-align:left;line-height:1.25}.rpick button[aria-pressed=true]{border-color:var(--o2);background:#2a1a12;box-shadow:0 0 0 3px #ff820533}.rpick.shake,.ppick.shake{animation:shk .4s}
-.ppick{margin:6px 0 10px}.ppick select,.vrow select{width:100%;box-sizing:border-box;background:#0f0f0f;border:2px solid var(--o2);border-radius:12px;color:#fff;font:700 16px Sora,sans-serif;padding:12px 10px}
+.ppick{margin:6px 0 10px}.ppick select{cursor:pointer}.ppick select:focus{outline:none;box-shadow:0 0 0 3px #ff820544}.ppick.shake{animation:shk .4s}.ppick select,.vrow select{width:100%;box-sizing:border-box;background:#0f0f0f;border:2px solid var(--o2);border-radius:12px;color:#fff;font:700 16px Sora,sans-serif;padding:12px 10px}
 .vote{background:linear-gradient(135deg,#12203a,#141018);border:1px solid #6aa3ff66;border-radius:14px;padding:10px 12px;margin:0 0 8px;text-align:center;animation:wpop .5s cubic-bezier(.2,1.5,.4,1) both}.vote .vq{margin:0 0 8px;font:800 15px Sora,sans-serif}.vrow{display:flex;gap:8px}.vrow select{flex:1;min-width:0;border-color:#6aa3ff}.vrow .btn{width:auto;margin:0;padding:10px 16px;flex:none}.vote .vs{margin:6px 0 0;font-size:12px;color:var(--mut)}.vote.done{border-color:#4fbf6a88}
 .tm{display:inline-grid;place-items:center;width:18px;height:18px;margin:0 6px 0 0!important;vertical-align:-3px}.tm svg{width:18px;height:18px}.tm .eg{width:18px;height:18px;font-size:11px}
 .hhi{min-height:1.4em;margin:8px 0 0;font-size:15px}.hhi b{color:var(--o3)}.hdice{display:block;margin:12px auto 0;font-size:13px;color:var(--mut)}
@@ -439,18 +439,17 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
  <div class="card">
   <p class="kick" data-en="Six hours ahead · the mini-game">Six hours ahead · le mini-jeu</p>
   <h1 data-en="Welcome on call">Bienvenue d’astreinte</h1>
-  <p class="mut" data-en="Before your shift starts: your language and your name. The characters will call you by it, and it’s shown on the live leaderboard during our pitch.">Avant ta prise de poste : ta langue et ton nom. Les personnages t’appelleront ainsi, et il s’affiche au classement en direct pendant notre présentation.</p>
+  <p class="mut" data-en="Before your shift starts: your language, your team and your name. The characters will call you by it, and it’s shown on the live leaderboard during our pitch.">Avant ta prise de poste : ta langue, ton équipe et ton nom. Les personnages t’appelleront ainsi, et il s’affiche au classement en direct pendant notre présentation.</p>
   <label data-en="Language">Langue</label>
   <div class="lpick"><button id="hfr" aria-pressed="true">🇫🇷 Français</button><button id="hen" aria-pressed="false">🇬🇧 English</button></div>
-  <label for="hname" data-en="Your first and last name">Ton prénom et nom</label>
-  <div class="nrow"><input id="hname" maxlength="28" autocomplete="name" autocapitalize="words" enterkeyhint="go" placeholder="Prénom Nom"></div>
-  <p class="hhi" id="hhi" aria-live="polite"></p>
-  <label data-en="You are…">Tu es…</label>
-  <div class="rpick" id="rpick"><button data-r="team" data-en="🧑‍💻 In a project team">🧑‍💻 Dans une équipe projet</button><button data-r="jury" data-en="⚖️ Jury">⚖️ Jury</button><button data-r="staff" data-en="🤝 Sponsor · organiser · staff">🤝 Sponsor · orga · staff</button><button data-r="visitor" data-en="🙋 No team">🙋 Sans équipe</button></div>
-  <div class="ppick" id="ppick" hidden><select id="hproj" aria-label="Projet"></select></div>
   <label data-en="Your side in the partner challenge">Ton camp pour le défi des partenaires</label>
   <div class="tpick" id="tpick"><button data-t="mistral"><svg><use href="#i-mi"/></svg>Mistral AI</button><button data-t="clickhouse"><svg><use href="#i-ch"/></svg>ClickHouse</button><button data-t="langfuse"><svg><use href="#i-lf"/></svg>Langfuse</button><button data-t="eugenia"><span class="eg">E</span>Eugenia School</button></div>
   <p class="tsub" data-en="Your points count for your team in the live team challenge.">Tes points comptent pour ton équipe dans le défi en direct.</p>
+  <label for="hproj" data-en="Your team at the hackathon">Ton équipe au hackathon</label>
+  <div class="ppick" id="ppick"><select id="hproj" aria-label="Équipe"></select></div>
+  <label for="hname" data-en="Your first and last name">Ton prénom et nom</label>
+  <div class="nrow"><input id="hname" maxlength="28" autocomplete="name" autocapitalize="words" enterkeyhint="go" placeholder="Prénom Nom"></div>
+  <p class="hhi" id="hhi" aria-live="polite"></p>
   <div class="chips2" id="hchips" hidden></div>
   <button class="eli5b" id="eb0" data-en="🤔 Not a techie? Simple explanation">🤔 Pas du métier ? Explication simple</button>
   <p class="hmsg" id="hmsg"></p>
@@ -1041,7 +1040,10 @@ function pop(el,n=18,emo,pw=1){if(!el||!el.getBoundingClientRect)return;const b=
  if(emo){e.textContent=emo[i%emo.length];e.className='em'}else e.style.background=FXC[i%FXC.length];fx.appendChild(e);
  e.animate([{transform:`translate(${x0}px,${y0}px) scale(.3)`,opacity:1},{transform:`translate(${x0+dx}px,${y0+dy}px) scale(1) rotate(${r}deg)`,opacity:1,offset:.45},{transform:`translate(${x0+dx*1.2}px,${y0+dy+220}px) scale(.7) rotate(${r*2}deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>e.remove()}}
 const optTxt=p=>esc(p[1])+(p[2]?` · ${L('équipe','team')} n°${p[2]}`:''),myProj=()=>ROLE_==='team'&&PROJ_||null,projName=id=>(PROJS.find(p=>p[0]===id)||[0,id])[1];
-function fillProj(){const s=$('hproj');if(!s)return;const v=s.value||PROJ_;s.innerHTML=`<option value="">${L('— Choisis ton projet —','— Pick your project —')}</option>`+PROJS.map(p=>`<option value="${esc(p[0])}">${optTxt(p)}</option>`).join('');if(PROJS.some(p=>p[0]===v))s.value=v}
+const ROLES=[['jury',L('⚖️ Jury','⚖️ Jury')],['staff',L('🤝 Sponsor · organisation · staff','🤝 Sponsor · organiser · staff')],['visitor',L('🙋 Je n’ai pas d’équipe','🙋 I have no team')]];
+const teamVal=()=>ROLE_==='team'?(PROJ_?'p:'+PROJ_:''):ROLE_?'r:'+ROLE_:'';
+function fillProj(){const s=$('hproj');if(!s)return;const v=s.value||teamVal();s.innerHTML=`<option value="">${L('— Choisis ton équipe —','— Pick your team —')}</option><optgroup label="${L('Équipes du hackathon','Hackathon teams')}">`+PROJS.map(p=>`<option value="p:${esc(p[0])}">${optTxt(p)}</option>`).join('')+`</optgroup><optgroup label="${L('Pas dans une équipe projet','Not in a project team')}">`+ROLES.map(r=>`<option value="r:${r[0]}">${r[1]}</option>`).join('')+'</optgroup>';if([...s.options].some(o=>o.value===v))s.value=v}
+function readTeam(){const v=$('hproj').value;if(v.startsWith('p:')){ROLE_='team';PROJ_=v.slice(2)}else if(v.startsWith('r:')){ROLE_=v.slice(2);PROJ_=''}else{ROLE_='';PROJ_=''}}
 sbf('/projects?select=id,name,pitch&order=sort.asc,name.asc').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){PROJS=j.map(p=>[p.id,p.name,((p.pitch||'').match(/n°\s*(\d+)/)||[])[1]||'']);fillProj()}}).catch(()=>{});
 function fillVote(){const box=$('vote'),opts=PROJS.filter(p=>p[0]!==myProj());box.classList.remove('done');$('vgo').disabled=false;$('vsel').disabled=false;
  if(VOTED||!PSEUDO||!opts.length){box.hidden=true;return}box.hidden=false;
@@ -1190,7 +1192,7 @@ $('lgd').innerHTML=[['solo',L('sans aide','no help'),L('aucun outil','no tools')
 const fillNm=()=>document.querySelectorAll('.nm').forEach(e=>e.textContent=NAME());fillNm();
 $('hfr').setAttribute('aria-pressed',!EN);$('hen').setAttribute('aria-pressed',EN);$('hname').value=PSEUDO;
 $('hfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('hen').addEventListener('click',()=>{if(!EN)setLang('en')});
-const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');const nope=(id,m)=>{$('hmsg').textContent=m;$(id).classList.remove('shake');void $(id).offsetWidth;$(id).classList.add('shake')};if(!ROLE_)return nope('rpick',L('Dis-nous qui tu es.','Tell us who you are.'));PROJ_=$('hproj').value;if(ROLE_==='team'&&!PROJ_)return nope('ppick',L('Choisis ton projet dans la liste.','Pick your project from the list.'));if(!TEAM_){$('hmsg').textContent=L('Choisis ton équipe.','Pick your team.');$('tpick').classList.remove('shake');void $('tpick').offsetWidth;$('tpick').classList.add('shake');return}if(!PRX.test(n)){$('hmsg').textContent=L('Entre ton prénom et ton nom (2 à 28 caractères).','Enter your first and last name (2 to 28 characters).');$('hname').focus();return}
+const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');const nope=(id,m)=>{$('hmsg').textContent=m;$(id).classList.remove('shake');void $(id).offsetWidth;$(id).classList.add('shake')};if(!TEAM_){$('hmsg').textContent=L('Choisis ton équipe.','Pick your team.');$('tpick').classList.remove('shake');void $('tpick').offsetWidth;$('tpick').classList.add('shake');return}readTeam();if(!ROLE_)return nope('ppick',L('Choisis ton équipe dans la liste.','Pick your team from the list.'));if(!PRX.test(n)){$('hmsg').textContent=L('Entre ton prénom et ton nom (2 à 28 caractères).','Enter your first and last name (2 to 28 characters).');$('hname').focus();return}
  PSEUDO=n;try{localStorage.setItem('astreinte-team',TEAM_);localStorage.setItem('astreinte-role',ROLE_);localStorage.setItem('astreinte-proj',PROJ_);sessionStorage.setItem('astreinte-seen','1');localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);pop($('hgo'),36,null,1.2);fillNm();loadTop3();show('start');go(0)};
 const chips=()=>{$('hchips').innerHTML=Array.from({length:3},()=>funny()).map(n=>`<button type="button">${esc(n)}</button>`).join('')};
 $('hchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('hname').value=b.textContent;$('hmsg').textContent='';A.unlock();A.ding(1.2);buzz(HP.tap)});
@@ -1198,9 +1200,8 @@ let TEAM_='';try{TEAM_=localStorage.getItem('astreinte-team')||''}catch(e){}
 const TEAMS={mistral:['Mistral AI','#FA500F','i-mi'],clickhouse:['ClickHouse','#FAFF69','i-ch'],langfuse:['Langfuse','#EDEDED','i-lf'],eugenia:['Eugenia School','#a78bfa','']};
 const teamTag=t=>TEAMS[t]?`<i class="tm" style="--c:${TEAMS[t][1]}" title="${TEAMS[t][0]}">${TEAMS[t][2]?`<svg><use href="#${TEAMS[t][2]}"/></svg>`:'<span class="eg">E</span>'}</i>`:'';
 const tpk=()=>document.querySelectorAll('#tpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===TEAM_));tpk();
-const rpk=()=>{document.querySelectorAll('#rpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===ROLE_));$('ppick').hidden=ROLE_!=='team'};rpk();fillProj();
-$('rpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ROLE_=b.dataset.r;rpk();pop(b,10,null,.6);$('hmsg').textContent='';A.unlock();A.ding(1.15);buzz(HP.tap);if(ROLE_==='team'&&!$('hproj').value)setTimeout(()=>$('hproj').focus(),60)});
-$('hproj').addEventListener('change',()=>{PROJ_=$('hproj').value;$('hmsg').textContent=''});
+fillProj();
+$('hproj').addEventListener('change',()=>{readTeam();$('hmsg').textContent='';if(ROLE_){pop($('hproj'),12,null,.7);A.unlock();A.ding(1.15);buzz(HP.tap)}});
 $('tpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TEAM_=b.dataset.t;tpk();pop(b,10,null,.6);$('hmsg').textContent='';A.unlock();A.ding(1.1);buzz(HP.tap)});
 const hhi=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');$('hhi').innerHTML=n.length>=2?(PSEUDO&&n===PSEUDO?L(`Re-bonjour <b>${esc(n)}</b> 👋 C’est bien toi ? Sinon, tape ton nom.`,`Welcome back <b>${esc(n)}</b> 👋 Is that you? If not, type your name.`):L(`Bonjour <b>${esc(n)}</b> 👋 prêt·e pour ta nuit d’astreinte ?`,`Hi <b>${esc(n)}</b> 👋 ready for your night shift?`)):'';try{sessionStorage.setItem('astreinte-draft',$('hname').value)}catch(e){}};
 $('hname').addEventListener('input',()=>{$('hmsg').textContent='';hhi()});
