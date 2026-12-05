@@ -4,7 +4,8 @@ Mini-jeu mobile du projet **Six hours ahead** : un agent d'astreinte SOC qui pr�
 
 Tu es d'astreinte de 23:00 à 06:00. Coupe les bots qui vont grossir, laisse passer le bruit, ne touche jamais un humain. Trois niveaux éclair, puis le botnet du Baron Brute-Force.
 
-**Jouer :** https://claude.ai/artifact/DNCktJafZ9zdivhWrqy55A
+**Jouer :** https://martmartin1103-cyber.github.io/Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution/
+(aussi sur https://claude.ai/artifact/DNCktJafZ9zdivhWrqy55A)
 
 - Un seul fichier `index.html`, sans dépendance : canvas 2D, pixel art généré, sons synthétisés en WebAudio.
 - Jouable au doigt sur téléphone et à la souris.
