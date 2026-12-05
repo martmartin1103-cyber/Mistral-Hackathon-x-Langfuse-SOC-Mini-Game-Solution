@@ -155,6 +155,9 @@ blockquote{margin:16px 0 0;padding:0;font:700 17px/1.4 Sora,sans-serif;text-wrap
 .tpick.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .eg{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#a78bfa;color:#1a1033;font:800 15px Sora,sans-serif;flex:none}
 .tsub{font-size:12px;color:var(--mut);margin:2px 0 0}
+.rpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}.rpick button{background:#1b1b1b;border:2px solid #3a3a3a;border-radius:14px;color:#fff;font:700 14px Sora,sans-serif;padding:10px;cursor:pointer;text-align:left;line-height:1.25}.rpick button[aria-pressed=true]{border-color:var(--o2);background:#2a1a12;box-shadow:0 0 0 3px #ff820533}.rpick.shake,.ppick.shake{animation:shk .4s}
+.ppick{margin:6px 0 10px}.ppick select,.vrow select{width:100%;box-sizing:border-box;background:#0f0f0f;border:2px solid var(--o2);border-radius:12px;color:#fff;font:700 16px Sora,sans-serif;padding:12px 10px}
+.vote{background:linear-gradient(135deg,#12203a,#141018);border:1px solid #6aa3ff66;border-radius:14px;padding:10px 12px;margin:0 0 8px;text-align:center;animation:wpop .5s cubic-bezier(.2,1.5,.4,1) both}.vote .vq{margin:0 0 8px;font:800 15px Sora,sans-serif}.vrow{display:flex;gap:8px}.vrow select{flex:1;min-width:0;border-color:#6aa3ff}.vrow .btn{width:auto;margin:0;padding:10px 16px;flex:none}.vote .vs{margin:6px 0 0;font-size:12px;color:var(--mut)}.vote.done{border-color:#4fbf6a88}
 .tm{display:inline-grid;place-items:center;width:18px;height:18px;margin:0 6px 0 0!important;vertical-align:-3px}.tm svg{width:18px;height:18px}.tm .eg{width:18px;height:18px;font-size:11px}
 .hhi{min-height:1.4em;margin:8px 0 0;font-size:15px}.hhi b{color:var(--o3)}.hdice{display:block;margin:12px auto 0;font-size:13px;color:var(--mut)}
 .lotto .lk2{margin:0;font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
@@ -437,7 +440,10 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <label for="hname" data-en="Your first and last name">Ton prénom et nom</label>
   <div class="nrow"><input id="hname" maxlength="28" autocomplete="name" autocapitalize="words" enterkeyhint="go" placeholder="Prénom Nom"></div>
   <p class="hhi" id="hhi" aria-live="polite"></p>
-  <label data-en="Your team">Ton équipe</label>
+  <label data-en="You are…">Tu es…</label>
+  <div class="rpick" id="rpick"><button data-r="team" data-en="🧑‍💻 In a project team">🧑‍💻 Dans une équipe projet</button><button data-r="jury" data-en="⚖️ Jury">⚖️ Jury</button><button data-r="staff" data-en="🤝 Sponsor · organiser · staff">🤝 Sponsor · orga · staff</button><button data-r="visitor" data-en="🙋 No team">🙋 Sans équipe</button></div>
+  <div class="ppick" id="ppick" hidden><select id="hproj" aria-label="Projet"></select></div>
+  <label data-en="Your side in the partner challenge">Ton camp pour le défi des partenaires</label>
   <div class="tpick" id="tpick"><button data-t="mistral"><svg><use href="#i-mi"/></svg>Mistral AI</button><button data-t="clickhouse"><svg><use href="#i-ch"/></svg>ClickHouse</button><button data-t="langfuse"><svg><use href="#i-lf"/></svg>Langfuse</button><button data-t="eugenia"><span class="eg">E</span>Eugenia School</button></div>
   <p class="tsub" data-en="Your points count for your team in the live team challenge.">Tes points comptent pour ton équipe dans le défi en direct.</p>
   <div class="chips2" id="hchips" hidden></div>
@@ -581,6 +587,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
  <div class="card rkcard">
   <p class="kick" data-en="Your ranking">Ton classement</p>
   <div class="rhead"><div class="rpos" id="rpos">…</div><div class="rwho"><b id="rname"></b><span id="rsc"></span><small id="rof"></small></div></div>
+  <div class="vote" id="vote" hidden><p class="vq" data-en="🗳️ Vote for your favourite hackathon project">🗳️ Vote pour ton projet préféré du hackathon</p><div class="vrow"><select id="vsel" aria-label="Projet"></select><button class="btn" id="vgo" data-en="Vote">Voter</button></div><p class="vs" id="vs"></p></div>
   <div class="fb" id="fb" hidden><p class="fbq" id="fbq"></p><div class="fbf" id="fbf" role="radiogroup"></div><p class="fbs" id="fbs"></p></div>
   <p class="rlvl" id="rlvl"></p>
   <p class="rnext" id="rnext"></p>
@@ -934,7 +941,7 @@ $('fbf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  sbf('/feedback',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,team:TEAM_||null,lang:LANG,q,v})}).catch(()=>{});
  setTimeout(()=>{$('fbf').classList.remove('lock');if(FBQ.every(x=>fbDone[x[0]])){$('fb').classList.add('done');$('fbq').innerHTML=L('Merci pour ton avis ! 🔥','Thanks for your feedback! 🔥');$('fbf').innerHTML='';$('fbs').textContent='';setTimeout(()=>{$('fb').hidden=true},1800)}else fbShow()},700)});
 function openRank(from){rkFrom=from;show('rankv');A.click();$('rname').textContent=NAME();$('rpos').textContent='…';$('rpos').className='rpos';$('rof').textContent=L('Calcul de ta position…','Working out your position…');$('rlvl').innerHTML='';$('rnext').innerHTML='';$('rlist').innerHTML='';$('rmsg').textContent='';
- $('ragt').textContent=L('🔁 Rejouer','🔁 Play again')+(bonusLife?' · +1 ☕':'');$('ragsub').textContent=L('Nouvelle nuit, nouvelle roue bonus','New night, new bonus wheel');$('rankv').querySelector('.card').classList.remove('spot');clearTimeout(spotT);fbShow();$('rli').href=$('li').href;
+ $('ragt').textContent=L('🔁 Rejouer','🔁 Play again')+(bonusLife?' · +1 ☕':'');$('ragsub').textContent=L('Nouvelle nuit, nouvelle roue bonus','New night, new bonus wheel');$('rankv').querySelector('.card').classList.remove('spot');clearTimeout(spotT);fbShow();fillVote();$('rli').href=$('li').href;
  const to=S.score,t0=performance.now();const cu=n=>{const q=Math.min(1,(n-t0)/900);$('rsc').textContent=fmt(from+(to-from)*(1-Math.pow(1-q,3)))+' pts';if(q<1&&!$('rankv').hidden)requestAnimationFrame(cu);else $('rsc').textContent=fmt(to)+' pts'};requestAnimationFrame(cu)}
 async function fillRank(){let rows=[],err=0;try{const r=await sbf('/leaderboard?select=name,score,mode,win,auto,badges,nb,team&order=score.desc,nb.desc,created_at.asc&limit=1000');if(!r.ok)throw 0;rows=await r.json()}catch(e){err=1}
  const key=(PSEUDO||'').toLowerCase();let me=rows.find(r=>r.name.toLowerCase()===key);
@@ -1011,7 +1018,7 @@ function techEnd(){clearTimeout(tAuto);$('tcard').classList.add('out');setTimeou
 $('ttok').addEventListener('pointerdown',e=>{e.preventDefault();techCut()});$('ttok').addEventListener('click',techCut);
 $('tgo').addEventListener('click',()=>{clearTimeout(tAuto);A.click();techStep()});
 let bonusLife=0;
-function start(lv){lv=typeof lv==='number'?lv:0;clearInterval(rvI);clearTimeout(rvT);$('rvl').hidden=true;if(!$('wheel').hidden&&wState<3){clearTimeout(wAuto);if(wState===2){wheelClose()}else{wState=3;$('wheel').hidden=true;lbSubmit()}}const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG,team:TEAM_||null})}).catch(()=>{})}catch(e){}
+function start(lv){lv=typeof lv==='number'?lv:0;clearInterval(rvI);clearTimeout(rvT);$('rvl').hidden=true;if(!$('wheel').hidden&&wState<3){clearTimeout(wAuto);if(wState===2){wheelClose()}else{wState=3;$('wheel').hidden=true;lbSubmit()}}const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG,team:TEAM_||null,role:ROLE_||null,project:myProj()})}).catch(()=>{})}catch(e){}
  A.unlock();A.click();objs=[];bits=[];parts=[];txts=[];bans=[];rings=[];streaks=[];paused=false;
  const tut=lv===0&&!tutDone?[[.15,'th',L('Coupe : ça va grossir !','Slash: it will grow!'),.5],[1.1,'no',L('Bruit : laisse passer','Noise: let it go'),.32],[2.1,'lg',L('Humain : ne touche pas','Human: don’t touch'),.68]]:[];if(tut.length)tutDone=true;
  bonusLife=0;const T00={...T};S={T00,n0:nOn(),bl,runB:new Set(),on:true,lvl:lv,startLvl:lv,phase:'play',lt:0,bt:0,ct:0,next:1,tut,score:0,lives:(T.lf?4:3)+bonusLife,maxL:(T.lf?4:3)+bonusLife,xp:0,hit:0,total:0,fa:0,legit:0,slow:0,xray:0,ap:0,flash:0,first:lv===0,stroke:0,maxCombo:0,approved:0,dead:-1,tail:0,plan:[],tk:-1,cause:'',streak:0,mult:1,disp:0,auto:false,autoCd:0,autoN:0,autoT:0,el:0,log:[],tl:[],bossHits:0,n:0,hFa:0,hHu:0,lbRank:'',newB:[],lvErr:0,best:best(),rec:0,wflash:0};
@@ -1022,6 +1029,21 @@ function postText(){const play=GAME+(EN?'?lang=en':''),win=S.cause==='win',rk=S.
  :`🌙 ${win?'J’ai survécu à l’astreinte SOC de nuit et démantelé le botnet':'J’ai tenté de survivre à l’astreinte SOC de nuit… et atteint '+(S.lvl>2?'le boss':'le niveau '+(S.lvl+1))} dans « Astreinte de nuit » : ${fmt(S.score)} pts${rk}, rang ${rn}.${S.rescued?' Puis l’agent Six hours ahead a fini la nuit pour moi.':''}\n\nTu crois faire mieux ? 1 minute, directement sur ton téléphone 👉 ${play}\n\nLe jeu met en scène Six hours ahead, notre agent d’astreinte SOC du hackathon Ahead of Time : Mistral Large 4 + Timestral + ClickHouse + Langfuse prévoient quelles attaques SSH vont s’aggraver dans les 6 h. −85 % de fausses alertes, et un humain valide toujours.\n\nJeu conçu par Martin Alquier (${MARTIN_LI}) avec ${team}.\nCode : ${REPO}\n\n#Mistral #ClickHouse #Langfuse #Cybersécurité #Hackathon #GameDesign`}
 const setLi=()=>$('li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(postText());
 const sbf=(q,o={})=>fetch(SB+q,{...o,headers:{apikey:SBK,'Content-Type':'application/json',...(o.headers||{})}});
+let ROLE_='',PROJ_='',VOTED='';try{ROLE_=localStorage.getItem('astreinte-role')||'';PROJ_=localStorage.getItem('astreinte-proj')||'';VOTED=localStorage.getItem('astreinte-vote')||''}catch(e){}
+let PROJS=[['six-hours-ahead','Six hours ahead']];
+const myProj=()=>ROLE_==='team'&&PROJ_||null,projName=id=>(PROJS.find(p=>p[0]===id)||[0,id])[1];
+function fillProj(){const s=$('hproj');if(!s)return;const v=s.value||PROJ_;s.innerHTML=`<option value="">${L('— Choisis ton projet —','— Pick your project —')}</option>`+PROJS.map(p=>`<option value="${esc(p[0])}">${esc(p[1])}</option>`).join('');if(PROJS.some(p=>p[0]===v))s.value=v}
+sbf('/projects?select=id,name&order=sort.asc,name.asc').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){PROJS=j.map(p=>[p.id,p.name]);fillProj()}}).catch(()=>{});
+function fillVote(){const box=$('vote'),opts=PROJS.filter(p=>p[0]!==myProj());box.classList.remove('done');$('vgo').disabled=false;$('vsel').disabled=false;
+ if(VOTED||!PSEUDO||!opts.length){box.hidden=true;return}box.hidden=false;
+ $('vsel').innerHTML=`<option value="">${L('— Choisis un projet —','— Pick a project —')}</option>`+opts.map(p=>`<option value="${esc(p[0])}">${esc(p[1])}</option>`).join('');
+ $('vs').textContent=myProj()?L(`Pas de vote pour ta propre équipe (${projName(myProj())}) 😉 · 1 vote par personne`,`No voting for your own team (${projName(myProj())}) 😉 · 1 vote per person`):L('1 vote par personne · résultat annoncé en direct au jury','1 vote per person · result revealed live to the jury')}
+$('vgo').addEventListener('click',async()=>{const v=$('vsel').value;if(!v){$('vs').textContent=L('Choisis d’abord un projet dans la liste.','Pick a project from the list first.');$('vsel').focus();return}
+ if(v===myProj())return;$('vgo').disabled=true;A.click();
+ let ok=0,dup=0;try{const r=await sbf('/votes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO,role:ROLE_||null,project:myProj(),vote_for:v})});ok=r.ok;dup=r.status===409}catch(e){}
+ if(ok||dup){VOTED=v;try{localStorage.setItem('astreinte-vote',v)}catch(e){}$('vote').classList.add('done');$('vsel').disabled=true;
+  $('vs').innerHTML=ok?L(`✅ Merci ! Ton vote pour <b>${esc(projName(v))}</b> est enregistré.`,`✅ Thanks! Your vote for <b>${esc(projName(v))}</b> is in.`):L('Tu as déjà voté avec ce nom ✅','You already voted with this name ✅');if(ok){A.combo(3);buzz(HP.tap)}}
+ else{$('vgo').disabled=false;$('vs').textContent=L('Vote non envoyé, réessaie.','Vote not sent, try again.')}});
 let lbSent=false;
 async function lbTop(n,solo){const r=await sbf(`/leaderboard?select=name,score,mode,win,auto,badges,nb,team${solo?'&auto=eq.false':''}&order=score.desc,nb.desc,created_at.asc&limit=${n}`);if(!r.ok)throw new Error(r.status);return r.json()}
 const lbRows=rows=>rows.length?rows.map(lbRow).join(''):`<li><b></b><span>${L('Personne encore. Sois le premier !','Nobody yet. Be the first!')}</span><b></b></li>`;
@@ -1040,7 +1062,7 @@ async function lbRefresh(){try{const [rows,me,all]=await Promise.all([lbTop(5),l
 async function lbSubmit(){if(!PSEUDO){$('lbmsg').innerHTML=L('<button class="lk" id="lbpick">Choisis un pseudo</button> pour entrer au classement.','<button class="lk" id="lbpick">Pick a nickname</button> to enter the leaderboard.');$('lbpick').onclick=()=>show('hello');return lbRefresh()}
  if(S.score<=0){$('lbmsg').textContent=L('0 pt cette fois : marque des points pour entrer au classement.','0 pts this time: score some points to enter the leaderboard.');return lbRefresh()}
  $('lbmsg').textContent=L('Envoi de ton score…','Sending your score…');
- try{const r=await sbf('/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO,score:Math.min(15000,Math.round(S.score)),mode:nOn(),win:S.cause==='win',auto:S.real?S.real.auto:!!S.autoN,lang:LANG,team:TEAM_||null,badges:[...BAD].filter(id=>BADGES.some(b=>b[0]===id))})});
+ try{const r=await sbf('/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO,score:Math.min(15000,Math.round(S.score)),mode:nOn(),win:S.cause==='win',auto:S.real?S.real.auto:!!S.autoN,lang:LANG,team:TEAM_||null,role:ROLE_||null,project:myProj(),badges:[...BAD].filter(id=>BADGES.some(b=>b[0]===id))})});
   if(!r.ok)throw new Error(r.status);lbSent=true;await lbRefresh();loadTop3()}
  catch(e){$('lbmsg').textContent=e instanceof TypeError?LBERR():L('Score non envoyé (deux parties trop rapprochées ?). Il comptera à la prochaine.','Score not sent (two games too close together?). The next one will count.');lbRefresh()}}
 let lbSolo=false;function podium(){const real=(TOP||[]).slice(0,3).map(r=>({name:r.name,score:r.score,nb:r.nb}));const fill=BENCH.filter(b=>!b.agent).slice().reverse().map(b=>({name:b.name,score:b.score,bench:1,role:b.role}));
@@ -1159,14 +1181,17 @@ $('lgd').innerHTML=[['solo',L('sans aide','no help'),L('aucun outil','no tools')
 const fillNm=()=>document.querySelectorAll('.nm').forEach(e=>e.textContent=NAME());fillNm();
 $('hfr').setAttribute('aria-pressed',!EN);$('hen').setAttribute('aria-pressed',EN);$('hname').value=PSEUDO;
 $('hfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('hen').addEventListener('click',()=>{if(!EN)setLang('en')});
-const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');if(!TEAM_){$('hmsg').textContent=L('Choisis ton équipe.','Pick your team.');$('tpick').classList.remove('shake');void $('tpick').offsetWidth;$('tpick').classList.add('shake');return}if(!PRX.test(n)){$('hmsg').textContent=L('Entre ton prénom et ton nom (2 à 28 caractères).','Enter your first and last name (2 to 28 characters).');$('hname').focus();return}
- PSEUDO=n;try{localStorage.setItem('astreinte-team',TEAM_);sessionStorage.setItem('astreinte-seen','1');localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);fillNm();loadTop3();show('start');go(0)};
+const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');const nope=(id,m)=>{$('hmsg').textContent=m;$(id).classList.remove('shake');void $(id).offsetWidth;$(id).classList.add('shake')};if(!ROLE_)return nope('rpick',L('Dis-nous qui tu es.','Tell us who you are.'));PROJ_=$('hproj').value;if(ROLE_==='team'&&!PROJ_)return nope('ppick',L('Choisis ton projet dans la liste.','Pick your project from the list.'));if(!TEAM_){$('hmsg').textContent=L('Choisis ton équipe.','Pick your team.');$('tpick').classList.remove('shake');void $('tpick').offsetWidth;$('tpick').classList.add('shake');return}if(!PRX.test(n)){$('hmsg').textContent=L('Entre ton prénom et ton nom (2 à 28 caractères).','Enter your first and last name (2 to 28 characters).');$('hname').focus();return}
+ PSEUDO=n;try{localStorage.setItem('astreinte-team',TEAM_);localStorage.setItem('astreinte-role',ROLE_);localStorage.setItem('astreinte-proj',PROJ_);sessionStorage.setItem('astreinte-seen','1');localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);fillNm();loadTop3();show('start');go(0)};
 const chips=()=>{$('hchips').innerHTML=Array.from({length:3},()=>funny()).map(n=>`<button type="button">${esc(n)}</button>`).join('')};
 $('hchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('hname').value=b.textContent;$('hmsg').textContent='';A.unlock();A.ding(1.2);buzz(HP.tap)});
 let TEAM_='';try{TEAM_=localStorage.getItem('astreinte-team')||''}catch(e){}
 const TEAMS={mistral:['Mistral AI','#FA500F','i-mi'],clickhouse:['ClickHouse','#FAFF69','i-ch'],langfuse:['Langfuse','#EDEDED','i-lf'],eugenia:['Eugenia School','#a78bfa','']};
 const teamTag=t=>TEAMS[t]?`<i class="tm" style="--c:${TEAMS[t][1]}" title="${TEAMS[t][0]}">${TEAMS[t][2]?`<svg><use href="#${TEAMS[t][2]}"/></svg>`:'<span class="eg">E</span>'}</i>`:'';
 const tpk=()=>document.querySelectorAll('#tpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===TEAM_));tpk();
+const rpk=()=>{document.querySelectorAll('#rpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===ROLE_));$('ppick').hidden=ROLE_!=='team'};rpk();fillProj();
+$('rpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ROLE_=b.dataset.r;rpk();$('hmsg').textContent='';A.unlock();A.ding(1.15);buzz(HP.tap);if(ROLE_==='team'&&!$('hproj').value)setTimeout(()=>$('hproj').focus(),60)});
+$('hproj').addEventListener('change',()=>{PROJ_=$('hproj').value;$('hmsg').textContent=''});
 $('tpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TEAM_=b.dataset.t;tpk();$('hmsg').textContent='';A.unlock();A.ding(1.1);buzz(HP.tap)});
 const hhi=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');$('hhi').innerHTML=n.length>=2?(PSEUDO&&n===PSEUDO?L(`Re-bonjour <b>${esc(n)}</b> 👋 C’est bien toi ? Sinon, tape ton nom.`,`Welcome back <b>${esc(n)}</b> 👋 Is that you? If not, type your name.`):L(`Bonjour <b>${esc(n)}</b> 👋 prêt·e pour ta nuit d’astreinte ?`,`Hi <b>${esc(n)}</b> 👋 ready for your night shift?`)):'';try{sessionStorage.setItem('astreinte-draft',$('hname').value)}catch(e){}};
 $('hname').addEventListener('input',()=>{$('hmsg').textContent='';hhi()});
