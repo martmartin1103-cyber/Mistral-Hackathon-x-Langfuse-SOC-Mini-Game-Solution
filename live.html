@@ -114,6 +114,8 @@ button.rev{background:linear-gradient(90deg,#ff8205,#ffc542);color:#111;border:0
 .fbcard{background:linear-gradient(160deg,#2a160a,#141826 60%);border-color:#ff820566}.fbcard.ping{animation:fbping 1.2s ease-out}@keyframes fbping{0%{box-shadow:0 0 0 0 #ff8205cc}100%{box-shadow:0 0 0 22px #ff820500}}
 .fbbig{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}.fbbig b{font:800 46px/1 'JetBrains Mono',monospace;color:#ffb347}.fbbig span{color:var(--mut);font-size:14px}
 .fbcta{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#ff82051a;border:1px dashed #ff820566;font-size:14px;font-weight:600;color:#ffd9a8;animation:ctap 2s ease-in-out infinite}@keyframes ctap{50%{background:#ff820533}}
+.more{display:block;margin:10px auto 0;padding:8px 18px;border-radius:99px;background:#ffffff0a;border:1px solid var(--line);color:var(--ink);font:700 14px Sora,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s}.more:hover{border-color:var(--org);transform:translateY(-2px)}.more:active{transform:scale(.95)}
+ol.open{max-height:62vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ff7a1a55 transparent;animation:opn .4s ease-out}@keyframes opn{from{opacity:.4;transform:translateY(-6px)}}
 .fbr{margin:8px 0 12px}.fbr p{margin:0 0 3px;font-size:14px;color:#d9dde8}.fbr .fl{display:flex;align-items:center;gap:8px}.fbr .fl b{font:800 20px 'JetBrains Mono',monospace;color:var(--gold)}.fbr .fl small{color:var(--mut);font-size:12px}
 .fstars{position:relative;display:inline-block;font-size:20px;letter-spacing:2px}.fstars i{font-style:normal;filter:grayscale(1) opacity(.3)}.fstars em{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;font-style:normal}
 .foot{color:var(--mut);font-size:13px}
@@ -157,13 +159,14 @@ button.rev{background:linear-gradient(90deg,#ff8205,#ffc542);color:#111;border:0
 </section>
 <section class="teams"><h2 data-en="Team challenge · total points">Défi des équipes · points cumulés</h2><div class="tgrid" id="tgrid"></div></section>
 <section class="proj">
-  <div class="card"><h2 data-en="Hackathon projects · mini-game score">Projets du hackathon · score au mini-jeu</h2><ol class="pl" id="pgame"></ol><p class="pnote" data-en="Sum of each member’s best score.">Somme du meilleur score de chaque membre.</p></div>
-  <div class="card"><h2 data-en="Hackathon projects · players’ vote">Projets du hackathon · vote des joueurs</h2><ol class="pl" id="pvote"></ol><p class="pnote" data-en="1 vote per player · no voting for your own team.">1 vote par joueur · interdit de voter pour sa propre équipe.</p></div>
+  <div class="card"><h2 data-en="Hackathon projects · mini-game score">Projets du hackathon · score au mini-jeu</h2><ol class="pl" id="pgame"></ol><button class="more" data-l="pgame" hidden></button><p class="pnote" data-en="Sum of each member’s best score.">Somme du meilleur score de chaque membre.</p></div>
+  <div class="card"><h2 data-en="Hackathon projects · players’ vote">Projets du hackathon · vote des joueurs</h2><ol class="pl" id="pvote"></ol><button class="more" data-l="pvote" hidden></button><p class="pnote" data-en="1 vote per player · no voting for your own team.">1 vote par joueur · interdit de voter pour sa propre équipe.</p></div>
 </section>
 <section class="board">
   <h2 id="bt" data-en="Live leaderboard · top 10">Classement en direct · top 10</h2>
   <div class="row hdr"><span data-en="Rank">Rang</span><span data-en="Player">Joueur</span><span data-en="Mode">Mode</span><span data-en="Achievements">Succès</span><span style="text-align:right">Score</span></div>
   <ol id="top"></ol>
+  <button class="more" data-l="top" hidden></button>
 </section>
 <aside class="side">
   <div class="card qr">
@@ -238,6 +241,9 @@ function toast(html,cls=''){const T=$('toasts'),t=document.createElement('div');
 function countTo(el,v){const from=+el.dataset.v||0;el.dataset.v=v;if(from===v){el.textContent=fmt(v);return}const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-q,3);el.textContent=fmt(Math.round(from+(v-from)*e));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f);if(from){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
 (()=>{const c=$('bgfx'),x=c.getContext('2d');let P=[];const rs=()=>{c.width=innerWidth;c.height=innerHeight;P=[...Array(70)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:.6+Math.random()*2.2,v:.15+Math.random()*.45,p:Math.random()*6,h:Math.random()<.5?'255,130,5':'255,197,66'}))};rs();addEventListener('resize',rs);
   const f=t=>{x.clearRect(0,0,c.width,c.height);for(const o of P){o.y-=o.v;o.x+=Math.sin(t/2000+o.p)*.3;if(o.y<-5){o.y=c.height+5;o.x=Math.random()*c.width}x.fillStyle=`rgba(${o.h},${.15+.25*Math.sin(t/700+o.p*3)**2})`;x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill()}requestAnimationFrame(f)};requestAnimationFrame(f)})();
+const EXP={pgame:false,pvote:false,top:false},LIM={pgame:5,pvote:5,top:10};
+const cut=(k,arr)=>{const b=document.querySelector(`.more[data-l="${k}"]`),n=arr.length,open=EXP[k]&&n>LIM[k];b.hidden=n<=LIM[k];b.textContent=open?L('Réduire ▴','Show less ▴'):L(`Voir tout le classement (${n}) ▾`,`See full ranking (${n}) ▾`);$(k).classList.toggle('open',open);return open?arr:arr.slice(0,LIM[k])};
+document.querySelectorAll('.more').forEach(b=>b.onclick=()=>{const k=b.dataset.l;EXP[k]=!EXP[k];if(!EXP[k])$(k).scrollTop=0;tick()});
 let prevFb=null,prevRec=null,prevRank=null,prevNv=null,prevNow=null,prevLead=null,prevPlayers=null;
 async function reveal(){if(!LAST)await tick();const {rows,agg,pg={},pv={},pnm=x=>x}=LAST||{rows:[],agg:{}};rvTimers.forEach(clearTimeout);rvTimers=[];$('rv').hidden=false;$('conf').innerHTML='';$('rvteam').className='rvteam';$('rvteam').innerHTML='';
  const top=rows.slice(0,3),med=['🥇','🥈','🥉'];
@@ -280,8 +286,8 @@ async function tick(){
     for(const v of vts)pv[v.vote_for]=(pv[v.vote_for]||0)+1;
     const pgame=Object.keys(pg).sort((a,b)=>pg[b].p-pg[a].p),pvote=Object.keys(pv).sort((a,b)=>pv[b]-pv[a]),pnm=id=>PN.get(id)||id;
     const pmx=Math.max(1,...pgame.map(k=>pg[k].p)),vmx=Math.max(1,...pvote.map(k=>pv[k])),nv=vts.length;
-    $('pgame').innerHTML=pgame.slice(0,8).map((k,i)=>`<li class="${i?'':'lead'}" style="--c:var(--org)"><span class="k">${i?i+1:'👑'}</span><span class="pn">${esc(pnm(k))}<small>${pg[k].n} ${L(pg[k].n>1?'membres ont joué':'membre a joué',pg[k].n>1?'members played':'member played')}</small></span><span class="pv">${fmt(pg[k].p)}</span><span class="pb"><i style="width:${pg[k].p/pmx*100}%"></i></span></li>`).join('')||`<li class="empty">${L('Aucune équipe projet n’a encore joué','No project team has played yet')}</li>`;
-    $('pvote').innerHTML=pvote.slice(0,8).map((k,i)=>`<li class="${i?'':'lead'}"><span class="k">${i?i+1:'👑'}</span><span class="pn">${esc(pnm(k))}<small>${Math.round(pv[k]/nv*100)} % ${L('des votes','of votes')}</small></span><span class="pv">${pv[k]} 🗳️</span><span class="pb"><i style="width:${pv[k]/vmx*100}%"></i></span></li>`).join('')||`<li class="empty">${L('Pas encore de vote','No votes yet')}</li>`;
+    $('pgame').innerHTML=cut('pgame',pgame).map((k,i)=>`<li class="${i?'':'lead'}" style="--c:var(--org)"><span class="k">${i?i+1:'👑'}</span><span class="pn">${esc(pnm(k))}<small>${pg[k].n} ${L(pg[k].n>1?'membres ont joué':'membre a joué',pg[k].n>1?'members played':'member played')}</small></span><span class="pv">${fmt(pg[k].p)}</span><span class="pb"><i style="width:${pg[k].p/pmx*100}%"></i></span></li>`).join('')||`<li class="empty">${L('Aucune équipe projet n’a encore joué','No project team has played yet')}</li>`;
+    $('pvote').innerHTML=cut('pvote',pvote).map((k,i)=>`<li class="${i?'':'lead'}"><span class="k">${i?i+1:'👑'}</span><span class="pn">${esc(pnm(k))}<small>${Math.round(pv[k]/nv*100)} % ${L('des votes','of votes')}</small></span><span class="pv">${pv[k]} 🗳️</span><span class="pb"><i style="width:${pv[k]/vmx*100}%"></i></span></li>`).join('')||`<li class="empty">${L('Pas encore de vote','No votes yet')}</li>`;
     const agg={};Object.keys(TEAMS).forEach(t=>agg[t]={p:0,n:0,b:null});for(const r of best.values())if(agg[r.tm]){const a=agg[r.tm];a.p+=r.score;a.n++;if(!a.b||r.score>a.b.score)a.b=r}
     const mx=Math.max(1,...Object.values(agg).map(a=>a.p)),ld=Object.keys(agg).sort((a,b)=>agg[b].p-agg[a].p)[0];
     $('tgrid').innerHTML=Object.keys(TEAMS).sort((a,b)=>agg[b].p-agg[a].p).map(t=>{const a=agg[t],lead=a.p>0&&t===ld;return`<div class="tcard${lead?' lead':''}" style="--c:${TEAMS[t][1]}">${lead?'<span class="crown">👑</span>':''}<div class="tn">${ico(t)}${TEAMS[t][0]}</div><div class="tp">${fmt(a.p)}</div><div class="ts">${a.n} ${L('joueur','player')}${a.n>1?'s':''}${a.b?' · '+L('meilleur : ','best: ')+esc(a.b.name):''}</div><div class="tbar"><i style="width:${a.p/mx*100}%"></i></div></div>`}).join('');
@@ -297,7 +303,8 @@ async function tick(){
     if(seen)for(const k of cur)if(!seen.has(k))newIds.add(k);
     seen=cur;
     const curRank=new Map(rows.map((r,i)=>[r.name.toLowerCase(),i]));
-    $('top').innerHTML=rows.slice(0,10).map((r,i)=>{const[t,tx]=tag(r);const pr=prevRank?prevRank.get(r.name.toLowerCase()):undefined,up=prevRank&&(pr===undefined?(prevRank.size?99:0):pr-i);return`<li class="row${newIds.has(r.name+'|'+r.created_at)?' new':''}"><span class="rk">${i+1}</span><span class="nm">${tmTag(r.tm)}${esc(r.name)}${up>0?`<i class="up">${up===99?L('▲ entre','▲ new'):'▲ '+up}</i>`:''}</span><span class="tagc"><span class="tag ${t}">${tx}</span></span><span class="bd">${r.bd.length?`<i class="n">🏅 ${r.bd.length}/${NB}</i>`+Object.keys(BN).filter(x=>r.bd.includes(x)).map(x=>`<i>${esc(BN[x])}</i>`).join(''):''}</span><span class="sc">${fmt(r.score)}</span></li>`}).join('')
+    $('bt').textContent=EXP.top&&rows.length>10?L('Classement en direct · tous les joueurs','Live leaderboard · all players'):L('Classement en direct · top 10','Live leaderboard · top 10');
+    $('top').innerHTML=cut('top',rows).map((r,i)=>{const[t,tx]=tag(r);const pr=prevRank?prevRank.get(r.name.toLowerCase()):undefined,up=prevRank&&(pr===undefined?(prevRank.size?99:0):pr-i);return`<li class="row${newIds.has(r.name+'|'+r.created_at)?' new':''}"><span class="rk">${i+1}</span><span class="nm">${tmTag(r.tm)}${esc(r.name)}${up>0?`<i class="up">${up===99?L('▲ entre','▲ new'):'▲ '+up}</i>`:''}</span><span class="tagc"><span class="tag ${t}">${tx}</span></span><span class="bd">${r.bd.length?`<i class="n">🏅 ${r.bd.length}/${NB}</i>`+Object.keys(BN).filter(x=>r.bd.includes(x)).map(x=>`<i>${esc(BN[x])}</i>`).join(''):''}</span><span class="sc">${fmt(r.score)}</span></li>`}).join('')
       ||`<li class="empty">${since?L('Session jury lancée : à vous de jouer ! 📱','Jury session started: your turn to play! 📱'):L('Aucun score pour l’instant','No scores yet')}</li>`;
     if(prevRank){const fresh=sc.filter(r=>newIds.has(r.name+'|'+r.created_at)).slice(0,3);
       fresh.forEach((r,j)=>setTimeout(()=>{toast(`🔥 ${tmTag(r.team)}<b>${esc(r.name)}</b> ${L('vient de marquer','just scored')} <b>${fmt(r.score)}</b> pts`);const i=rows.findIndex(x=>x.name.toLowerCase()===r.name.toLowerCase());if(i>=0&&i<10)burstAt($('top').children[i],i<3?50:26,i<3?1:.7)},j*700));
