@@ -8,6 +8,8 @@ Tu es d'astreinte de 23:00 à 06:00. Coupe les bots qui vont grossir, laisse pas
 
 **Play in English:** https://martmartin1103-cyber.github.io/Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution/?lang=en
 
+**Dashboard live (présentation) :** https://martmartin1103-cyber.github.io/Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution/live.html : joueurs en train de jouer, classement en direct, derniers scores. Le bouton « Démarrer la session jury » ne compte que les parties lancées à partir de ce moment.
+
 Le jeu existe en français et en anglais (bouton FR / EN en haut de l'intro, ou `?lang=en` dans l'adresse).
 
 - Un seul fichier `index.html`, sans dépendance : canvas 2D, pixel art généré, sons synthétisés en WebAudio.

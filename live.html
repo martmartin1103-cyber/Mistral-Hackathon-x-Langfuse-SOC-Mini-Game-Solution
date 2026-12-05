@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astreinte de nuit · Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d14;--card:#141826;--line:#252b3d;--ink:#f3f1ea;--mut:#9aa0b4;--org:#ff7a1a;--red:#ff5a3c;--grn:#4fbf6a;--gold:#ffc542}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Sora,system-ui,sans-serif;min-height:100vh}
+main{max-width:1500px;margin:0 auto;padding:28px 36px 40px;display:grid;gap:22px;grid-template-columns:1fr 360px;grid-template-areas:"head head" "kpi kpi" "board side"}
+header{grid-area:head;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--org)}
+.live{display:inline-flex;align-items:center;gap:8px;font:800 13px 'JetBrains Mono',monospace;color:var(--red);border:1px solid var(--red);border-radius:99px;padding:4px 12px;letter-spacing:.1em}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+.live.off{color:var(--mut);border-color:var(--line)}.live.off i{background:var(--mut);animation:none}
+@keyframes pulse{50%{opacity:.25}}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px Sora,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--org)}
+button.on{background:var(--org);border-color:var(--org);color:#111}
+.kpis{grid-area:kpi;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi b{display:block;font:800 52px/1.05 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut);font-size:15px}
+.kpi.hot b{color:var(--grn)}
+.board{grid-area:board;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.board h2,.side h2{margin:0 0 12px;font-size:16px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+ol{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:56px 1fr auto auto;align-items:center;gap:14px;padding:11px 12px;border-radius:12px;font-size:24px;transition:transform .4s}
+.row:nth-child(odd){background:#ffffff06}
+.row .rk{font:800 24px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
+.row:nth-child(1) .rk{color:var(--gold)}.row:nth-child(2) .rk{color:#d9dde8}.row:nth-child(3) .rk{color:#d4905a}
+.row .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sc{font:800 28px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.tag{font:600 13px Sora,sans-serif;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.tag.solo{color:var(--gold);border-color:#ffc54266}.tag.auto{color:var(--grn);border-color:#4fbf6a66}.tag.sol{color:var(--org);border-color:#ff7a1a66}
+.row.new{animation:flash 2.4s ease-out}
+@keyframes flash{0%{background:#ff7a1a55;transform:scale(1.02)}100%{background:transparent;transform:none}}
+.empty{color:var(--mut);padding:30px 10px;font-size:20px;text-align:center}
+.side{grid-area:side;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.qr{text-align:center}
+.qr img{width:100%;max-width:260px;background:#fff;border-radius:12px;padding:10px;image-rendering:pixelated}
+.qr p{margin:10px 0 0;font:600 15px 'JetBrains Mono',monospace;color:var(--org);word-break:break-all}
+.feed li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feed li:last-child{border:0}
+.feed .t{color:var(--mut);font:500 13px 'JetBrains Mono',monospace}
+.feed b{font-family:'JetBrains Mono',monospace}
+.foot{color:var(--mut);font-size:13px}
+@media (max-width:980px){main{grid-template-columns:1fr;grid-template-areas:"head" "kpi" "board" "side";padding:18px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:38px}.row{font-size:18px}.row .sc{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>🌙 Astreinte de nuit <span>· Live</span></h1>
+  <div class="live" id="live"><i></i>LIVE</div>
+  <div class="tools">
+    <button id="bAll" class="on" data-en="All time">Depuis le début</button>
+    <button id="bJury" data-en="▶ Start jury session">▶ Démarrer la session jury</button>
+    <button id="bLang">EN</button>
+  </div>
+</header>
+<section class="kpis">
+  <div class="kpi hot"><b id="kNow">–</b><span data-en="playing right now">en train de jouer</span></div>
+  <div class="kpi"><b id="kPl">–</b><span data-en="players">joueurs</span></div>
+  <div class="kpi"><b id="kGm">–</b><span data-en="games played">parties jouées</span></div>
+  <div class="kpi"><b id="kRec">–</b><span id="kRecN" data-en="record">record</span></div>
+</section>
+<section class="board">
+  <h2 id="bt" data-en="Live leaderboard · top 10">Classement en direct · top 10</h2>
+  <ol id="top"></ol>
+</section>
+<aside class="side">
+  <div class="card qr">
+    <h2 data-en="Scan to play">Scanne pour jouer</h2>
+    <img src="qr-astreinte.png" alt="QR code">
+    <p>martmartin1103-cyber.github.io/<br>Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution</p>
+  </div>
+  <div class="card">
+    <h2 data-en="Latest scores">Derniers scores</h2>
+    <ul class="feed" id="feed" style="list-style:none;margin:0;padding:0"></ul>
+  </div>
+  <div class="foot" id="foot"></div>
+</aside>
+</main>
+<script>
+{
+const SB='https://mfdgcswsfiogkskvoetw.supabase.co/rest/v1',SBK='sb_publishable_jwt0OnZBgAhHNXAixt4TYA_z8QTy4Ga';
+const Q=new URLSearchParams(location.search);
+let LANG=Q.get('lang')||localStorage.getItem('astreinte-lang')||((navigator.language||'fr').startsWith('fr')?'fr':'en');
+const EN=LANG==='en',L=(f,e)=>EN?e:f,$=id=>document.getElementById(id);
+if(EN){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);$('bLang').textContent='FR'}
+$('bLang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',EN?'fr':'en');location.href=u};
+let since=Q.get('since')||'';
+const setMode=()=>{$('bAll').classList.toggle('on',!since);$('bJury').classList.toggle('on',!!since);
+  $('bJury').textContent=since?L('● Session jury depuis ','● Jury session since ')+new Date(since).toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'}):L('▶ Démarrer la session jury','▶ Start jury session')};
+const pushUrl=()=>{const u=new URL(location.href);since?u.searchParams.set('since',since):u.searchParams.delete('since');history.replaceState(0,'',u)};
+$('bJury').onclick=()=>{since=new Date().toISOString();pushUrl();setMode();seen=null;tick()};
+$('bAll').onclick=()=>{since='';pushUrl();setMode();seen=null;tick()};
+setMode();
+const sbf=p=>fetch(SB+p,{headers:{apikey:SBK,Authorization:'Bearer '+SBK}}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=n=>Number(n).toLocaleString(LANG).replace(/ /g,' ');
+const tag=r=>r.auto?(r.win?['auto',L('🤖 avec la solution','🤖 with the solution')]:['sol',L('🤖 sauvé par Sixtine','🤖 saved by Sixtine')]):r.win?['solo',L('💪 sans aide','💪 unassisted')]:['',L('💀 tombé','💀 fell')];
+const ago=t=>{const s=Math.max(0,(Date.now()-new Date(t))/1000|0);return s<60?s+' s':s<3600?(s/60|0)+' min':(s/3600|0)+' h'};
+let seen=null,fails=0;
+async function tick(){
+  const f=since?'&created_at=gte.'+encodeURIComponent(since):'';
+  const live=new Date(Date.now()-90e3).toISOString();
+  try{
+    const [sc,st,act]=await Promise.all([
+      sbf('/scores?select=name,score,mode,win,auto,created_at&order=created_at.desc&limit=2000'+f),
+      sbf('/starts?select=name&limit=5000'+(since?'&created_at=gte.'+encodeURIComponent(since):'')),
+      sbf('/starts?select=name,created_at&created_at=gte.'+encodeURIComponent(live)+'&limit=500')]);
+    fails=0;$('live').classList.remove('off');
+    const best=new Map();
+    for(const r of sc){const k=r.name.toLowerCase();const b=best.get(k);if(!b||r.score>b.score)best.set(k,r)}
+    const rows=[...best.values()].sort((a,b)=>b.score-a.score);
+    const nowSet=new Set(act.map(a=>(a.name||'?'+a.created_at).toLowerCase()));
+    $('kNow').textContent=nowSet.size;
+    const players=new Set([...sc.map(r=>r.name.toLowerCase()),...st.filter(s=>s.name).map(s=>s.name.toLowerCase())]);
+    $('kPl').textContent=fmt(players.size);
+    $('kGm').textContent=fmt(Math.max(st.length,sc.length));
+    $('kRec').textContent=rows[0]?fmt(rows[0].score):'–';
+    $('kRecN').textContent=rows[0]?L('record · ','record · ')+rows[0].name:L('record','record');
+    const newIds=new Set(),cur=new Set(sc.map(r=>r.name+'|'+r.created_at));
+    if(seen)for(const k of cur)if(!seen.has(k))newIds.add(k);
+    seen=cur;
+    $('top').innerHTML=rows.slice(0,10).map((r,i)=>{const[t,tx]=tag(r);return`<li class="row${newIds.has(r.name+'|'+r.created_at)?' new':''}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="tag ${t}">${tx}</span><span class="sc">${fmt(r.score)}</span></li>`}).join('')
+      ||`<li class="empty">${since?L('Session jury lancée : à vous de jouer ! 📱','Jury session started: your turn to play! 📱'):L('Aucun score pour l’instant','No scores yet')}</li>`;
+    $('feed').innerHTML=sc.slice(0,8).map(r=>`<li><span>${esc(r.name)} ${r.auto?'🤖':r.win?'💪':'💀'}</span><span><b>${fmt(r.score)}</b> <span class="t">${ago(r.created_at)}</span></span></li>`).join('')||`<li class="t">—</li>`;
+    $('foot').textContent=L('Mis à jour à ','Updated at ')+new Date().toLocaleTimeString(LANG);
+  }catch(e){if(++fails>2)$('live').classList.add('off');$('foot').textContent=L('Connexion perdue, nouvel essai…','Connection lost, retrying…')}
+}
+tick();setInterval(()=>{if(!document.hidden)tick()},4000);
+}
+</script>
+</body>
+</html>
