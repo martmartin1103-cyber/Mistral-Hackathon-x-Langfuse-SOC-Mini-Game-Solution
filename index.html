@@ -2,6 +2,12 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Astreinte de nuit</title>
+<meta name="description" content="Mini-jeu mobile : survis à une nuit d'astreinte SOC face au Baron Brute-Force. Par l'équipe Six hours ahead (Mistral × ClickHouse × Langfuse).">
+<meta property="og:type" content="website"><meta property="og:url" content="https://martmartin1103-cyber.github.io/Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution/">
+<meta property="og:title" content="Astreinte de nuit · le mini-jeu Six hours ahead">
+<meta property="og:description" content="Coupe les attaques SSH avant qu'elles ne s'aggravent, évite les humains, bats le botnet. 1 minute, sur ton téléphone.">
+<meta property="og:image" content="https://martmartin1103-cyber.github.io/Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -189,6 +195,22 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 .tapgo{text-align:center;font-weight:800;font-size:17px;color:var(--o3);margin:14px 0 2px;animation:blink 1.3s ease-in-out infinite}
 @keyframes blink{50%{opacity:.35}}
 #start{cursor:pointer}#start .card button,#start .card a,#start .card summary{cursor:pointer}
+.vrow.good{background:#102016;border-color:#2f6b3f}.vrow.good p{color:#dcf3e1}.vrow.good b{color:#7fd88f}.vrow.good img{filter:drop-shadow(0 0 6px #4fbf6a88);animation-delay:.4s}
+.mname{color:inherit;text-decoration:underline dotted #888;text-underline-offset:4px}
+#hero{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(180px + env(safe-area-inset-top));display:flex;flex-direction:row-reverse;gap:8px;align-items:flex-start;pointer-events:none;max-width:min(300px,calc(100% - 96px))}
+#hero img{width:48px;height:48px;image-rendering:pixelated;flex:none;animation:bob 1.6s ease-in-out infinite .4s;filter:drop-shadow(0 0 8px #4fbf6aaa)}
+#hero .vb{background:#eaffef;border:2px solid #4fbf6a;transform-origin:right top}
+#hero .vb::before{left:auto;right:-8px;border:6px solid transparent;border-left-color:#4fbf6a;border-right:0}
+#hero.on .vb{opacity:1;transform:none}#hero.on img{animation:vlg .22s ease-in-out 4}
+#ach{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translate(-50%,-30px) scale(.9);opacity:0;display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#2a1a06,#3a2408);border:2px solid #FFD800;border-radius:14px;padding:8px 14px 8px 8px;box-shadow:0 0 28px #FFD80077;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .25s;pointer-events:none;z-index:50;min-width:230px;max-width:calc(100% - 24px)}
+#ach.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#ach .ic{width:40px;height:40px;border-radius:10px;background:#FFD800;color:#141414;display:grid;place-items:center;font:800 13px Sora,sans-serif;flex:none;text-align:center;line-height:1.1}
+#ach small{display:block;color:#FFD800;font:800 12px Sora,sans-serif;text-transform:uppercase;letter-spacing:.05em}#ach span{display:block;font:800 16px/1.25 Sora,sans-serif;color:#fff}#ach em{font:700 13px Sora,sans-serif;font-style:normal;color:var(--mut);margin-left:auto;padding-left:6px}
+.lb{background:#151515;border:1px solid #2e2e2e;border-radius:12px;padding:10px 12px;margin:0 0 12px}.lb h4{margin:0 0 8px;font:700 14px Sora,sans-serif;display:flex;justify-content:space-between}#lbrank{color:var(--o3)}
+.lbf{display:flex;gap:8px}.lbf input{flex:1;min-width:0;background:#0f0f0f;border:1px solid #3a3a3a;border-radius:10px;color:#fff;font:700 16px Sora,sans-serif;padding:10px}.lbf input:focus{outline:2px solid var(--o2)}.lbf .btn{width:auto;flex:none;padding:0 16px;margin:0;min-height:44px}
+.lbl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px;font-size:14px}.lbl li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;padding:6px 8px;border-radius:8px;background:#1b1b1b;align-items:baseline}.lbl li.me{background:#2a1a12;outline:1px solid var(--o2)}.lbl b{color:var(--o3)}.lbl i{font-style:normal;color:var(--mut);font-size:12px;margin-left:6px}
+.lbmsg{font-size:13px;color:var(--mut);margin:6px 0 0;line-height:1.35}
+.btn.li{width:100%}
 .lvlb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(36px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 24px));pointer-events:none;background:#141414cc;border:1px solid #333;border-radius:14px;padding:7px 10px 8px}
 .lvlb .rt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--mut);margin-bottom:5px;white-space:nowrap}.lvlb .rt b{font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
 .rbar{height:10px;border-radius:5px;background:#2a2a2a;overflow:hidden}.rbar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#3d7bd9,#7fd88f);transition:width .3s}
@@ -230,6 +252,8 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <div class="pr" data-i="4"><i style="width:24%"></i><span>Expert</span></div><div class="pr" data-i="3"><i style="width:42%"></i><span>Senior</span></div><div class="pr" data-i="2"><i style="width:60%"></i><span data-en="L2">N2</span></div><div class="pr" data-i="1"><i style="width:80%"></i><span data-en="L1">N1</span></div><div class="pr" data-i="0"><i style="width:100%"></i><span data-en="Intern">Stagiaire</span></div></div></div>
 <button id="autob" hidden aria-pressed="false"><span class="sw"></span><span><b id="autot">Activer Six hours ahead</b><small id="autos"></small></span><span class="ticons" aria-hidden="true"><svg><use href="#i-ch"/></svg><svg><use href="#i-ts"/></svg><svg><use href="#i-mi"/></svg><svg><use href="#i-lf"/></svg></span></button>
 <div id="vil" hidden aria-live="polite"><img id="vimg" alt="Baron Brute-Force"><div class="vb" id="vb"></div></div>
+<div id="hero" hidden aria-live="polite"><img id="himg" alt="Sixtine"><div class="vb" id="hb"></div></div>
+<div id="ach" aria-live="polite"><div class="ic" id="achi"></div><div><small data-en="Achievement unlocked">Succès débloqué</small><span id="achn"></span></div><em id="achc"></em></div>
 <div class="lvlb" id="lvlb" hidden style="display:none!important"><div class="rt"><b id="rkn">Stagiaire junior</b><span id="rkx">→ Analyste SOC N1</span></div><div class="rbar"><i id="rkf"></i></div></div>
 
 <div id="ap" hidden role="dialog" aria-label="Validation humaine">
@@ -247,7 +271,8 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
    <h1 data-en="23:00, you’re on call">23:00, tu es d'astreinte</h1>
    <p class="mut" data-en="The SSH server takes thousands of intrusion attempts every night, and your phone rings at every alert.">Le serveur SSH encaisse des milliers d'intrusions chaque nuit, et ton téléphone sonne à chaque alerte.</p>
    <div class="vrow"><img class="vimg" alt="Le Baron Brute-Force"><p data-en="“I am &lt;b&gt;Baron Brute-Force&lt;/b&gt;. Tonight, I’ll wake you up 107 times. Mwahaha.”">« Je suis le <b>Baron Brute-Force</b>. Cette nuit, je vais te réveiller 107 fois. Mwahaha. »</p></div>
-   <div class="makers"><span class="av">MA</span><div><small data-en="A game designed by">Un jeu conçu par</small><b>Martin Alquier</b><small data-en="with the Six hours ahead team · &lt;button class=&quot;lk&quot; id=&quot;cr1&quot; style=&quot;padding:0;min-height:0&quot;&gt;credits&lt;/button&gt;">avec l'équipe Six hours ahead · <button class="lk" id="cr1" style="padding:0;min-height:0">crédits</button></small></div><a class="mli" id="mli1" target="_blank" rel="noopener" hidden><svg width="14" height="14"><use href="#i-in"/></svg>LinkedIn</a></div>
+   <div class="makers"><span class="av">MA</span><div><small data-en="A game designed by">Un jeu conçu par</small><b><a class="mname" id="mli1" target="_blank" rel="noopener">Martin Alquier</a></b><small data-en="with the Six hours ahead team · &lt;button class=&quot;lk&quot; id=&quot;cr1&quot; style=&quot;padding:0;min-height:0&quot;&gt;credits&lt;/button&gt;">avec l'équipe Six hours ahead · <button class="lk" id="cr1" style="padding:0;min-height:0">crédits</button></small></div></div>
+   <div class="links"><button id="lb1" data-en="🏆 See the leaderboard">🏆 Voir le classement</button></div>
   </section>
   <section class="sl">
    <p class="kick" data-en="Our solution · Six hours ahead">Notre solution · Six hours ahead</p>
@@ -271,11 +296,12 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
    </div>
    <p class="goal" data-en="&lt;b&gt;3 lightning levels, then the boss.&lt;/b&gt; Start as an intern, finish as a SecOps expert."><b>3 niveaux éclair, puis le boss.</b> Pars stagiaire, finis expert SecOps.</p>
    <div class="vrow"><img class="vimg" alt=""><p data-en="“Slash my bots if you can. But touch a human, and I take a coffee.”">« Coupe mes bots si tu peux. Mais touche un humain, et je te prends un café. »</p></div>
+   <div class="vrow good"><img class="himg" alt="Sixtine"><p data-en="“I’m &lt;b&gt;Sixtine&lt;/b&gt;, the Six hours ahead agent. I’ll whisper the right moves all night long.”">« Moi, c’est <b>Sixtine</b>, l’agent Six hours ahead. Je te souffle les bons réflexes toute la nuit. »</p></div>
   </section>
   <section class="sl">
    <p class="kick" data-en="Key step · the solution">Étape clé · la solution</p>
    <h1 data-en="Turn on Six hours ahead">Active Six hours ahead</h1>
-   <p class="mut" data-en="Tick the solution: its 4 building blocks help you and unlock the autopilot. Without it, the shift is nearly impossible.">Coche la solution : ses 4 briques t'aident et débloquent le pilote auto. Sans elle, l'astreinte est quasi impossible.</p>
+   <div class="vrow good"><img class="himg" alt="Sixtine"><p data-en="“Tick &lt;b&gt;Six hours ahead&lt;/b&gt;: you’ll see attacks coming. And from level 2, the button at the bottom does everything on autopilot.”">« Coche <b>Six hours ahead</b> : tu verras venir les attaques. Et dès le niveau 2, le bouton en bas de l’écran fait tout en automatique. »</p></div>
    <button class="master" id="master" aria-pressed="false"><span class="cb"></span><span><b>Six hours ahead</b><small data-en="ClickHouse · Timestral · Mistral agent · Langfuse">ClickHouse · Timestral · agent Mistral · Langfuse</small></span><span class="micons" aria-hidden="true"><svg><use href="#i-ch"/></svg><svg><use href="#i-ts"/></svg><svg><use href="#i-mi"/></svg><svg><use href="#i-lf"/></svg></span><span class="hand" aria-hidden="true">👆</span></button>
    <details class="tdet"><summary data-en="Pick tool by tool">Choisir outil par outil</summary>
     <div class="tools big" id="tools">
@@ -307,7 +333,9 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <p class="rank" id="rk"></p>
   <p class="quote" id="rkq"></p>
   <p class="near" id="near"></p>
+  <div class="lb" id="lb"><h4><span data-en="Leaderboard">Classement</span><span id="lbrank"></span></h4><div class="lbf" id="lbf"><input id="pseudo" maxlength="16" autocomplete="nickname" enterkeyhint="send" placeholder="Ton pseudo"><button class="btn" id="lbgo" data-en="Enter">Entrer</button></div><ol class="lbl" id="lbl"></ol><p class="lbmsg" id="lbmsg"></p></div>
   <div class="vrow"><img class="vimg" alt=""><p id="vend"></p></div>
+  <div class="vrow good"><img class="himg" alt="Sixtine"><p id="hend"></p></div>
   <div class="tip" id="tip" hidden></div>
   <div class="stats">
    <div><b id="s1">0/0</b><span data-en="escalations contained">escalades contenues</span></div>
@@ -348,15 +376,27 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
    <div class="bar"><span>Sans (règle naïve)</span><div class="bt"><i style="width:80%"></i><em>107</em></div></div>
    <div class="bar"><span>Six hours ahead</span><div class="bt"><i class="o" style="width:12%"></i><em>16</em></div></div>
    fausses alertes par semaine, soit ≈ <strong>23 h</strong> d'analyste rendues, <strong>174/207</strong> escalades stoppées, et rien ne part sans l'Approve d'un humain.</div>
-  <div class="row" style="margin-top:0"><a class="btn li" id="li" target="_blank" rel="noopener" data-en="&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-in&quot;/&gt;&lt;/svg&gt;Share"><svg width="18" height="18"><use href="#i-in"/></svg>Partager</a><button class="btn ghost" id="copy" data-en="Copy the post">Copier le post</button></div>
+  <a class="btn li" id="li" target="_blank" rel="noopener" data-en="&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-in&quot;/&gt;&lt;/svg&gt;Share on LinkedIn"><svg width="18" height="18"><use href="#i-in"/></svg>Partager sur LinkedIn</a>
+  <p class="lbmsg" id="linote" style="margin:6px 0 10px" data-en="The post is pre-written: it presents the game, the team and a link to play. You just hit publish.">Le post est pré-rédigé : il présente le jeu, l’équipe et un lien pour jouer. Tu n’as plus qu’à publier.</p>
+  <div class="row" style="margin-top:0"><button class="btn ghost" id="copy" data-en="Copy the post">Copier le post</button><button class="btn ghost" id="lb2" data-en="🏆 Leaderboard">🏆 Classement</button></div>
   <div class="row"><a class="btn ghost" id="gh2" target="_blank" rel="noopener" data-en="&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-gh&quot;/&gt;&lt;/svg&gt;Project code"><svg width="18" height="18"><use href="#i-gh"/></svg>Code du projet</a><a class="btn ghost" id="gh4" target="_blank" rel="noopener" data-en="&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-gh&quot;/&gt;&lt;/svg&gt;Game code"><svg width="18" height="18"><use href="#i-gh"/></svg>Code du jeu</a></div>
   <div class="links"><button id="cr2" data-en="Credits">Crédits</button></div>
-  <div class="makers"><span class="av">MA</span><div><small data-en="Game designed by">Jeu conçu par</small><b>Martin Alquier</b><small data-en="with Aroua, Julien, Gabriel, Stephan and Alexis">avec Aroua, Julien, Gabriel, Stephan et Alexis</small></div><a class="mli" id="mli2" target="_blank" rel="noopener" hidden><svg width="14" height="14"><use href="#i-in"/></svg>LinkedIn</a></div>
+  <div class="makers"><span class="av">MA</span><div><small data-en="Game designed by">Jeu conçu par</small><b><a class="mname" id="mli2" target="_blank" rel="noopener">Martin Alquier</a></b><small data-en="with Aroua, Julien, Gabriel, Stephan and Alexis">avec Aroua, Julien, Gabriel, Stephan et Alexis</small></div></div>
   <div class="vrow"><img class="vimg" alt=""><p id="vrev"></p></div>
   <button class="btn" id="again">Revanche</button>
   <div class="links" id="rsw" hidden><button id="allgo" data-en="Turn on all 4 tools and resume">Activer les 4 outils et reprendre</button><button id="restart" data-en="Restart from level 1">Recommencer depuis le niveau 1</button></div>
   <p class="best" id="best2"></p>
   <div class="links"><button id="back2">← Dashboard</button></div>
+ </div>
+</div>
+
+<div class="ov" id="lbov" hidden>
+ <div class="card">
+  <p class="kick" data-en="Astreinte de nuit · all players">Astreinte de nuit · tous les joueurs</p>
+  <h1 data-en="Leaderboard">Classement</h1>
+  <p class="mut" data-en="Best score per nickname. “auto” means the autopilot played part of the game.">Meilleur score par pseudo. « auto » : le pilote auto a joué une partie de la partie.</p>
+  <ol class="lbl" id="lbl2"></ol><p class="lbmsg" id="lbmsg2"></p>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="lbx" data-en="Back">Retour</button></div>
  </div>
 </div>
 
@@ -409,6 +449,7 @@ const BOSS_T=12;
 const T={ts:false,ch:false,mi:false,lf:false};try{Object.assign(T,JSON.parse(localStorage.getItem('astreinte-tools')||'{}'))}catch(e){}
 const nOn=()=>Object.values(T).filter(Boolean).length,TN={ts:'Timestral',ch:'ClickHouse',mi:'Agent Mistral',lf:'Langfuse'};
 const DIFF=EN?[['Extreme','Without the solution, it’s nearly impossible.'],['Very hard','One tool only: still very tough.'],['Hard','Now it’s playable.'],['Normal','Doable with good reflexes.'],['Ideal conditions','The full solution: your best chance to win.']]:[['Extrême','Sans la solution, c’est quasi impossible.'],['Très difficile','Un seul outil : ça reste très dur.'],['Difficile','Ça devient jouable.'],['Normal','Faisable avec de bons réflexes.'],['Conditions idéales','La solution complète : les meilleures chances de réussir.']];
+const SB='https://mfdgcswsfiogkskvoetw.supabase.co/rest/v1',SBK='sb_publishable_jwt0OnZBgAhHNXAixt4TYA_z8QTy4Ga',PRX=/^[A-Za-z0-9À-ÖØ-öø-ÿ _.\-]{2,16}$/;
 const MARTIN_LI='https://www.linkedin.com/in/martin-alquier';
 const RANKS=EN?[['Junior intern',0],['SOC analyst L1',8],['SOC analyst L2',20],['Senior analyst',34],['SecOps expert',50]]:[['Stagiaire junior',0],['Analyste SOC N1',8],['Analyste SOC N2',20],['Analyste senior',34],['Expert SecOps',50]];
 const QUOTES=EN?['You mistook an admin for a botnet. Coffee’s on us: try again, everyone starts somewhere.','You can read an alert, that’s a start. A few more nights and you’ll finally sleep.','The bots are starting to fear you. Push on to the boss!','So close to expert that the botnet is still shaking. One last try?','Well done! You slept 6 h more than the naive rule. The SOC salutes you.']:['Tu as confondu un admin avec un botnet. Le café est offert : retente, tout le monde commence quelque part.','Tu sais lire une alerte, c’est déjà ça. Encore quelques nuits et tu dormiras enfin.','Les bots commencent à te craindre. Pousse jusqu’au boss !','Si près du titre d’expert que le botnet en tremble encore. Un dernier essai ?','Bravo ! Tu as dormi 6 h de plus que la règle naïve. Le SOC te salue.'];let tutDone=false,againLv=0;
@@ -485,6 +526,8 @@ const SPR={
  lg:{m:["...HHHHH...","..HHHHHHH..","..HSSSSSH..","..SKSSSKS..","..SSSSSSS..","...SMMMS...","....SSS....","..BBBBBBB..",".BBBBCBBBB.",".BBWWWWWBB.","BBWWWWWWWBB","..WWWWWWW.."],p:{H:'#3b2a20',S:'#f2c9a0',K:'#1a1a1a',M:'#b5473a',B:'#3d7bd9',C:'#FFD800',W:'#e6e6e6'}}};
 SPR.vil={m:["...KKKKKK...","...KKKKKK...","...RRRRRR...",".KKKKKKKKKK.","..DDDDDDDD..",".DDEEDDYEYD.",".DDDDDDDYDD.",".DDDDDDDDDD.",".DMMMDDMMMD.","..DDKKKKDD..","...DDDDDD...","..OOOOOOOO.."],p:{K:'#111',R:'#E10500',D:'#4a4a55',E:'#ff3b2f',Y:'#FFD800',M:'#e6e6e6',O:'#FF8205'}};
 SPR.vil2={m:SPR.vil.m.slice(0,9).concat(["..DKWWWWKD..","...DKKKKD...","..OOOOOOOO.."]),p:{...SPR.vil.p,W:'#fff'}};
+SPR.hero={m:[".....Y......",".....O......","..OOOOOOOO..",".OSSSSSSSSO.",".OSGGSSGGSO.",".OSGGSSGGSO.",".OSGSSSSGSO.",".OSSGGGGSSO.","..OOOOOOOO..","...BBOOBB...","..BBBBBBBB..","..BB....BB.."],p:{Y:'#FFD800',O:'#FF8205',S:'#1a1a1a',G:'#4fbf6a',B:'#3a3a44'}};
+SPR.hero2={m:SPR.hero.m.slice(0,6).concat([".OSSSSSSSSO.",".OSSGGGGSSO.",".OSSSGGSSSO."]).concat(SPR.hero.m.slice(9)),p:SPR.hero.p};
 SPR.tw={m:SPR.th.m,p:{O:'#fff',R:'#fff',W:'#fff',K:'#fff'}};
 const SC={};
 function spr(k){if(SC[k])return SC[k];const d=SPR[k],c=document.createElement('canvas');c.width=d.m[0].length*8;c.height=d.m.length*8;const g=c.getContext('2d');
@@ -538,10 +581,18 @@ function say(t,mood,pri){if(!S||!S.on)return;const n=performance.now();if(!pri&&
 const BADGES=EN?[['combo4','×4','×4 streak'],['clean','0 error','Flawless level'],['boss','Boss','Boss reached'],['win','★','Botnet taken down'],['nohuman','0 human','Win without cutting a human'],['solo','Solo','Win without autopilot'],['speed','2,000','Score 2,000 pts'],['extreme','Extreme','Win with no tools']]:[['combo4','×4','Série ×4'],['clean','0 faute','Niveau sans faute'],['boss','Boss','Boss atteint'],['win','★','Botnet démantelé'],['nohuman','0 humain','Victoire sans couper d’humain'],['solo','Solo','Victoire sans pilote auto'],['speed','2 000','Score de 2 000 pts'],['extreme','Extrême','Victoire sans aucun outil']];
 let BAD=new Set();try{BAD=new Set(JSON.parse(localStorage.getItem('astreinte-badges')||'[]'))}catch(e){}
 function unlock(id){if(BAD.has(id)||!S)return;BAD.add(id);S.newB.push(id);try{localStorage.setItem('astreinte-badges',JSON.stringify([...BAD]))}catch(e){}
- const b=BADGES.find(q=>q[0]===id);if(S.on)txt(W/2,H*.7+(S.newB.length-1)*U*1.3,`★ ${b[2]}`,'#FFD800',1);A.combo(6)}
+ const b=BADGES.find(q=>q[0]===id);achQ.push(b);achShow();A.combo(6);if(S.on)confetti(W/2,H*.18,24)}
+let HA='',HB='',hT=0,hM=0;
+const HL=EN?{l0on:'I’m Sixtine. Slash the red bots with a dotted halo, let everything else go.',l0off:'No tools, I’m blind… You can still turn on Six hours ahead at the bottom.',auto:'Tip: tap “Six hours ahead” at the bottom. I slash attacks on autopilot, you just approve.',auto2:'Level 3 is fast. Let me handle it: “Six hours ahead” at the bottom.',onAuto:'Autopilot on. I slash, you supervise.',autoKeep:'The autopilot holds the line. Breathe.',boss:'The boss! Zigzag across it without lifting your finger… or let me do it on auto.',bossAuto:'I’ve got the boss. You approve.',fa:'Grey ghosts are noise: they fade on their own. Leave them.',human:'Humans wear a blue ✓ badge: never slash them.',ts:'Timestral sees 6 h ahead: everything slows down, enjoy it.',ch:'ClickHouse greys out the noise and doubles your points.',lf:'Langfuse traced it all: here’s a coffee.',mi:'Hit Approve: I rate-limit every campaign at once.',nudge:'Don’t listen to him: tap “Six hours ahead” at the bottom!',last:'Hang on, one coffee left. The solution is right there at the bottom.',clear:['Nice! On to the next level.','Clean work. Keep it up!'],win:'We got him! Shift survived.'}
+ :{l0on:'Moi, c’est Sixtine. Coupe les bots rouges au halo pointillé, laisse passer le reste.',l0off:'Sans outils, je suis aveugle… Tu peux encore activer Six hours ahead en bas.',auto:'Astuce : touche « Six hours ahead » en bas. Je coupe les attaques en automatique, tu n’as qu’à approuver.',auto2:'Le niveau 3 va vite. Laisse-moi gérer : « Six hours ahead », en bas.',onAuto:'Pilote auto activé. Je coupe, tu supervises.',autoKeep:'Le pilote auto tient la ligne. Respire.',boss:'Le boss ! Zigzague dessus sans lever le doigt… ou laisse-moi faire en auto.',bossAuto:'Je m’occupe du boss. Toi, tu approuves.',fa:'Les fantômes gris, c’est du bruit : ils retombent tout seuls. Laisse-les.',human:'Les humains ont un badge bleu ✓ : ne les coupe jamais.',ts:'Timestral voit 6 h devant : tout ralentit, profites-en.',ch:'ClickHouse grise le bruit et double tes points.',lf:'Langfuse a tout tracé : voilà un café.',mi:'Appuie sur Approve : je limite toutes les campagnes d’un coup.',nudge:'Ne l’écoute pas : touche « Six hours ahead » en bas !',last:'Tiens bon, plus qu’un café. La solution est juste en bas.',clear:['Bien joué ! Niveau suivant.','Du travail propre. Continue !'],win:'On l’a eu ! Astreinte réussie.'};
+function hsay(t,dl){setTimeout(()=>{if(!S||!S.on)return;const v=$('hero');v.hidden=false;$('hb').textContent=Array.isArray(t)?pick(t):t;v.className='on';
+ clearTimeout(hT);hT=setTimeout(()=>v.className='',3400);clearInterval(hM);let k=0;hM=setInterval(()=>{$('himg').src=(k++%2)?HA:HB;if(k>11){clearInterval(hM);$('himg').src=HA}},120)},dl||0)}
+const achQ=[];let achOn=false;
+function achShow(){if(achOn||!achQ.length)return;achOn=true;const b=achQ.shift(),e=$('ach');$('achi').textContent=b[1];$('achn').textContent=b[2];$('achc').textContent=`${BAD.size}/${BADGES.length}`;e.classList.add('on');buzz(HP.up);
+ setTimeout(()=>{e.classList.remove('on');setTimeout(()=>{achOn=false;achShow()},400)},2600)}
 function breakStreak(px,py){S.lvErr++;if(S.mult>1)txt(px,py-U*.8,L('Série perdue','Streak lost'),'#c9c9c9');S.streak=0;S.mult=1}
 function bump(){const e=$('sc');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
-function lose(msg,px,py){breakStreak(px,py);S.lives--;S.flash=1;txt(px,py,msg,'#FF5A3C',1);A.strike();shake(8);drawLives();if(S.lives===1&&S.dead<0)setTimeout(()=>say(L('Plus qu’un café… je sens que tu fatigues.','One coffee left… you’re getting tired.'),'laugh',1),1300);if(S.lives<=0&&S.dead<0){S.dead=1.6;S.cause='cafe';say(L('Plus de café ! À la nuit prochaine, stagiaire.','Out of coffee! See you next night, intern.'),'laugh',1)}}
+function lose(msg,px,py){breakStreak(px,py);S.lives--;S.flash=1;txt(px,py,msg,'#FF5A3C',1);A.strike();shake(8);drawLives();if(S.lives===1&&S.dead<0){setTimeout(()=>say(L('Plus qu’un café… je sens que tu fatigues.','One coffee left… you’re getting tired.'),'laugh',1),1300);if(!S.auto)hsay(HL.last,2900)}if(S.lives<=0&&S.dead<0){S.dead=1.6;S.cause='cafe';say(L('Plus de café ! À la nuit prochaine, stagiaire.','Out of coffee! See you next night, intern.'),'laugh',1)}}
 function rec(k,o,good){const b=Math.floor(S.el/3);S.tl[b]=S.tl[b]||[0,0];S.tl[b][good?0:1]++;S.log.push({t:clockOf(),k,ip:o?o.ip:'',lat:o&&o.born?Math.round(performance.now()-o.born):0,auto:AUTO})}
 let AUTO=false,lasers=[],flies=[];
 function slice(o,ang){
@@ -555,14 +606,14 @@ function slice(o,ang){
   const pts=10*S.mult*(S.xray>0?2:1);S.score+=pts;bump();addXP(1);flies.push({x:o.x,y:o.y,t:0,c:S.mult>2?'#fff':'#FFD800'});txt(o.x,o.y-U,`+${pts}`,['#FFD800','#FFD800','#FFAF00','#FF8205','#fff'][S.mult],S.mult>1);
   if(Math.random()<.3)txt(o.x+rnd(-30,30),o.y-U*1.7,pick(QUIP),'#FF8205');
   A.slice(1+Math.min(S.streak,16)*.035);A.ding(1+Math.min(S.streak,16)*.04);buzz(HP.slice);shake(3+S.mult);hitstop=Math.max(hitstop,.045)}
- else if(o.type==='no'){breakStreak(o.x,o.y);S.score=Math.max(0,S.score-5);S.fa++;txt(o.x,o.y-U,L('Fausse alerte −5','False alarm −5'),'#c9c9c9');A.bad();buzz(HP.bad);shake(4);addXP(-2);say(VL.fa,'laugh')}
- else if(o.type==='lg'){S.legit++;A.slice(.7);buzz(HP.human);addXP(-6);say(VL.human,'laugh',1);lose(L('Accès légitime coupé !','Legit user cut off!'),o.x,o.y-U)}
+ else if(o.type==='no'){breakStreak(o.x,o.y);S.score=Math.max(0,S.score-5);S.fa++;txt(o.x,o.y-U,L('Fausse alerte −5','False alarm −5'),'#c9c9c9');A.bad();buzz(HP.bad);shake(4);addXP(-2);say(VL.fa,'laugh');if(!S.hFa){S.hFa=1;hsay(HL.fa,1300)}}
+ else if(o.type==='lg'){S.legit++;A.slice(.7);buzz(HP.human);addXP(-6);say(VL.human,'laugh',1);if(!S.hHu){S.hHu=1;hsay(HL.human,1500)}lose(L('Accès légitime coupé !','Legit user cut off!'),o.x,o.y-U)}
  else power(o)}
 function power(o){A.power();buzz(HP.power);hitstop=.08;
- if(o.type==='ts'){S.slow=4;A.slow();banner(L('Prévision Timestral','Timestral forecast'),L('le temps ralentit · 6 h d’avance','time slows down · 6 h ahead'),'#FFD800');say(VL.ts,'mad',1)}
- if(o.type==='ch'){S.xray=6;banner('ClickHouse','SELECT * FROM ssh_risk WHERE level = act · points ×2','#FAFF69');say(VL.ch,'mad',1)}
- if(o.type==='lf'){const up=S.lives<S.maxL;if(up){S.lives++;drawLives()}else S.score+=50;banner(L('Trace Langfuse','Langfuse trace'),up?L('chaque décision tracée · +1 café','every decision traced · +1 coffee'):L('chaque décision tracée · +50','every decision traced · +50'),'#EDEDED');say(VL.lf,'mad',1)}
- if(o.type==='mi'){S.ap=3.5;$('apn').textContent=objs.filter(q=>q.type==='th'&&!q.idle).length;$('ap').hidden=false;setTimeout(()=>$('apok').focus({preventScroll:true}),30)}}
+ if(o.type==='ts'){S.slow=4;A.slow();banner(L('Prévision Timestral','Timestral forecast'),L('le temps ralentit · 6 h d’avance','time slows down · 6 h ahead'),'#FFD800');say(VL.ts,'mad',1);hsay(HL.ts,1500)}
+ if(o.type==='ch'){S.xray=6;banner('ClickHouse','SELECT * FROM ssh_risk WHERE level = act · points ×2','#FAFF69');say(VL.ch,'mad',1);hsay(HL.ch,1500)}
+ if(o.type==='lf'){const up=S.lives<S.maxL;if(up){S.lives++;drawLives()}else S.score+=50;banner(L('Trace Langfuse','Langfuse trace'),up?L('chaque décision tracée · +1 café','every decision traced · +1 coffee'):L('chaque décision tracée · +50','every decision traced · +50'),'#EDEDED');say(VL.lf,'mad',1);hsay(HL.lf,1500)}
+ if(o.type==='mi'){hsay(HL.mi);S.ap=3.5;$('apn').textContent=objs.filter(q=>q.type==='th'&&!q.idle).length;$('ap').hidden=false;setTimeout(()=>$('apok').focus({preventScroll:true}),30)}}
 function decide(ok){if(!S||S.ap<=0)return;S.ap=0;$('ap').hidden=true;
  if(ok){S.stroke=0;objs.filter(q=>q.type==='th'&&!q.idle).forEach(q=>slice(q,rnd(-1,1)));S.approved++;const n=S.stroke;endStroke();
   banner('Approve ✓',n?L(`${n} campagnes limitées · tracé dans Langfuse`,`${n} campaigns rate-limited · traced in Langfuse`):L('rien en vol, mais c’est tracé','nothing in flight, but it’s traced'),'#7fd88f');S.score+=15;say(VL.mi,'mad',1);const bo=objs.find(q=>q.type==='big');if(bo)hitBoss(bo,6)}
@@ -580,7 +631,7 @@ function cut(a,b){
 function hitBoss(o,d){if(S.dead>=0)return;S.bossHits+=d;{const b=Math.floor(S.el/3);S.tl[b]=S.tl[b]||[0,0];S.tl[b][0]+=d}o.hp=Math.max(0,o.hp-d);o.fl=.14;const pts=20*d*S.mult;S.score+=pts;bump();A.thunk(o.max-o.hp);A.ding(1+(o.max-o.hp)*.04);shake(4+d);buzz(HP.boss);addXP(.5*d);hitstop=Math.max(hitstop,.04);
  burst(o,['#FFD800','#FF8205','#E10500'],8+4*d);txt(o.x+rnd(-60,60),o.y-U*2.4,`+${pts}`,'#FFD800',d>1);rings.push({x:o.x,y:o.y,c:'#FF8205',t:0,m:U*3});
  if(!o.half&&o.hp<=o.max/2&&o.hp>0){o.half=1;say(L('Aïe ! Mon beau botnet !','Ouch! My beautiful botnet!'),'mad',1)}
- if(o.hp<=0){o.dying=1.3;S.score+=500;S.hit++;bump();S.cause='win';S.dead=4;A.strike();shake(12);buzz(HP.bossIn);banner(L('Coup critique !','Critical hit!'),L('le botnet vacille…','the botnet is wobbling…'),'#FFD800');say(L('Noooon ! Mon botnet !','Nooooo! My botnet!'),'mad',1);addXP(99);
+ if(o.hp<=0){o.dying=1.3;S.score+=500;S.hit++;bump();S.cause='win';S.dead=4;A.strike();shake(12);buzz(HP.bossIn);banner(L('Coup critique !','Critical hit!'),L('le botnet vacille…','the botnet is wobbling…'),'#FFD800');say(L('Noooon ! Mon botnet !','Nooooo! My botnet!'),'mad',1);hsay(HL.win,900);addXP(99);
   unlock('win');if(!S.legit)unlock('nohuman');if(!S.autoN)unlock('solo');if(!nOn())unlock('extreme')}}
 function explodeBoss(o){objs.splice(objs.indexOf(o),1);const m=SPR.th.m,P=SPR.th.p,cell=U*.36,w=m[0].length,h=m.length;
  m.forEach((r,y)=>[...r].forEach((ch,i)=>{if(ch==='.')return;const px=o.x+(i-w/2+.5)*cell,py=o.y+(y-h/2+.5)*cell,a=Math.atan2(py-o.y,px-o.x)+rnd(-.3,.3),v=rnd(U*4,U*13);parts.push({k:0,x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-U*3,c:P[ch],l:rnd(1.4,2.4),s:cell*.95})}));
@@ -613,25 +664,44 @@ function addXP(d){const b=rankOf(S.xp);S.xp=cl(S.xp+d,0,S.cause==='win'?50:49.9)
  else if(d<0)flashLv('down');else if(d>=3)flashLv('up');updRank()}
 function drawAuto(){const ok=nOn()===4,b=$('autob');b.hidden=!S||!S.on;b.setAttribute('aria-pressed',!!(S&&S.auto));
  $('autot').textContent=S&&S.auto?L('Six hours ahead : ON','Six hours ahead: ON'):L('Activer Six hours ahead','Turn on Six hours ahead');$('autos').textContent=!ok?L('1 clic : les 4 outils et le pilote auto','1 tap: all 4 tools and autopilot'):S.auto?L(`${S.autoN} coupes · touche pour reprendre la main`,`${S.autoN} slashes · tap to take back control`):L('l’agent coupe les attaques, tu approuves','the agent slashes attacks, you approve')}
-$('autob').addEventListener('click',()=>{if(!S||!S.on||S.dead>=0)return;if(nOn()<4){Object.keys(T).forEach(k=>T[k]=true);drawTools();S.maxL=3;drawLives();S.auto=false}S.auto=!S.auto;if(S.auto){S.autoAct=(S.autoAct||0)+1;banner(L('Six hours ahead : pilote auto','Six hours ahead: autopilot'),L('l’agent coupe les attaques, tu approuves','the agent slashes attacks, you approve'),'#FF8205');A.power();buzz(HP.up);say(L('NON ! Pas Six hours ahead ! Éteins ça tout de suite !','NO! Not Six hours ahead! Turn it off right now!'),'mad',1)}else{banner(L('Pilote auto coupé','Autopilot off'),L('à toi de jouer','your turn'),'#c9c9c9');A.click();say(L('Voilà, éteins ta solution. C’est mieux.','That’s it, turn your solution off. Much better.'),'laugh',1)}drawAuto()});
+$('autob').addEventListener('click',()=>{if(!S||!S.on||S.dead>=0)return;if(nOn()<4){Object.keys(T).forEach(k=>T[k]=true);drawTools();S.maxL=3;drawLives();S.auto=false}S.auto=!S.auto;if(S.auto){S.autoAct=(S.autoAct||0)+1;banner(L('Six hours ahead : pilote auto','Six hours ahead: autopilot'),L('l’agent coupe les attaques, tu approuves','the agent slashes attacks, you approve'),'#FF8205');A.power();buzz(HP.up);say(L('NON ! Pas Six hours ahead ! Éteins ça tout de suite !','NO! Not Six hours ahead! Turn it off right now!'),'mad',1);hsay(HL.onAuto,1400)}else{banner(L('Pilote auto coupé','Autopilot off'),L('à toi de jouer','your turn'),'#c9c9c9');A.click();say(L('Voilà, éteins ta solution. C’est mieux.','That’s it, turn your solution off. Much better.'),'laugh',1)}drawAuto()});
 function autoStep(rdt,now){if(!S.auto||S.dead>=0)return;S.autoT+=rdt;if(S.ap>0)decide(true);S.autoCd-=rdt;if(S.autoCd>0)return;
  const t=objs.find(o=>!o.idle&&o.type==='th'&&o.y<H-U*.6&&now-o.born>180);
  const fire=o=>lasers.push({x:W/2,y:H-70,tx:o.x,ty:o.y,t:0});
  if(t){fire(t);AUTO=true;slice(t,rnd(-1.2,1.2));AUTO=false;S.autoN++;S.autoCd=.11;drawAuto();return}
  const b=objs.find(o=>o.type==='big'&&!o.esc&&o.y<H*.55);if(b){fire(b);AUTO=true;hitBoss(b,1);AUTO=false;S.autoN++;S.autoCd=.16;drawAuto()}}
 function levelClear(){S.phase='clear';S.ct=1.9;const bonus=100*(S.lvl+1);S.score+=bonus;bump();const up=T.lf&&S.lives<S.maxL;if(up){S.lives++;drawLives()}
- banner(L(`${LV[S.lvl].n} réussi !`,`${LV[S.lvl].n} cleared!`),`+${bonus}${up?L(' · +1 café',' · +1 coffee'):''}`,'#7fd88f');A.fanfare();confetti(W*.3,H*.55,40);confetti(W*.7,H*.55,40);buzz(HP.level);addXP(3);if(!S.lvErr)unlock('clean');say(VL.clear,'mad',1)}
-function beginLevel(){const Lv=LV[S.lvl];S.phase='play';S.lvErr=0;setTimeout(()=>say(S.lvl===0&&!nOn()?L('Mode Extrême, sans outils ? Tu me plais, toi.','Extreme mode, no tools? I like you.'):VL['l'+S.lvl],'laugh',1),S.lvl===0&&S.tut.length?6200:700);S.lt=0;S.tail=0;S.tk=-1;S.next=S.tut.length?5.4:.8;S.plan=Lv.pl.filter(q=>T[q[1]]);GM=Lv.g*(1+.06*(4-nOn()));G=H*1.15*GM;banner(Lv.n,Lv.sub,'#FF8205');A.combo(S.lvl+2)}
-function beginBoss(){S.phase='boss';S.bt=BOSS_T;S.tk=-1;S.next=2.5;S.plan=[[3,'mi'],[7.5,'ts']].filter(q=>T[q[1]]);GM=1.1*(1+.06*(4-nOn()));G=H*1.15*GM;banner(L('BOSS : le botnet','BOSS: the botnet'),L('05:30 · tape-le sans t’arrêter !','05:30 · slash it non-stop!'),'#FF5A3C');A.boom();shake(12);buzz(HP.bossIn);spawn('big');unlock('boss');say(L('Voici mon botnet. Tu ne verras pas 06:00 !','Behold my botnet. You won’t see 06:00!'),'laugh',1)}
+ banner(L(`${LV[S.lvl].n} réussi !`,`${LV[S.lvl].n} cleared!`),`+${bonus}${up?L(' · +1 café',' · +1 coffee'):''}`,'#7fd88f');A.fanfare();confetti(W*.3,H*.55,40);confetti(W*.7,H*.55,40);buzz(HP.level);addXP(3);if(!S.lvErr)unlock('clean');say(VL.clear,'mad',1);hsay(HL.clear,1300)}
+function beginLevel(){const Lv=LV[S.lvl];S.phase='play';S.lvErr=0;setTimeout(()=>say(S.lvl===0&&!nOn()?L('Mode Extrême, sans outils ? Tu me plais, toi.','Extreme mode, no tools? I like you.'):VL['l'+S.lvl],'laugh',1),S.lvl===0&&S.tut.length?6200:700);{const d=(S.lvl===0&&S.tut.length?6200:700)+2300;hsay(S.lvl===0?(nOn()?HL.l0on:HL.l0off):S.auto?HL.autoKeep:S.lvl===1?HL.auto:HL.auto2,d)}S.lt=0;S.tail=0;S.tk=-1;S.next=S.tut.length?5.4:.8;S.plan=Lv.pl.filter(q=>T[q[1]]);GM=Lv.g*(1+.06*(4-nOn()));G=H*1.15*GM;banner(Lv.n,Lv.sub,'#FF8205');A.combo(S.lvl+2)}
+function beginBoss(){S.phase='boss';S.bt=BOSS_T;S.tk=-1;S.next=2.5;S.plan=[[3,'mi'],[7.5,'ts']].filter(q=>T[q[1]]);GM=1.1*(1+.06*(4-nOn()));G=H*1.15*GM;banner(L('BOSS : le botnet','BOSS: the botnet'),L('05:30 · tape-le sans t’arrêter !','05:30 · slash it non-stop!'),'#FF5A3C');A.boom();shake(12);buzz(HP.bossIn);spawn('big');unlock('boss');say(L('Voici mon botnet. Tu ne verras pas 06:00 !','Behold my botnet. You won’t see 06:00!'),'laugh',1);hsay(S.auto?HL.bossAuto:HL.boss,1900)}
 function best(){try{return+localStorage.getItem('astreinte-best')||0}catch(e){return 0}}
-function show(id){$('vil').hidden=true;['start','end','credits','pause','dash','share'].forEach(k=>$(k).hidden=k!==id)}
+function show(id){$('vil').hidden=true;$('hero').hidden=true;['start','end','credits','pause','dash','share','lbov'].forEach(k=>$(k).hidden=k!==id)}
 function start(lv){lv=typeof lv==='number'?lv:0;
  A.unlock();A.click();objs=[];bits=[];parts=[];txts=[];bans=[];rings=[];streaks=[];paused=false;
  const tut=lv===0&&!tutDone?[[.3,'th',L('Coupe : ça va grossir !','Slash: it will grow!'),.5],[2.1,'no',L('Bruit : laisse passer','Noise: let it go'),.32],[3.9,'lg',L('Humain : ne touche pas','Human: don’t touch'),.68]]:[];if(tut.length)tutDone=true;
- S={on:true,lvl:lv,startLvl:lv,phase:'play',lt:0,bt:0,ct:0,next:1,tut,score:0,lives:T.lf?3:2,maxL:T.lf?3:2,xp:0,hit:0,total:0,fa:0,legit:0,slow:0,xray:0,ap:0,flash:0,first:lv===0,stroke:0,maxCombo:0,approved:0,dead:-1,tail:0,plan:[],tk:-1,cause:'',streak:0,mult:1,disp:0,auto:false,autoCd:0,autoN:0,autoT:0,el:0,log:[],tl:[],bossHits:0,n:0,newB:[],lvErr:0,best:best(),rec:0,wflash:0};
- show(null);$('hud').hidden=false;$('prog').hidden=false;$('pyr').hidden=false;$('pyr').className='pyr';updRank();drawAuto();$('vil').hidden=false;$('vil').className='';$('ap').hidden=true;drawLives();if(lv<3)beginLevel();else beginBoss();hud()}
-function postText(){const play=GAME+(EN?'?lang=en':'');return EN?`${S.cause==='win'?'I cleared all 3 levels and took down the botnet':'I reached '+(S.lvl>2?'the boss':'level '+(S.lvl+1))} in the SOC on-call game “Six hours ahead” (${DIFF[nOn()][0]} mode): ${fmt(S.score)} pts, rank ${RANKS[rankOf(S.xp)][0]}, ${S.hit}/${S.total} escalations contained. Can you beat that?\n\nThe real agent (Mistral Large 4 + Timestral + ClickHouse + Langfuse) predicts which SSH attacks will escalate within 6 h: −85% false alerts, and a human always approves.\n\nPlay: ${play}\nProject code: ${REPO}\nGame code: ${GREPO}\n\n#Mistral #ClickHouse #Langfuse #Cybersecurity #Hackathon`
- :`${S.cause==='win'?'J’ai terminé les 3 niveaux et démantelé le botnet':'J’ai atteint le '+(S.lvl>2?'boss':'niveau '+(S.lvl+1))} de l'astreinte SOC « Six hours ahead » (mode ${DIFF[nOn()][0]}) : ${fmt(S.score)} pts, niveau ${RANKS[rankOf(S.xp)][0]}, ${S.hit}/${S.total} escalades contenues. Qui fait mieux ?\n\nLe vrai agent (Mistral Large 4 + Timestral + ClickHouse + Langfuse) prévoit quelles attaques SSH vont s'aggraver dans les 6 h : −85 % de fausses alertes, et un humain valide toujours.\n\nJouer : ${play}\nCode du projet : ${REPO}\nCode du jeu : ${GREPO}\n\n#Mistral #ClickHouse #Langfuse #Cybersécurité #Hackathon`}
+ S={on:true,lvl:lv,startLvl:lv,phase:'play',lt:0,bt:0,ct:0,next:1,tut,score:0,lives:T.lf?3:2,maxL:T.lf?3:2,xp:0,hit:0,total:0,fa:0,legit:0,slow:0,xray:0,ap:0,flash:0,first:lv===0,stroke:0,maxCombo:0,approved:0,dead:-1,tail:0,plan:[],tk:-1,cause:'',streak:0,mult:1,disp:0,auto:false,autoCd:0,autoN:0,autoT:0,el:0,log:[],tl:[],bossHits:0,n:0,hFa:0,hHu:0,lbRank:'',newB:[],lvErr:0,best:best(),rec:0,wflash:0};
+ show(null);$('hud').hidden=false;$('prog').hidden=false;$('pyr').hidden=false;$('pyr').className='pyr';updRank();drawAuto();$('vil').hidden=false;$('vil').className='';$('hero').hidden=false;$('hero').className='';$('ap').hidden=true;drawLives();if(lv<3)beginLevel();else beginBoss();hud()}
+function postText(){const play=GAME+(EN?'?lang=en':''),win=S.cause==='win',rk=S.lbRank?L(` (${S.lbRank} au classement)`,` (${S.lbRank} on the leaderboard)`):'',rn=RANKS[rankOf(S.xp)][0];
+ const team='Aroua Biri, Julien Nicolas, Gabriel Concordel, Stephan Lagerwaard'+L(' et ',' and ')+'Alexis Gaucher';
+ return EN?`🌙 ${win?'I survived the SOC night shift and took down the botnet':'I tried to survive the SOC night shift… and reached '+(S.lvl>2?'the boss':'level '+(S.lvl+1))} in “Astreinte de nuit”: ${fmt(S.score)} pts${rk}, rank ${rn}.\n\nThink you can do better? 1 minute, right from your phone 👉 ${play}\n\nThe game stages Six hours ahead, our on-call SOC agent from the Ahead of Time hackathon: Mistral Large 4 + Timestral + ClickHouse + Langfuse predict which SSH attacks will escalate within 6 h. −85% false alerts, and a human always approves.\n\nGame designed by Martin Alquier (${MARTIN_LI}) with ${team}.\nCode: ${REPO}\n\n#Mistral #ClickHouse #Langfuse #Cybersecurity #Hackathon #GameDesign`
+ :`🌙 ${win?'J’ai survécu à l’astreinte SOC de nuit et démantelé le botnet':'J’ai tenté de survivre à l’astreinte SOC de nuit… et atteint '+(S.lvl>2?'le boss':'le niveau '+(S.lvl+1))} dans « Astreinte de nuit » : ${fmt(S.score)} pts${rk}, rang ${rn}.\n\nTu crois faire mieux ? 1 minute, directement sur ton téléphone 👉 ${play}\n\nLe jeu met en scène Six hours ahead, notre agent d’astreinte SOC du hackathon Ahead of Time : Mistral Large 4 + Timestral + ClickHouse + Langfuse prévoient quelles attaques SSH vont s’aggraver dans les 6 h. −85 % de fausses alertes, et un humain valide toujours.\n\nJeu conçu par Martin Alquier (${MARTIN_LI}) avec ${team}.\nCode : ${REPO}\n\n#Mistral #ClickHouse #Langfuse #Cybersécurité #Hackathon #GameDesign`}
+const setLi=()=>$('li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(postText());
+const sbf=(q,o={})=>fetch(SB+q,{...o,headers:{apikey:SBK,'Content-Type':'application/json',...(o.headers||{})}});
+let PSEUDO='',lbSent=false;try{PSEUDO=localStorage.getItem('astreinte-pseudo')||''}catch(e){}
+async function lbTop(n){const r=await sbf(`/leaderboard?select=name,score,mode,win,auto&order=score.desc,created_at.asc&limit=${n}`);if(!r.ok)throw new Error(r.status);return r.json()}
+async function lbAbove(v){const r=await sbf(`/leaderboard?select=score&score=gt.${Math.round(v)}&limit=5000`);if(!r.ok)throw new Error(r.status);return (await r.json()).length}
+const lbRows=rows=>rows.length?rows.map((r,i)=>`<li class="${PSEUDO&&r.name.toLowerCase()===PSEUDO.toLowerCase()?'me':''}"><b>${i+1}</b><span>${esc(r.name)}<i>${esc(DIFF[r.mode]?DIFF[r.mode][0]:'')}${r.auto?' · auto':''}</i></span><b>${fmt(r.score)}</b></li>`).join(''):`<li><b></b><span>${L('Personne encore. Sois le premier !','Nobody yet. Be the first!')}</span><b></b></li>`;
+const LBERR=()=>L('Classement indisponible ici. Ouvre la version GitHub du jeu pour y entrer.','Leaderboard unavailable here. Open the GitHub version of the game to enter it.');
+async function lbRefresh(){try{$('lbl').innerHTML=lbRows(await lbTop(5));if(lbSent){S.lbRank='#'+(await lbAbove(S.score)+1);$('lbrank').textContent=S.lbRank;setLi()}}catch(e){$('lbmsg').textContent=LBERR()}}
+async function lbSubmit(){const n=$('pseudo').value.trim().replace(/\s+/g,' ');if(!PRX.test(n)){$('lbmsg').textContent=L('Pseudo : 2 à 16 caractères (lettres, chiffres, espace . _ -).','Nickname: 2 to 16 characters (letters, digits, space . _ -).');return}
+ PSEUDO=n;try{localStorage.setItem('astreinte-pseudo',n)}catch(e){}
+ if(S.score<=0){$('lbmsg').textContent=L('Marque des points pour entrer au classement.','Score some points to enter the leaderboard.');lbRefresh();return}
+ $('lbgo').disabled=true;$('lbmsg').textContent=L('Envoi…','Sending…');
+ try{const r=await sbf('/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:n,score:Math.min(15000,Math.round(S.score)),mode:nOn(),win:S.cause==='win',auto:!!S.autoN,lang:LANG})});
+  if(!r.ok)throw new Error(r.status);lbSent=true;$('lbf').hidden=true;$('lbmsg').innerHTML=L(`Score enregistré pour <b>${esc(n)}</b>. <button class="lk" id="lbchg">Changer de pseudo</button>`,`Score saved for <b>${esc(n)}</b>. <button class="lk" id="lbchg">Change nickname</button>`);
+  $('lbchg').onclick=()=>{$('lbf').hidden=false;$('lbgo').disabled=false;lbSent=false;$('pseudo').focus()};await lbRefresh()}
+ catch(e){$('lbgo').disabled=false;$('lbmsg').textContent=e instanceof TypeError?LBERR():L('Envoi refusé (trop rapide ?). Réessaie dans quelques secondes.','Rejected (too fast?). Try again in a few seconds.')}}
+async function openLb(from){back=from;show('lbov');A.click();$('lbl2').innerHTML='';$('lbmsg2').textContent=L('Chargement…','Loading…');try{$('lbl2').innerHTML=lbRows(await lbTop(20));$('lbmsg2').textContent=PSEUDO?L(`Ton pseudo : ${PSEUDO}`,`Your nickname: ${PSEUDO}`):''}catch(e){$('lbmsg2').textContent=LBERR()}}
 function finish(){
  S.on=false;S.ap=0;$('ap').hidden=true;$('hud').hidden=true;$('prog').hidden=true;$('pyr').hidden=true;$('autob').hidden=true;objs=objs.filter(o=>o.idle);GM=1;G=H*1.15;
  const ok=S.cause==='win',b=S.best,nb=Math.max(b,S.score);try{localStorage.setItem('astreinte-best',nb)}catch(e){}
@@ -654,7 +724,8 @@ function finish(){
  $('bcount').textContent=`${BAD.size}/${BADGES.length}`;$('bgrid').innerHTML=BADGES.map(([id,sh,lb])=>`<div class="bd${BAD.has(id)?' on':''}${S.newB.includes(id)?' new':''}" title="${lb}"><b>${sh}</b>${lb}</div>`).join('');
  const nx=BADGES.find(q=>!BAD.has(q[0]));const nxt=nx?L(`Prochain défi : <b>${nx[2]}</b>.`,`Next challenge: <b>${nx[2]}</b>.`):'';$('bnext').innerHTML=S.newB.length?L(`<b>+${S.newB.length} succès</b> débloqué${S.newB.length>1?'s':''} cette partie. `,`<b>+${S.newB.length} achievement${S.newB.length>1?'s':''}</b> unlocked this game. `)+nxt:nx?nxt:L('<b>Tous les succès débloqués.</b> Respect.','<b>All achievements unlocked.</b> Respect.');
  $('best2').textContent=S.score>b?L('Nouveau record sur cet appareil !','New record on this device!'):L(`Record sur cet appareil : ${fmt(nb)} pts`,`Best on this device: ${fmt(nb)} pts`);
- $('li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(postText());
+ setLi();lbSent=false;$('lbf').hidden=false;$('lbgo').disabled=false;$('lbmsg').textContent='';$('lbrank').textContent='';$('lbl').innerHTML='';$('pseudo').value=PSEUDO;if(PSEUDO&&S.score>0)lbSubmit();else lbRefresh();
+ $('hend').textContent=EN?(ok?(S.autoN?'“Great teamwork! Next challenge: win without the autopilot.”':nOn()<4?'“Won without the full solution? Respect.”':'“We make a great team. Try Extreme mode for the ultimate achievement!”'):nOn()<4?'“Turn on Six hours ahead next time: I’ll see the attacks 6 h early for you.”':'“From level 2, tap Six hours ahead at the bottom: I slash on autopilot.”'):(ok?(S.autoN?'« Super travail d’équipe ! Prochain défi : gagner sans le pilote auto. »':nOn()<4?'« Gagner sans la solution complète ? Respect. »':'« On forme une belle équipe. Tente le mode Extrême pour le succès ultime ! »'):nOn()<4?'« Active Six hours ahead la prochaine fois : je verrai les attaques 6 h avant pour toi. »':'« Dès le niveau 2, touche Six hours ahead en bas : je coupe en automatique. »');
  S.termL=ok?[['cmd','soc.oncall --night 2026-12-05'],['ok',L('✓ 3 niveaux · botnet démantelé','✓ 3 levels · botnet taken down')],['ok',L(`✓ ${S.hit} rate-limits proposés, ${S.approved} validations Mistral`,`✓ ${S.hit} rate-limits proposed, ${S.approved} Mistral approvals`)],['com',L(`# mode ${DIFF[nOn()][0]} · ${nOn()}/4 outils · aucune action sans Approve`,`# ${DIFF[nOn()][0]} mode · ${nOn()}/4 tools · no action without Approve`)]]
   :[['cmd','soc.oncall --night 2026-12-05'],['err',L(`✗ ${S.cause==='boss'?'botnet échappé':'plus de café'} à ${clockOf()}`,`✗ ${S.cause==='boss'?'botnet escaped':'out of coffee'} at ${clockOf()}`)],['err',L(`✗ ${S.total-S.hit} escalades passées · ${S.legit} accès coupés`,`✗ ${S.total-S.hit} escalations missed · ${S.legit} users cut off`)],['com',L(`# mode ${DIFF[nOn()][0]} · ${nOn()}/4 outils`,`# ${DIFF[nOn()][0]} mode · ${nOn()}/4 tools`)]];
  show('end');const t0=performance.now(),dur=Math.min(1400,400+S.score/3),fin=S.score;
@@ -692,7 +763,9 @@ $('pz').addEventListener('click',()=>pause(true));$('resume').addEventListener('
 $('quit').addEventListener('click',()=>{paused=false;S.on=false;$('hud').hidden=true;$('prog').hidden=true;$('pyr').hidden=true;$('autob').hidden=true;$('ap').hidden=true;objs=[];GM=1;G=H*1.15;show('start');go(3)});
 let back='start';
 const openCr=from=>{back=from;show('credits');A.click()};
-$('cr1').addEventListener('click',()=>openCr('start'));$('cr2').addEventListener('click',()=>openCr('share'));$('crx').addEventListener('click',()=>show(back));
+$('cr1').addEventListener('click',()=>openCr('start'));$('lb1').addEventListener('click',()=>openLb('start'));$('lb2').addEventListener('click',()=>openLb('share'));$('lbx').addEventListener('click',()=>show(back));
+$('lbgo').addEventListener('click',lbSubmit);$('pseudo').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lbSubmit()}});if(EN)$('pseudo').placeholder='Your nickname';
+$('li').addEventListener('click',()=>{try{navigator.clipboard.writeText(postText())}catch(e){}$('linote').textContent=L('Texte du post copié aussi : si LinkedIn ne l’affiche pas, colle-le.','Post text copied too: if LinkedIn doesn’t show it, just paste it.')});$('cr2').addEventListener('click',()=>openCr('share'));$('crx').addEventListener('click',()=>show(back));
 ['gh2','gh3'].forEach(k=>$(k).href=REPO);$('gh4').href=GREPO;
 $('team').innerHTML=TEAM.map((n,i)=>`<div style="animation-delay:${i*.08}s"><div class="av">${n.split(' ').map(w=>w[0]).join('')}</div>${n}</div>`).join('');
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(postText());$('copy').textContent=L('Copié ✓','Copied ✓')}catch(e){$('copy').textContent=L('Copie refusée','Copy blocked')}setTimeout(()=>$('copy').textContent=L('Copier le post','Copy the post'),1800)});
@@ -711,7 +784,7 @@ const setLang=l=>{try{localStorage.setItem('astreinte-lang',l)}catch(e){}const u
 $('lgfr').setAttribute('aria-pressed',!EN);$('lgen').setAttribute('aria-pressed',EN);$('lgfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('lgen').addEventListener('click',()=>{if(!EN)setLang('en')});
 $('allgo').addEventListener('click',()=>{Object.keys(T).forEach(k=>T[k]=true);drawTools();start(againLv)});
 drawTools();
-VA=spr('vil').toDataURL();VB=spr('vil2').toDataURL();document.querySelectorAll('.vimg').forEach(i=>i.src=VA);$('vimg').src=VA;
+VA=spr('vil').toDataURL();VB=spr('vil2').toDataURL();HA=spr('hero').toDataURL();HB=spr('hero2').toDataURL();document.querySelectorAll('.himg').forEach(i=>i.src=HA);$('himg').src=HA;document.querySelectorAll('.vimg').forEach(i=>i.src=VA);$('vimg').src=VA;
 ['mli1','mli2','mli3'].forEach(id=>{if(MARTIN_LI){$(id).href=MARTIN_LI;$(id).hidden=false}});
 ['th','no','lg'].forEach(k=>$('r-'+k).src=spr(k).toDataURL());$('pbi').src=spr('th').toDataURL();
 const g2=$('scene').getContext('2d'),STARS=Array.from({length:6},()=>[65+Math.random()*26,13+Math.random()*20]);
@@ -730,7 +803,7 @@ function scene(now){const g=g2,t=(now-sT0)/1000,ph=t%3.4,ring=ph>2.1,n=Math.floo
  if(ring){g.fillStyle='#fff';g.fillRect(66,38,34,11);g.fillRect(69,49,3,3);g.fillStyle='#E10500';g.fillText(L('ALERTE','ALERT!'),69,46);g.fillStyle='#FFD800';g.fillText('!?',23,44)}
  else{g.fillStyle='#9cc8ff';for(let i=0;i<3;i++){const q=(ph+i*.7)%2.1;g.globalAlpha=1-q/2.1;g.fillText('z',24+q*5,47-q*7)}g.globalAlpha=1}
  const m=n*9;g.fillStyle='#FF8205';g.fillText(L(`réveils : ${n}`,`wake-ups: ${n}`),4,9);g.fillStyle='#9a9a9a';g.fillText(`${String((23+Math.floor(m/60))%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,4,18)}
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
  if(k==='s'&&S&&S.on){$('autob').click();return}
  if(k==='m')setMute(!A.mute);
  else if((k==='p'||k==='escape')&&S&&S.on&&S.ap<=0)pause(!paused);
@@ -771,7 +844,7 @@ function loop(now){
    const ty=H*.44,tt=now/1000;if(o.y>ty+3){o.y-=Math.max(U*3,(o.y-ty)*3)*rdt}else{o.x=W/2+Math.sin(tt*1.5)*W*.2;o.y=ty+Math.sin(tt*2.4)*H*.05}continue}
   step(o,play?g:dt*.8);
   if(o.dis&&o.vy>-G*.3){o.dis=false;rings.push({x:o.x,y:o.y,c:'#FF5A3C',t:0,m:U*1.8});if(play)A.tick()}
-  if(o.vy>0&&o.y>H+U*3){objs.splice(objs.indexOf(o),1);if(!o.idle&&o.type==='th'&&play&&S.dead<0){rec('miss',o,false);if(!S.nudged&&!S.auto&&S.lives>1){S.nudged=1;say(L('Surtout, n’appuie pas sur « Six hours ahead » en bas…','Whatever you do, don’t press “Six hours ahead” down there…'),'laugh',1)}else say(VL.miss,'laugh');buzz(HP.miss);addXP(-2);lose(L('Escalade manquée','Escalation missed'),o.x,H-U*1.5)}}}
+  if(o.vy>0&&o.y>H+U*3){objs.splice(objs.indexOf(o),1);if(!o.idle&&o.type==='th'&&play&&S.dead<0){rec('miss',o,false);if(!S.nudged&&!S.auto&&S.lives>1){S.nudged=1;say(L('Surtout, n’appuie pas sur « Six hours ahead » en bas…','Whatever you do, don’t press “Six hours ahead” down there…'),'laugh',1);hsay(HL.nudge,1700)}else say(VL.miss,'laugh');buzz(HP.miss);addXP(-2);lose(L('Escalade manquée','Escalation missed'),o.x,H-U*1.5)}}}
  for(const b of bits.slice()){step(b,g);b.life-=rdt;if(b.life<=0||b.y>H+U*4)bits.splice(bits.indexOf(b),1)}
  for(const p of parts.slice()){const dr=Math.max(0,1-(p.k===2?2.2:.7)*g);p.vx*=dr;p.vy=p.vy*dr+G*(p.k===2?.35:.6)*g;p.x+=p.vx*g;p.y+=p.vy*g;p.l-=rdt;if(p.r!==undefined)p.r+=p.vr*g;if(p.ph!==undefined)p.ph+=g*9;if(p.l<=0)parts.splice(parts.indexOf(p),1)}
  for(const t of txts.slice()){t.t+=rdt;t.y-=U*.8*rdt;if(t.t>1.1)txts.splice(txts.indexOf(t),1)}

@@ -13,7 +13,8 @@ Le jeu existe en français et en anglais (bouton FR / EN en haut de l'intro, ou 
 - Un seul fichier `index.html`, sans dépendance : canvas 2D, pixel art généré, sons synthétisés en WebAudio.
 - Jouable au doigt sur téléphone et à la souris.
 - Les 4 briques de la solution sont des bonus en jeu, et le bouton « Six hours ahead » active le pilote auto.
-- Fin de partie : dashboard façon Langfuse / ClickHouse, succès, partage LinkedIn.
+- Deux personnages : le Baron Brute-Force commente ta partie pour te faire perdre, Sixtine (l'agent Six hours ahead) te donne les bons réflexes.
+- Fin de partie : classement en ligne par pseudo (Supabase), dashboard façon Langfuse / ClickHouse, succès débloqués en direct, post LinkedIn pré-rédigé.
 
 Pour le lancer en local, ouvre `index.html` dans un navigateur.
 
