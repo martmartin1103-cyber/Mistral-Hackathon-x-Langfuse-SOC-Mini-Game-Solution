@@ -155,6 +155,10 @@ blockquote{margin:16px 0 0;padding:0;font:700 17px/1.4 Sora,sans-serif;text-wrap
 .tpick.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .eg{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#a78bfa;color:#1a1033;font:800 15px Sora,sans-serif;flex:none}
 .tsub{font-size:12px;color:var(--mut);margin:2px 0 0}
+#dfx{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}#dfx i{position:absolute;left:0;top:0;width:8px;height:11px;border-radius:2px;font-style:normal;line-height:1}#dfx i.em{width:auto;height:auto;background:none!important;font-size:24px}
+.btn,.tpick button,.rpick button,.lpick button,.fbf button{transition:transform .12s}.btn:active,.tpick button:active,.rpick button:active,.lpick button:active{transform:scale(.94)}
+.rpick button[aria-pressed=true],.tpick button[aria-pressed=true]{animation:selp .35s cubic-bezier(.2,1.8,.4,1)}@keyframes selp{50%{transform:scale(1.07)}}
+.vote:not(.done){animation:wpop .5s cubic-bezier(.2,1.5,.4,1) both,vglow 1.6s ease-in-out infinite alternate}@keyframes vglow{to{box-shadow:0 0 22px #6aa3ff55}}
 .rpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}.rpick button{background:#1b1b1b;border:2px solid #3a3a3a;border-radius:14px;color:#fff;font:700 14px Sora,sans-serif;padding:10px;cursor:pointer;text-align:left;line-height:1.25}.rpick button[aria-pressed=true]{border-color:var(--o2);background:#2a1a12;box-shadow:0 0 0 3px #ff820533}.rpick.shake,.ppick.shake{animation:shk .4s}
 .ppick{margin:6px 0 10px}.ppick select,.vrow select{width:100%;box-sizing:border-box;background:#0f0f0f;border:2px solid var(--o2);border-radius:12px;color:#fff;font:700 16px Sora,sans-serif;padding:12px 10px}
 .vote{background:linear-gradient(135deg,#12203a,#141018);border:1px solid #6aa3ff66;border-radius:14px;padding:10px 12px;margin:0 0 8px;text-align:center;animation:wpop .5s cubic-bezier(.2,1.5,.4,1) both}.vote .vq{margin:0 0 8px;font:800 15px Sora,sans-serif}.vrow{display:flex;gap:8px}.vrow select{flex:1;min-width:0;border-color:#6aa3ff}.vrow .btn{width:auto;margin:0;padding:10px 16px;flex:none}.vote .vs{margin:6px 0 0;font-size:12px;color:var(--mut)}.vote.done{border-color:#4fbf6a88}
@@ -430,6 +434,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <div id="apbar"></div>
 </div>
 
+<div id="dfx"></div>
 <div class="ov hello" id="hello" hidden>
  <div class="card">
   <p class="kick" data-en="Six hours ahead · the mini-game">Six hours ahead · le mini-jeu</p>
@@ -936,7 +941,7 @@ function fbShow(){const q=FBQ.find(x=>!fbDone[x[0]]);if(!q){$('fb').hidden=true;
 $('fbf').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(!b||$('fbf').classList.contains('lock'))return;const v=+b.dataset.v;[...$('fbf').children].forEach((x,i)=>x.classList.toggle('on',i<v));$('fbs').textContent=FBL[v-1]});
 $('fbf').addEventListener('pointerleave',()=>{if($('fbf').classList.contains('lock')||$('fb').classList.contains('done'))return;[...$('fbf').children].forEach(x=>x.classList.remove('on'));$('fbs').textContent=L('Touche une flamme','Tap a flame')});
 $('fbf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('fbf').classList.contains('lock'))return;const v=+b.dataset.v,q=$('fbf').dataset.q;
- $('fbf').classList.add('lock');[...$('fbf').children].forEach((x,i)=>{x.classList.toggle('on',i<v);x.setAttribute('aria-checked',i===v-1);if(i<v)x.style.animationDelay=i*.06+'s'});$('fbs').textContent=FBL[v-1];A.ding(.9+v*.08);buzz(HP.tap);
+ $('fbf').classList.add('lock');[...$('fbf').children].forEach((x,i)=>{x.classList.toggle('on',i<v);x.setAttribute('aria-checked',i===v-1);if(i<v)x.style.animationDelay=i*.06+'s'});$('fbs').textContent=FBL[v-1];A.ding(.9+v*.08);buzz(HP.tap);pop(b,4+v*3,['🔥','✨'],.5+v*.15);
  fbDone[q]=v;try{localStorage.setItem('astreinte-fb',JSON.stringify(fbDone))}catch(e){}
  sbf('/feedback',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,team:TEAM_||null,lang:LANG,q,v})}).catch(()=>{});
  setTimeout(()=>{$('fbf').classList.remove('lock');if(FBQ.every(x=>fbDone[x[0]])){$('fb').classList.add('done');$('fbq').innerHTML=L('Merci pour ton avis ! 🔥','Thanks for your feedback! 🔥');$('fbf').innerHTML='';$('fbs').textContent='';setTimeout(()=>{$('fb').hidden=true},1800)}else fbShow()},700)});
@@ -1031,6 +1036,10 @@ const setLi=()=>$('li').href='https://www.linkedin.com/feed/?shareActive=true&te
 const sbf=(q,o={})=>fetch(SB+q,{...o,headers:{apikey:SBK,'Content-Type':'application/json',...(o.headers||{})}});
 let ROLE_='',PROJ_='',VOTED='';try{ROLE_=localStorage.getItem('astreinte-role')||'';PROJ_=localStorage.getItem('astreinte-proj')||'';VOTED=localStorage.getItem('astreinte-vote')||''}catch(e){}
 let PROJS=[['six-hours-ahead','Six hours ahead']];
+const FXC=['#FFD800','#FFAF00','#FF8205','#FA500F','#E10500','#fff','#7fd88f','#6aa3ff'];
+function pop(el,n=18,emo,pw=1){if(!el||!el.getBoundingClientRect)return;const b=el.getBoundingClientRect(),x0=b.left+b.width/2,y0=b.top+b.height/2,fx=$('dfx');if(!fx)return;for(let i=0;i<n;i++){const e=document.createElement('i'),a=Math.random()*6.283,v=(40+Math.random()*130)*pw,dx=Math.cos(a)*v,dy=Math.sin(a)*v-70*pw,r=Math.random()*720-360;
+ if(emo){e.textContent=emo[i%emo.length];e.className='em'}else e.style.background=FXC[i%FXC.length];fx.appendChild(e);
+ e.animate([{transform:`translate(${x0}px,${y0}px) scale(.3)`,opacity:1},{transform:`translate(${x0+dx}px,${y0+dy}px) scale(1) rotate(${r}deg)`,opacity:1,offset:.45},{transform:`translate(${x0+dx*1.2}px,${y0+dy+220}px) scale(.7) rotate(${r*2}deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>e.remove()}}
 const optTxt=p=>esc(p[1])+(p[2]?` · ${L('équipe','team')} n°${p[2]}`:''),myProj=()=>ROLE_==='team'&&PROJ_||null,projName=id=>(PROJS.find(p=>p[0]===id)||[0,id])[1];
 function fillProj(){const s=$('hproj');if(!s)return;const v=s.value||PROJ_;s.innerHTML=`<option value="">${L('— Choisis ton projet —','— Pick your project —')}</option>`+PROJS.map(p=>`<option value="${esc(p[0])}">${optTxt(p)}</option>`).join('');if(PROJS.some(p=>p[0]===v))s.value=v}
 sbf('/projects?select=id,name,pitch&order=sort.asc,name.asc').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){PROJS=j.map(p=>[p.id,p.name,((p.pitch||'').match(/n°\s*(\d+)/)||[])[1]||'']);fillProj()}}).catch(()=>{});
@@ -1042,7 +1051,7 @@ $('vgo').addEventListener('click',async()=>{const v=$('vsel').value;if(!v){$('vs
  if(v===myProj())return;$('vgo').disabled=true;A.click();
  let ok=0,dup=0;try{const r=await sbf('/votes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO,role:ROLE_||null,project:myProj(),vote_for:v})});ok=r.ok;dup=r.status===409}catch(e){}
  if(ok||dup){VOTED=v;try{localStorage.setItem('astreinte-vote',v)}catch(e){}$('vote').classList.add('done');$('vsel').disabled=true;
-  $('vs').innerHTML=ok?L(`✅ Merci ! Ton vote pour <b>${esc(projName(v))}</b> est enregistré.`,`✅ Thanks! Your vote for <b>${esc(projName(v))}</b> is in.`):L('Tu as déjà voté avec ce nom ✅','You already voted with this name ✅');if(ok){A.combo(3);buzz(HP.tap)}}
+  $('vs').innerHTML=ok?L(`✅ Merci ! Ton vote pour <b>${esc(projName(v))}</b> est enregistré.`,`✅ Thanks! Your vote for <b>${esc(projName(v))}</b> is in.`):L('Tu as déjà voté avec ce nom ✅','You already voted with this name ✅');if(ok){A.combo(3);buzz(HP.tap);pop($('vgo'),26);pop($('vgo'),8,['🗳️','💙','✨'],1.3)}}
  else{$('vgo').disabled=false;$('vs').textContent=L('Vote non envoyé, réessaie.','Vote not sent, try again.')}});
 let lbSent=false;
 async function lbTop(n,solo){const r=await sbf(`/leaderboard?select=name,score,mode,win,auto,badges,nb,team${solo?'&auto=eq.false':''}&order=score.desc,nb.desc,created_at.asc&limit=${n}`);if(!r.ok)throw new Error(r.status);return r.json()}
@@ -1182,7 +1191,7 @@ const fillNm=()=>document.querySelectorAll('.nm').forEach(e=>e.textContent=NAME(
 $('hfr').setAttribute('aria-pressed',!EN);$('hen').setAttribute('aria-pressed',EN);$('hname').value=PSEUDO;
 $('hfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('hen').addEventListener('click',()=>{if(!EN)setLang('en')});
 const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');const nope=(id,m)=>{$('hmsg').textContent=m;$(id).classList.remove('shake');void $(id).offsetWidth;$(id).classList.add('shake')};if(!ROLE_)return nope('rpick',L('Dis-nous qui tu es.','Tell us who you are.'));PROJ_=$('hproj').value;if(ROLE_==='team'&&!PROJ_)return nope('ppick',L('Choisis ton projet dans la liste.','Pick your project from the list.'));if(!TEAM_){$('hmsg').textContent=L('Choisis ton équipe.','Pick your team.');$('tpick').classList.remove('shake');void $('tpick').offsetWidth;$('tpick').classList.add('shake');return}if(!PRX.test(n)){$('hmsg').textContent=L('Entre ton prénom et ton nom (2 à 28 caractères).','Enter your first and last name (2 to 28 characters).');$('hname').focus();return}
- PSEUDO=n;try{localStorage.setItem('astreinte-team',TEAM_);localStorage.setItem('astreinte-role',ROLE_);localStorage.setItem('astreinte-proj',PROJ_);sessionStorage.setItem('astreinte-seen','1');localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);fillNm();loadTop3();show('start');go(0)};
+ PSEUDO=n;try{localStorage.setItem('astreinte-team',TEAM_);localStorage.setItem('astreinte-role',ROLE_);localStorage.setItem('astreinte-proj',PROJ_);sessionStorage.setItem('astreinte-seen','1');localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);pop($('hgo'),36,null,1.2);fillNm();loadTop3();show('start');go(0)};
 const chips=()=>{$('hchips').innerHTML=Array.from({length:3},()=>funny()).map(n=>`<button type="button">${esc(n)}</button>`).join('')};
 $('hchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('hname').value=b.textContent;$('hmsg').textContent='';A.unlock();A.ding(1.2);buzz(HP.tap)});
 let TEAM_='';try{TEAM_=localStorage.getItem('astreinte-team')||''}catch(e){}
@@ -1190,9 +1199,9 @@ const TEAMS={mistral:['Mistral AI','#FA500F','i-mi'],clickhouse:['ClickHouse','#
 const teamTag=t=>TEAMS[t]?`<i class="tm" style="--c:${TEAMS[t][1]}" title="${TEAMS[t][0]}">${TEAMS[t][2]?`<svg><use href="#${TEAMS[t][2]}"/></svg>`:'<span class="eg">E</span>'}</i>`:'';
 const tpk=()=>document.querySelectorAll('#tpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===TEAM_));tpk();
 const rpk=()=>{document.querySelectorAll('#rpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===ROLE_));$('ppick').hidden=ROLE_!=='team'};rpk();fillProj();
-$('rpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ROLE_=b.dataset.r;rpk();$('hmsg').textContent='';A.unlock();A.ding(1.15);buzz(HP.tap);if(ROLE_==='team'&&!$('hproj').value)setTimeout(()=>$('hproj').focus(),60)});
+$('rpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ROLE_=b.dataset.r;rpk();pop(b,10,null,.6);$('hmsg').textContent='';A.unlock();A.ding(1.15);buzz(HP.tap);if(ROLE_==='team'&&!$('hproj').value)setTimeout(()=>$('hproj').focus(),60)});
 $('hproj').addEventListener('change',()=>{PROJ_=$('hproj').value;$('hmsg').textContent=''});
-$('tpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TEAM_=b.dataset.t;tpk();$('hmsg').textContent='';A.unlock();A.ding(1.1);buzz(HP.tap)});
+$('tpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TEAM_=b.dataset.t;tpk();pop(b,10,null,.6);$('hmsg').textContent='';A.unlock();A.ding(1.1);buzz(HP.tap)});
 const hhi=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');$('hhi').innerHTML=n.length>=2?(PSEUDO&&n===PSEUDO?L(`Re-bonjour <b>${esc(n)}</b> 👋 C’est bien toi ? Sinon, tape ton nom.`,`Welcome back <b>${esc(n)}</b> 👋 Is that you? If not, type your name.`):L(`Bonjour <b>${esc(n)}</b> 👋 prêt·e pour ta nuit d’astreinte ?`,`Hi <b>${esc(n)}</b> 👋 ready for your night shift?`)):'';try{sessionStorage.setItem('astreinte-draft',$('hname').value)}catch(e){}};
 $('hname').addEventListener('input',()=>{$('hmsg').textContent='';hhi()});
 $('hdice').addEventListener('click',()=>{$('hname').value=funny();$('hmsg').textContent='';A.unlock();A.ding(1+Math.random()*.4);buzz(HP.tap);hhi()});$('hname').placeholder=L('Prénom Nom','First Last');
