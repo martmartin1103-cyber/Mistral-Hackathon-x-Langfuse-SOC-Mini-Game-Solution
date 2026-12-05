@@ -177,6 +177,18 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 @keyframes pop{50%{transform:scale(1.12)}}
 .nextb{margin:8px 0 0;font-size:14px;color:#d9d6cf}.nextb b{color:var(--o3)}
 .feat{display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,#2a1206,#1e1e1e);border:1px solid var(--o2);border-radius:16px;padding:14px;margin:8px 0 4px}.feat .av{width:64px;height:64px;font-size:22px;margin:0;flex:none}.feat small{display:block;font-size:13px;color:var(--o3);font-weight:700}.feat b{display:block;font-size:22px;line-height:1.2;margin-bottom:6px}
+.lang{position:fixed;top:calc(8px + env(safe-area-inset-top));right:12px;z-index:5;display:flex;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:999px;padding:3px}.lang button{border:0;background:none;color:var(--mut);font:700 13px Sora,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;min-height:0}.lang button[aria-pressed=true]{background:var(--o2);color:#141414}
+.master{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#1a1410;border:2px solid var(--o2);border-radius:16px;padding:14px 12px;color:#fff;font:inherit;position:relative;margin:12px 0 6px;cursor:pointer;animation:ring 1.6s infinite}
+.master .cb{width:32px;height:32px;border-radius:9px;border:3px solid var(--o2);flex:none;display:grid;place-items:center;font-weight:800;font-size:20px;background:#141414}
+.master[aria-pressed=true]{border-color:#4fbf6a;background:#13261a;animation:none}.master[aria-pressed=true] .cb{background:#4fbf6a;border-color:#4fbf6a}.master[aria-pressed=true] .cb::after{content:"✓"}.master[aria-pressed=mixed] .cb::after{content:"–";color:var(--o2)}
+.master b{display:block;font-size:18px;line-height:1.2}.master small{display:block;color:var(--mut);font-size:13px;line-height:1.3}.master>span:nth-child(2){flex:1}
+.micons{display:flex;gap:2px;flex:none}.micons svg{width:20px;height:20px}
+.hand{position:absolute;left:16px;top:26px;font-size:30px;line-height:1;animation:tapme 1.5s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 2px 4px #000)}.master[aria-pressed=true] .hand{display:none}
+@keyframes tapme{0%,100%{transform:translate(16px,20px)}40%{transform:translate(0,0)}50%{transform:translate(0,0) scale(.82)}60%{transform:translate(0,0)}}
+.tdet summary{cursor:pointer;color:var(--mut);font-size:14px;margin:2px 0 8px;list-style-position:inside}.tdet .tools{margin-top:0}
+.tapgo{text-align:center;font-weight:800;font-size:17px;color:var(--o3);margin:14px 0 2px;animation:blink 1.3s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+#start{cursor:pointer}#start .card button,#start .card a,#start .card summary{cursor:pointer}
 .lvlb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(36px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 24px));pointer-events:none;background:#141414cc;border:1px solid #333;border-radius:14px;padding:7px 10px 8px}
 .lvlb .rt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--mut);margin-bottom:5px;white-space:nowrap}.lvlb .rt b{font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
 .rbar{height:10px;border-radius:5px;background:#2a2a2a;overflow:hidden}.rbar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#3d7bd9,#7fd88f);transition:width .3s}
@@ -202,7 +214,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 </defs></svg>
 
 <div class="hud" id="hud" hidden>
-  <div class="clock" id="clk">00:00<small>fin d'astreinte 06:00</small></div>
+  <div class="clock" id="clk">00:00<small data-en="shift ends 06:00">fin d'astreinte 06:00</small></div>
   <div class="score"><span id="sc">0</span><em id="mul"></em><small id="recd"></small></div>
   <div class="right"><div class="lives" id="lv" aria-label="Cafés restants"></div>
   <button class="ib" id="pz" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg></button>
@@ -210,83 +222,86 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 </div>
 
 <div class="prog" id="prog" hidden>
-  <div class="pseg"><i id="p0"></i><span>Niveau 1</span></div><div class="pseg"><i id="p1"></i><span>Niveau 2</span></div><div class="pseg"><i id="p2"></i><span>Niveau 3</span></div>
+  <div class="pseg"><i id="p0"></i><span data-en="Level 1">Niveau 1</span></div><div class="pseg"><i id="p1"></i><span data-en="Level 2">Niveau 2</span></div><div class="pseg"><i id="p2"></i><span data-en="Level 3">Niveau 3</span></div>
   <div class="pboss" id="pb"><img id="pbi" alt=""><span id="pbt">Boss</span></div>
 </div>
 
-<div class="pyr" id="pyr" hidden aria-label="Ton niveau"><p>Ton niveau</p><div class="rows" id="rows"><span id="arw"></span>
-  <div class="pr" data-i="4"><i style="width:24%"></i><span>Expert</span></div><div class="pr" data-i="3"><i style="width:42%"></i><span>Senior</span></div><div class="pr" data-i="2"><i style="width:60%"></i><span>N2</span></div><div class="pr" data-i="1"><i style="width:80%"></i><span>N1</span></div><div class="pr" data-i="0"><i style="width:100%"></i><span>Stagiaire</span></div></div></div>
+<div class="pyr" id="pyr" hidden aria-label="Ton niveau"><p data-en="Your rank">Ton niveau</p><div class="rows" id="rows"><span id="arw"></span>
+  <div class="pr" data-i="4"><i style="width:24%"></i><span>Expert</span></div><div class="pr" data-i="3"><i style="width:42%"></i><span>Senior</span></div><div class="pr" data-i="2"><i style="width:60%"></i><span data-en="L2">N2</span></div><div class="pr" data-i="1"><i style="width:80%"></i><span data-en="L1">N1</span></div><div class="pr" data-i="0"><i style="width:100%"></i><span data-en="Intern">Stagiaire</span></div></div></div>
 <button id="autob" hidden aria-pressed="false"><span class="sw"></span><span><b id="autot">Activer Six hours ahead</b><small id="autos"></small></span><span class="ticons" aria-hidden="true"><svg><use href="#i-ch"/></svg><svg><use href="#i-ts"/></svg><svg><use href="#i-mi"/></svg><svg><use href="#i-lf"/></svg></span></button>
 <div id="vil" hidden aria-live="polite"><img id="vimg" alt="Baron Brute-Force"><div class="vb" id="vb"></div></div>
 <div class="lvlb" id="lvlb" hidden style="display:none!important"><div class="rt"><b id="rkn">Stagiaire junior</b><span id="rkx">→ Analyste SOC N1</span></div><div class="rbar"><i id="rkf"></i></div></div>
 
 <div id="ap" hidden role="dialog" aria-label="Validation humaine">
-  <p><b>Agent Mistral</b> propose : rate-limit 6 h sur <b id="apn">0</b> campagnes en vol. Tu valides ?</p>
+  <p data-en="&lt;b&gt;Mistral agent&lt;/b&gt; proposes: 6 h rate-limit on &lt;b id=&quot;apn&quot;&gt;0&lt;/b&gt; live campaigns. Approve?"><b>Agent Mistral</b> propose : rate-limit 6 h sur <b id="apn">0</b> campagnes en vol. Tu valides ?</p>
   <div class="row"><button class="btn" id="apok">Approve</button><button class="btn ghost" id="apko">Reject</button></div>
   <div id="apbar"></div>
 </div>
 
 <div class="ov" id="start">
+ <div class="lang" role="group" aria-label="Langue / Language"><button id="lgfr" aria-pressed="true">FR</button><button id="lgen" aria-pressed="false">EN</button></div>
  <div class="card intro">
   <section class="sl on">
    <canvas id="scene" width="320" height="180" role="img" aria-label="Scène en pixel art : l'analyste d'astreinte dort à côté des serveurs, son téléphone le réveille sans arrêt"></canvas>
-   <p class="kick">Six hours ahead · le mini-jeu</p>
-   <h1>23:00, tu es d'astreinte</h1>
-   <p class="mut">Le serveur SSH encaisse des milliers d'intrusions chaque nuit, et ton téléphone sonne à chaque alerte.</p>
-   <div class="vrow"><img class="vimg" alt="Le Baron Brute-Force"><p>« Je suis le <b>Baron Brute-Force</b>. Cette nuit, je vais te réveiller 107 fois. Mwahaha. »</p></div>
-   <div class="makers"><span class="av">MA</span><div><small>Un jeu conçu par</small><b>Martin Alquier</b><small>avec l'équipe Six hours ahead · <button class="lk" id="cr1" style="padding:0;min-height:0">crédits</button></small></div><a class="mli" id="mli1" target="_blank" rel="noopener" hidden><svg width="14" height="14"><use href="#i-in"/></svg>LinkedIn</a></div>
+   <p class="kick" data-en="Six hours ahead · the mini-game">Six hours ahead · le mini-jeu</p>
+   <h1 data-en="23:00, you’re on call">23:00, tu es d'astreinte</h1>
+   <p class="mut" data-en="The SSH server takes thousands of intrusion attempts every night, and your phone rings at every alert.">Le serveur SSH encaisse des milliers d'intrusions chaque nuit, et ton téléphone sonne à chaque alerte.</p>
+   <div class="vrow"><img class="vimg" alt="Le Baron Brute-Force"><p data-en="“I am &lt;b&gt;Baron Brute-Force&lt;/b&gt;. Tonight, I’ll wake you up 107 times. Mwahaha.”">« Je suis le <b>Baron Brute-Force</b>. Cette nuit, je vais te réveiller 107 fois. Mwahaha. »</p></div>
+   <div class="makers"><span class="av">MA</span><div><small data-en="A game designed by">Un jeu conçu par</small><b>Martin Alquier</b><small data-en="with the Six hours ahead team · &lt;button class=&quot;lk&quot; id=&quot;cr1&quot; style=&quot;padding:0;min-height:0&quot;&gt;credits&lt;/button&gt;">avec l'équipe Six hours ahead · <button class="lk" id="cr1" style="padding:0;min-height:0">crédits</button></small></div><a class="mli" id="mli1" target="_blank" rel="noopener" hidden><svg width="14" height="14"><use href="#i-in"/></svg>LinkedIn</a></div>
   </section>
   <section class="sl">
-   <p class="kick">Notre solution · Six hours ahead</p>
-   <h1>Voir l'attaque grossir 6 h avant</h1>
+   <p class="kick" data-en="Our solution · Six hours ahead">Notre solution · Six hours ahead</p>
+   <h1 data-en="See the attack grow 6 h early">Voir l'attaque grossir 6 h avant</h1>
    <ol class="pipe">
-    <li><svg><use href="#i-ch"/></svg><div><b>ClickHouse</b> transforme 655 147 lignes de logs SSH en séries horaires, en SQL.</div></li>
-    <li><svg><use href="#i-ts"/></svg><div><b>Timestral</b> prévoit, pour chaque réseau, les tentatives des 6 prochaines heures.</div></li>
-    <li><svg><use href="#i-mi"/></svg><div><b>Agent Mistral</b> propose une action : surveiller, limiter ou bloquer.</div></li>
-    <li class="you"><span class="av">toi</span><div><b>Tu valides.</b> Langfuse trace chaque décision. Rien ne part sans humain.</div></li>
+    <li><svg><use href="#i-ch"/></svg><div data-en="&lt;b&gt;ClickHouse&lt;/b&gt; turns 655,147 lines of SSH logs into hourly series, in SQL."><b>ClickHouse</b> transforme 655 147 lignes de logs SSH en séries horaires, en SQL.</div></li>
+    <li><svg><use href="#i-ts"/></svg><div data-en="&lt;b&gt;Timestral&lt;/b&gt; forecasts, for each network, the attempts of the next 6 hours."><b>Timestral</b> prévoit, pour chaque réseau, les tentatives des 6 prochaines heures.</div></li>
+    <li><svg><use href="#i-mi"/></svg><div data-en="&lt;b&gt;Mistral agent&lt;/b&gt; proposes an action: watch, rate-limit or block."><b>Agent Mistral</b> propose une action : surveiller, limiter ou bloquer.</div></li>
+    <li class="you"><span class="av" data-en="you">toi</span><div data-en="&lt;b&gt;You approve.&lt;/b&gt; Langfuse traces every decision. Nothing ships without a human."><b>Tu valides.</b> Langfuse trace chaque décision. Rien ne part sans humain.</div></li>
    </ol>
-   <div class="gains"><div><b>−85 %</b><span>de fausses alertes</span></div><div><b>≈ 23 h</b><span>d'analyste rendues par semaine</span></div><div><b>84 %</b><span>des escalades stoppées</span></div></div>
-   <p class="cap" style="margin-top:8px">Sans la solution : 107 réveils pour rien par semaine. Avec : 16. Backtest sur une vraie semaine de logs.</p>
+   <div class="gains"><div><b>−85 %</b><span data-en="false alerts">de fausses alertes</span></div><div><b>≈ 23 h</b><span data-en="of analyst time saved per week">d'analyste rendues par semaine</span></div><div><b>84 %</b><span data-en="of escalations stopped">des escalades stoppées</span></div></div>
+   <p class="cap" style="margin-top:8px" data-en="Without the solution: 107 useless wake-ups a week. With it: 16. Backtested on a real week of logs.">Sans la solution : 107 réveils pour rien par semaine. Avec : 16. Backtest sur une vraie semaine de logs.</p>
   </section>
   <section class="sl">
-   <p class="kick">Les règles</p>
-   <h1>À toi de jouer l'agent</h1>
+   <p class="kick" data-en="The rules">Les règles</p>
+   <h1 data-en="Your turn to be the agent">À toi de jouer l'agent</h1>
    <div class="trio">
-    <div class="ok"><em>✓ Coupe !</em><img id="r-th" alt=""><b>Bot rouge</b><span>l'attaque va grossir</span></div>
-    <div class="no"><em>Laisse</em><img id="r-no" alt=""><b>Fantôme gris</b><span>du bruit qui retombe</span></div>
-    <div class="ko"><em>✕ Jamais</em><img id="r-lg" alt=""><b>Humain</b><span>un vrai utilisateur</span></div>
+    <div class="ok"><em data-en="✓ Slash!">✓ Coupe !</em><img id="r-th" alt=""><b data-en="Red bot">Bot rouge</b><span data-en="the attack will grow">l'attaque va grossir</span></div>
+    <div class="no"><em data-en="Let go">Laisse</em><img id="r-no" alt=""><b data-en="Grey ghost">Fantôme gris</b><span data-en="noise that fades">du bruit qui retombe</span></div>
+    <div class="ko"><em data-en="✕ Never">✕ Jamais</em><img id="r-lg" alt=""><b data-en="Human">Humain</b><span data-en="a real user">un vrai utilisateur</span></div>
    </div>
-   <p class="goal"><b>3 niveaux éclair, puis le boss.</b> Pars stagiaire, finis expert SecOps.</p>
-   <div class="vrow"><img class="vimg" alt=""><p>« Coupe mes bots si tu peux. Mais touche un humain, et je te prends un café. »</p></div>
+   <p class="goal" data-en="&lt;b&gt;3 lightning levels, then the boss.&lt;/b&gt; Start as an intern, finish as a SecOps expert."><b>3 niveaux éclair, puis le boss.</b> Pars stagiaire, finis expert SecOps.</p>
+   <div class="vrow"><img class="vimg" alt=""><p data-en="“Slash my bots if you can. But touch a human, and I take a coffee.”">« Coupe mes bots si tu peux. Mais touche un humain, et je te prends un café. »</p></div>
   </section>
   <section class="sl">
-   <p class="kick">Étape clé · la solution</p>
-   <h1>Active Six hours ahead</h1>
-   <p class="mut">Ce sont les 4 briques de notre agent. Sans elles, l'astreinte est quasi impossible. Avec les 4, tu débloques aussi le pilote auto.</p>
-   <div class="tools big" id="tools">
-    <button class="tool" data-k="ts" aria-pressed="false"><svg><use href="#i-ts"/></svg><span><b>Timestral · prévision</b>tu vois dès le départ quelles attaques vont grossir</span><i></i></button>
-    <button class="tool" data-k="ch" aria-pressed="false"><svg><use href="#i-ch"/></svg><span><b>ClickHouse · données</b>logs triés en SQL : moins de bruit, étiquettes claires</span><i></i></button>
-    <button class="tool" data-k="mi" aria-pressed="false"><svg><use href="#i-mi"/></svg><span><b>Mistral · agents</b>l'agent propose une frappe groupée, tu valides</span><i></i></button>
-    <button class="tool" data-k="lf" aria-pressed="false"><svg><use href="#i-lf"/></svg><span><b>Langfuse · traces</b>chaque décision tracée : 3 cafés et recharge</span><i></i></button>
+   <p class="kick" data-en="Key step · the solution">Étape clé · la solution</p>
+   <h1 data-en="Turn on Six hours ahead">Active Six hours ahead</h1>
+   <p class="mut" data-en="Tick the solution: its 4 building blocks help you and unlock the autopilot. Without it, the shift is nearly impossible.">Coche la solution : ses 4 briques t'aident et débloquent le pilote auto. Sans elle, l'astreinte est quasi impossible.</p>
+   <button class="master" id="master" aria-pressed="false"><span class="cb"></span><span><b>Six hours ahead</b><small data-en="ClickHouse · Timestral · Mistral agent · Langfuse">ClickHouse · Timestral · agent Mistral · Langfuse</small></span><span class="micons" aria-hidden="true"><svg><use href="#i-ch"/></svg><svg><use href="#i-ts"/></svg><svg><use href="#i-mi"/></svg><svg><use href="#i-lf"/></svg></span><span class="hand" aria-hidden="true">👆</span></button>
+   <details class="tdet"><summary data-en="Pick tool by tool">Choisir outil par outil</summary>
+    <div class="tools big" id="tools">
+    <button class="tool" data-k="ts" aria-pressed="false"><svg><use href="#i-ts"/></svg><span data-en="&lt;b&gt;Timestral · forecast&lt;/b&gt;see from the start which attacks will grow"><b>Timestral · prévision</b>tu vois dès le départ quelles attaques vont grossir</span><i></i></button>
+    <button class="tool" data-k="ch" aria-pressed="false"><svg><use href="#i-ch"/></svg><span data-en="&lt;b&gt;ClickHouse · data&lt;/b&gt;logs sorted in SQL: less noise, clear labels"><b>ClickHouse · données</b>logs triés en SQL : moins de bruit, étiquettes claires</span><i></i></button>
+    <button class="tool" data-k="mi" aria-pressed="false"><svg><use href="#i-mi"/></svg><span data-en="&lt;b&gt;Mistral · agents&lt;/b&gt;the agent proposes a grouped strike, you approve"><b>Mistral · agents</b>l'agent propose une frappe groupée, tu valides</span><i></i></button>
+    <button class="tool" data-k="lf" aria-pressed="false"><svg><use href="#i-lf"/></svg><span data-en="&lt;b&gt;Langfuse · traces&lt;/b&gt;every decision traced: 3 coffees and refills"><b>Langfuse · traces</b>chaque décision tracée : 3 cafés et recharge</span><i></i></button>
    </div>
+   </details>
    <div class="diff"><div class="dbar" id="dbar"><i style="background:#E10500;color:#E10500"></i><i style="background:#FA500F;color:#FA500F"></i><i style="background:#FF8205;color:#FF8205"></i><i style="background:#FFAF00;color:#FFAF00"></i><i style="background:#4fbf6a;color:#4fbf6a"></i></div><p><b id="dlab">Extrême</b><span id="dtxt"></span></p></div>
-   <div class="vrow"><img class="vimg" alt=""><p>« Psst… joue en Extrême, sans outils. Ce sera plus drôle. <b>Pour moi.</b> »</p></div>
-   <button class="btn" id="all" style="margin-top:4px">Activer la solution et jouer</button>
-   <div class="links"><button id="solo">Jouer en mode Extrême</button></div>
-   <p class="best" id="best1">Monte le son.</p>
+   <div class="vrow"><img class="vimg" alt=""><p data-en="“Psst… play Extreme, no tools. It’ll be more fun. &lt;b&gt;For me.&lt;/b&gt;”">« Psst… joue en Extrême, sans outils. Ce sera plus drôle. <b>Pour moi.</b> »</p></div>
+   <p class="tapgo" id="tapgo" data-en="Tap anywhere to start">Touche n'importe où pour commencer</p>
+   <p class="best" id="best1" data-en="Turn the sound up.">Monte le son.</p>
   </section>
-  <div class="nav"><button class="lk" id="skip">Passer</button><div class="pips" id="pips"><i class="on"></i><i></i><i></i><i></i></div><button class="btn" id="next">Suivant</button></div>
+  <div class="nav"><button class="lk" id="skip" data-en="Skip">Passer</button><div class="pips" id="pips"><i class="on"></i><i></i><i></i><i></i></div><button class="btn" id="next" data-en="Next">Suivant</button></div>
  </div>
 </div>
 
 <div class="ov" id="pause" hidden>
- <div class="card"><p class="kick">Pause</p><h1>Café ?</h1><p class="mut">Les attaquants, eux, ne font pas de pause.</p>
-  <div class="row"><button class="btn" id="resume">Reprendre</button><button class="btn ghost" id="quit">Quitter</button></div></div>
+ <div class="card"><p class="kick">Pause</p><h1 data-en="Coffee?">Café ?</h1><p class="mut" data-en="Attackers never take a break.">Les attaquants, eux, ne font pas de pause.</p>
+  <div class="row"><button class="btn" id="resume" data-en="Resume">Reprendre</button><button class="btn ghost" id="quit" data-en="Quit">Quitter</button></div></div>
 </div>
 
 <div class="ov" id="end" hidden>
  <div class="card">
-  <div class="steps"><i class="on"></i><i></i><i></i><span>1/3 · ton résultat</span></div>
+  <div class="steps"><i class="on"></i><i></i><i></i><span data-en="1/3 · your result">1/3 · ton résultat</span></div>
   <p class="kick" id="why"></p>
   <h2 id="fs">0</h2>
   <p class="rank" id="rk"></p>
@@ -295,47 +310,51 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <div class="vrow"><img class="vimg" alt=""><p id="vend"></p></div>
   <div class="tip" id="tip" hidden></div>
   <div class="stats">
-   <div><b id="s1">0/0</b><span>escalades contenues</span></div>
-   <div><b id="s2">0</b><span>fausses alertes</span></div>
-   <div><b id="s3">0</b><span>accès coupés</span></div>
-   <div><b id="s4">0</b><span>meilleur combo</span></div>
+   <div><b id="s1">0/0</b><span data-en="escalations contained">escalades contenues</span></div>
+   <div><b id="s2">0</b><span data-en="false alerts">fausses alertes</span></div>
+   <div><b id="s3">0</b><span data-en="users cut off">accès coupés</span></div>
+   <div><b id="s4">0</b><span data-en="best combo">meilleur combo</span></div>
   </div>
-  <div class="badges"><h4>Succès <span id="bcount"></span></h4><div class="bgrid" id="bgrid"></div><p class="nextb" id="bnext"></p></div>
-  <button class="btn" id="dashb">Voir le dashboard de ta partie →</button>
+  <div class="badges"><h4 data-en="Achievements &lt;span id=&quot;bcount&quot;&gt;&lt;/span&gt;">Succès <span id="bcount"></span></h4><div class="bgrid" id="bgrid"></div><p class="nextb" id="bnext"></p></div>
+  <button class="btn" id="dashb" data-en="See your game dashboard →">Voir le dashboard de ta partie →</button>
  </div>
 </div>
 
 <div class="ov dash" id="dash" hidden>
  <div class="card">
-  <div class="steps"><i class="on"></i><i class="on"></i><i></i><span>2/3 · le dashboard</span></div>
-  <p class="kick">Observabilité · façon Langfuse et ClickHouse</p>
-  <h1>Le dashboard de ta partie</h1>
+  <div class="steps"><i class="on"></i><i class="on"></i><i></i><span data-en="2/3 · the dashboard">2/3 · le dashboard</span></div>
+  <p class="kick" data-en="Observability · Langfuse and ClickHouse style">Observabilité · façon Langfuse et ClickHouse</p>
+  <h1 data-en="Your game dashboard">Le dashboard de ta partie</h1>
   <div class="dhead" id="dhead"></div>
   <div class="term" id="term" aria-live="polite" style="margin:0 0 10px"></div>
   <div class="kpis" id="kpis"></div>
-  <div class="panel"><h4>Décisions dans le temps <span>coupes justes · erreurs, par tranche de 3 s</span></h4><div id="tlc"><svg id="tls"></svg></div></div>
-  <div class="panel"><h4>Traces <span>les dernières décisions</span></h4><div class="scroll"><table class="tbl" id="trc"></table></div></div>
-  <div class="panel"><h4>ClickHouse <span>soc_decisions de ta partie</span></h4><pre class="sql" id="sql"></pre><div class="scroll"><table class="tbl" id="sqr"></table></div></div>
-  <p class="best">Vue inspirée des dashboards du projet, calculée sur ta partie. Coût estimé avec le budget du pitch : 10 000 tokens max par incident sur Mistral Large 4, soit 0,021 $.</p>
-  <div class="row"><button class="btn ghost" id="dashx">← Résultat</button><button class="btn" id="dashn">Suivant →</button></div>
+  <div class="panel"><h4 data-en="Decisions over time &lt;span&gt;correct slashes · errors, per 3 s&lt;/span&gt;">Décisions dans le temps <span>coupes justes · erreurs, par tranche de 3 s</span></h4><div id="tlc"><svg id="tls"></svg></div></div>
+  <div class="panel"><h4 data-en="Traces &lt;span&gt;latest decisions&lt;/span&gt;">Traces <span>les dernières décisions</span></h4><div class="scroll"><table class="tbl" id="trc"></table></div></div>
+  <div class="panel"><h4 data-en="ClickHouse &lt;span&gt;soc_decisions for your game&lt;/span&gt;">ClickHouse <span>soc_decisions de ta partie</span></h4><pre class="sql" id="sql"></pre><div class="scroll"><table class="tbl" id="sqr"></table></div></div>
+  <p class="best" data-en="View inspired by the project’s dashboards, computed on your game. Cost estimated with the pitch budget: 10,000 tokens max per incident on Mistral Large 4, i.e. $0.021.">Vue inspirée des dashboards du projet, calculée sur ta partie. Coût estimé avec le budget du pitch : 10 000 tokens max par incident sur Mistral Large 4, soit 0,021 $.</p>
+  <div class="row"><button class="btn ghost" id="dashx" data-en="← Result">← Résultat</button><button class="btn" id="dashn" data-en="Next →">Suivant →</button></div>
  </div>
 </div>
 
 <div class="ov" id="share" hidden>
  <div class="card">
-  <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><span>3/3 · fais connaître le projet</span></div>
+  <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><span data-en="3/3 · spread the word">3/3 · fais connaître le projet</span></div>
   <p class="kick">Hackathon Ahead of Time · Mistral × ClickHouse × Langfuse</p>
-  <h1>Six hours ahead existe pour de vrai</h1>
-  <div class="cmp">Le vrai agent, sur une semaine réelle de logs :
+  <h1 data-en="Six hours ahead is real">Six hours ahead existe pour de vrai</h1>
+  <div class="cmp" data-en="The real agent, on a real week of logs:
+   &lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Without (naive rule)&lt;/span&gt;&lt;div class=&quot;bt&quot;&gt;&lt;i style=&quot;width:80%&quot;&gt;&lt;/i&gt;&lt;em&gt;107&lt;/em&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Six hours ahead&lt;/span&gt;&lt;div class=&quot;bt&quot;&gt;&lt;i class=&quot;o&quot; style=&quot;width:12%&quot;&gt;&lt;/i&gt;&lt;em&gt;16&lt;/em&gt;&lt;/div&gt;&lt;/div&gt;
+   false alerts per week, i.e. ≈ &lt;strong&gt;23 h&lt;/strong&gt; of analyst time saved, &lt;strong&gt;174/207&lt;/strong&gt; escalations stopped, and nothing ships without a human’s Approve.">Le vrai agent, sur une semaine réelle de logs :
    <div class="bar"><span>Sans (règle naïve)</span><div class="bt"><i style="width:80%"></i><em>107</em></div></div>
    <div class="bar"><span>Six hours ahead</span><div class="bt"><i class="o" style="width:12%"></i><em>16</em></div></div>
    fausses alertes par semaine, soit ≈ <strong>23 h</strong> d'analyste rendues, <strong>174/207</strong> escalades stoppées, et rien ne part sans l'Approve d'un humain.</div>
-  <div class="row" style="margin-top:0"><a class="btn li" id="li" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-in"/></svg>Partager</a><button class="btn ghost" id="copy">Copier le post</button></div>
-  <div class="row"><a class="btn ghost" id="gh2" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-gh"/></svg>Le code</a><button class="btn ghost" id="cr2">Crédits</button></div>
-  <div class="makers"><span class="av">MA</span><div><small>Jeu conçu par</small><b>Martin Alquier</b><small>avec Aroua, Julien, Gabriel, Stephan et Alexis</small></div><a class="mli" id="mli2" target="_blank" rel="noopener" hidden><svg width="14" height="14"><use href="#i-in"/></svg>LinkedIn</a></div>
+  <div class="row" style="margin-top:0"><a class="btn li" id="li" target="_blank" rel="noopener" data-en="&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-in&quot;/&gt;&lt;/svg&gt;Share"><svg width="18" height="18"><use href="#i-in"/></svg>Partager</a><button class="btn ghost" id="copy" data-en="Copy the post">Copier le post</button></div>
+  <div class="row"><a class="btn ghost" id="gh2" target="_blank" rel="noopener" data-en="&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-gh&quot;/&gt;&lt;/svg&gt;Project code"><svg width="18" height="18"><use href="#i-gh"/></svg>Code du projet</a><a class="btn ghost" id="gh4" target="_blank" rel="noopener" data-en="&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-gh&quot;/&gt;&lt;/svg&gt;Game code"><svg width="18" height="18"><use href="#i-gh"/></svg>Code du jeu</a></div>
+  <div class="links"><button id="cr2" data-en="Credits">Crédits</button></div>
+  <div class="makers"><span class="av">MA</span><div><small data-en="Game designed by">Jeu conçu par</small><b>Martin Alquier</b><small data-en="with Aroua, Julien, Gabriel, Stephan and Alexis">avec Aroua, Julien, Gabriel, Stephan et Alexis</small></div><a class="mli" id="mli2" target="_blank" rel="noopener" hidden><svg width="14" height="14"><use href="#i-in"/></svg>LinkedIn</a></div>
   <div class="vrow"><img class="vimg" alt=""><p id="vrev"></p></div>
   <button class="btn" id="again">Revanche</button>
-  <div class="links" id="rsw" hidden><button id="allgo">Activer les 4 outils et reprendre</button><button id="restart">Recommencer depuis le niveau 1</button></div>
+  <div class="links" id="rsw" hidden><button id="allgo" data-en="Turn on all 4 tools and resume">Activer les 4 outils et reprendre</button><button id="restart" data-en="Restart from level 1">Recommencer depuis le niveau 1</button></div>
   <p class="best" id="best2"></p>
   <div class="links"><button id="back2">← Dashboard</button></div>
  </div>
@@ -343,30 +362,32 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 
 <div class="ov" id="credits" hidden>
  <div class="card">
-  <p class="kick">Crédits · Hackathon Ahead of Time, 5 décembre 2026</p>
+  <p class="kick" data-en="Credits · Ahead of Time Hackathon, December 5, 2026">Crédits · Hackathon Ahead of Time, 5 décembre 2026</p>
   <h1>Six hours ahead</h1>
-  <div class="feat"><span class="av">MA</span><div><small>Conception &amp; game design du mini-jeu</small><b>Martin Alquier</b><a class="mli" id="mli3" target="_blank" rel="noopener" hidden><svg width="14" height="14"><use href="#i-in"/></svg>Voir son LinkedIn</a></div></div>
-  <p class="mut">Agent d'astreinte SOC : anticiper l'escalade SSH à 6 h, sous décision humaine.</p>
-  <h3>L'équipe d'astreinte</h3>
+  <div class="feat"><span class="av">MA</span><div><small data-en="Mini-game concept &amp;amp; game design">Conception &amp; game design du mini-jeu</small><b>Martin Alquier</b><a class="mli" id="mli3" target="_blank" rel="noopener" hidden data-en="&lt;svg width=&quot;14&quot; height=&quot;14&quot;&gt;&lt;use href=&quot;#i-in&quot;/&gt;&lt;/svg&gt;View LinkedIn"><svg width="14" height="14"><use href="#i-in"/></svg>Voir son LinkedIn</a></div></div>
+  <p class="mut" data-en="On-call SOC agent: anticipate SSH escalation 6 h ahead, under human decision.">Agent d'astreinte SOC : anticiper l'escalade SSH à 6 h, sous décision humaine.</p>
+  <h3 data-en="The on-call team">L'équipe d'astreinte</h3>
   <div class="team" id="team"></div>
-  <h3>5 pôles, une seule équipe</h3>
-  <div class="chips"><span>Data &amp; ClickHouse</span><span>Prévision &amp; backtest</span><span>Agents Mistral</span><span>Observabilité Langfuse</span><span>Démo, repo &amp; pitch</span></div>
-  <h3>La stack</h3>
+  <h3 data-en="5 workstreams, one team">5 pôles, une seule équipe</h3>
+  <div class="chips"><span>Data &amp; ClickHouse</span><span data-en="Forecasting &amp;amp; backtest">Prévision &amp; backtest</span><span data-en="Mistral agents">Agents Mistral</span><span data-en="Langfuse observability">Observabilité Langfuse</span><span data-en="Demo, repo &amp;amp; pitch">Démo, repo &amp; pitch</span></div>
+  <h3 data-en="The stack">La stack</h3>
   <div class="stack">
-   <div><svg><use href="#i-mi"/></svg><span><b>Mistral Large 4</b>agents, action en JSON</span></div>
-   <div><svg><use href="#i-ts"/></svg><span><b>Timestral-28M</b>q10, médiane, q90 sur CPU</span></div>
-   <div><svg><use href="#i-ch"/></svg><span><b>ClickHouse Cloud</b>du log brut aux séries, en SQL</span></div>
-   <div><svg><use href="#i-lf"/></svg><span><b>Langfuse</b>traces et validation humaine</span></div>
+   <div><svg><use href="#i-mi"/></svg><span data-en="&lt;b&gt;Mistral Large 4&lt;/b&gt;agents, JSON actions"><b>Mistral Large 4</b>agents, action en JSON</span></div>
+   <div><svg><use href="#i-ts"/></svg><span data-en="&lt;b&gt;Timestral-28M&lt;/b&gt;q10, median, q90 on CPU"><b>Timestral-28M</b>q10, médiane, q90 sur CPU</span></div>
+   <div><svg><use href="#i-ch"/></svg><span data-en="&lt;b&gt;ClickHouse Cloud&lt;/b&gt;from raw logs to series, in SQL"><b>ClickHouse Cloud</b>du log brut aux séries, en SQL</span></div>
+   <div><svg><use href="#i-lf"/></svg><span data-en="&lt;b&gt;Langfuse&lt;/b&gt;traces and human validation"><b>Langfuse</b>traces et validation humaine</span></div>
   </div>
-  <blockquote>« On ne prédit pas quand une attaque commence. On prédit laquelle s'aggrave, et un humain décide. »</blockquote>
-  <div class="row" style="margin-top:16px"><a class="btn" id="gh3" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-gh"/></svg>Voir le repo</a><button class="btn ghost" id="crx">Retour</button></div>
-  <p class="best">Jeu de démo : campagnes simulées, chiffres réels issus du backtest. Mécaniques inspirées de <a href="https://github.com/digitarald/ctrl-slash" target="_blank" rel="noopener">CTRL+SLASH</a> (MIT). Icônes des technos stylisées, pas les logos officiels.</p>
+  <blockquote data-en="“We don’t predict when an attack starts. We predict which one escalates, and a human decides.”">« On ne prédit pas quand une attaque commence. On prédit laquelle s'aggrave, et un humain décide. »</blockquote>
+  <div class="row" style="margin-top:16px"><a class="btn" id="gh3" target="_blank" rel="noopener" data-en="&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-gh&quot;/&gt;&lt;/svg&gt;View the repo"><svg width="18" height="18"><use href="#i-gh"/></svg>Voir le repo</a><button class="btn ghost" id="crx" data-en="Back">Retour</button></div>
+  <p class="best" data-en="Demo game: simulated campaigns, real figures from the backtest. Mechanics inspired by &lt;a href=&quot;https://github.com/digitarald/ctrl-slash&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;CTRL+SLASH&lt;/a&gt; (MIT). Stylised tech icons, not the official logos.">Jeu de démo : campagnes simulées, chiffres réels issus du backtest. Mécaniques inspirées de <a href="https://github.com/digitarald/ctrl-slash" target="_blank" rel="noopener">CTRL+SLASH</a> (MIT). Icônes des technos stylisées, pas les logos officiels.</p>
  </div>
 </div>
 
 <script>
 {
-const REPO='https://github.com/nicolaj0/ahead-of-time-hack',GAME='https://claude.ai/artifact/DNCktJafZ9zdivhWrqy55A';
+const REPO='https://github.com/nicolaj0/ahead-of-time-hack',GAME='https://martmartin1103-cyber.github.io/Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution/',GREPO='https://github.com/martmartin1103-cyber/Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution';
+const LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr'){localStorage.setItem('astreinte-lang',q);return q}const v=localStorage.getItem('astreinte-lang');if(v)return v}catch(e){}return /^fr/i.test(navigator.language||'fr')?'fr':'en'})(),EN=LANG==='en',L=(f,e)=>EN?e:f;
+document.documentElement.lang=LANG;if(EN)document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
 const TEAM=['Aroua Biri','Julien Nicolas','Gabriel Concordel','Stephan Lagerwaard','Martin Alquier','Alexis Gaucher'];
 const cv=document.getElementById('c'),x=cv.getContext('2d'),$=id=>document.getElementById(id);
 let W,H,U,G,D=1,GM=1;
@@ -376,21 +397,21 @@ const DUR=60,TH=100,MONO='"JetBrains Mono",ui-monospace,monospace',SANS='Sora,sy
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ipOf=()=>`${pick([218,183,112,61,222,49,116,103])}.${Math.floor(rnd(1,255))}.${Math.floor(rnd(1,255))}.*`;
-const fmt=n=>Math.round(n).toLocaleString('fr-FR'),sc=v=>Math.min(1,Math.log10(v+1)/4);
+const fmt=n=>Math.round(n).toLocaleString(EN?'en-US':'fr-FR'),sc=v=>Math.min(1,Math.log10(v+1)/4);
 const GLY=['/24','SSH','403','DROP','q90','{ }','429','::','#!','0x1F','ssh2','root'];
-const QUIP=['fail2ban','429 Too Many','DROP','bye bot','rate-limited','connexion refusée','port 22 fermé','SIGTERM'];
-const COMBO={3:'Triple /24',4:'Botnet en tranches',5:'Escalade avortée'};
+const QUIP=['fail2ban','429 Too Many','DROP','bye bot','rate-limited',L('connexion refusée','connection refused'),L('port 22 fermé','port 22 closed'),'SIGTERM'];
+const COMBO={3:'Triple /24',4:L('Botnet en tranches','Sliced botnet'),5:L('Escalade avortée','Escalation aborted')};
 const POW={ts:{c:'#FFD800',n:'Timestral'},ch:{c:'#FAFF69',n:'ClickHouse'},mi:{c:'#FA500F',n:'Agent Mistral'},lf:{c:'#EDEDED',n:'Langfuse'}};
-const LV=[{d:13,n:'Niveau 1',sub:'00:00 · échauffement',rate:1.15,g:1,mix:[.62,.88],pl:[[6,'ts']]},
- {d:13,n:'Niveau 2',sub:'02:00 · ça accélère',rate:.82,g:1.12,mix:[.55,.8],pl:[[2.5,'ch'],[8,'lf']]},
- {d:11,n:'Niveau 3',sub:'04:00 · pic d’attaques',rate:.6,g:1.24,mix:[.56,.79],pl:[[2,'ts'],[6,'mi']]}];
+const LV=[{d:13,n:L('Niveau 1','Level 1'),sub:L('00:00 · échauffement','00:00 · warm-up'),rate:1.15,g:1,mix:[.62,.88],pl:[[6,'ts']]},
+ {d:13,n:L('Niveau 2','Level 2'),sub:L('02:00 · ça accélère','02:00 · speeding up'),rate:.82,g:1.12,mix:[.55,.8],pl:[[2.5,'ch'],[8,'lf']]},
+ {d:11,n:L('Niveau 3','Level 3'),sub:L('04:00 · pic d’attaques','04:00 · attack peak'),rate:.6,g:1.24,mix:[.56,.79],pl:[[2,'ts'],[6,'mi']]}];
 const BOSS_T=12;
 const T={ts:false,ch:false,mi:false,lf:false};try{Object.assign(T,JSON.parse(localStorage.getItem('astreinte-tools')||'{}'))}catch(e){}
 const nOn=()=>Object.values(T).filter(Boolean).length,TN={ts:'Timestral',ch:'ClickHouse',mi:'Agent Mistral',lf:'Langfuse'};
-const DIFF=[['Extrême','Sans la solution, c’est quasi impossible.'],['Très difficile','Un seul outil : ça reste très dur.'],['Difficile','Ça devient jouable.'],['Normal','Faisable avec de bons réflexes.'],['Conditions idéales','La solution complète : les meilleures chances de réussir.']];
+const DIFF=EN?[['Extreme','Without the solution, it’s nearly impossible.'],['Very hard','One tool only: still very tough.'],['Hard','Now it’s playable.'],['Normal','Doable with good reflexes.'],['Ideal conditions','The full solution: your best chance to win.']]:[['Extrême','Sans la solution, c’est quasi impossible.'],['Très difficile','Un seul outil : ça reste très dur.'],['Difficile','Ça devient jouable.'],['Normal','Faisable avec de bons réflexes.'],['Conditions idéales','La solution complète : les meilleures chances de réussir.']];
 const MARTIN_LI='https://www.linkedin.com/in/martin-alquier';
-const RANKS=[['Stagiaire junior',0],['Analyste SOC N1',8],['Analyste SOC N2',20],['Analyste senior',34],['Expert SecOps',50]];
-const QUOTES=['Tu as confondu un admin avec un botnet. Le café est offert : retente, tout le monde commence quelque part.','Tu sais lire une alerte, c’est déjà ça. Encore quelques nuits et tu dormiras enfin.','Les bots commencent à te craindre. Pousse jusqu’au boss !','Si près du titre d’expert que le botnet en tremble encore. Un dernier essai ?','Bravo ! Tu as dormi 6 h de plus que la règle naïve. Le SOC te salue.'];let tutDone=false,againLv=0;
+const RANKS=EN?[['Junior intern',0],['SOC analyst L1',8],['SOC analyst L2',20],['Senior analyst',34],['SecOps expert',50]]:[['Stagiaire junior',0],['Analyste SOC N1',8],['Analyste SOC N2',20],['Analyste senior',34],['Expert SecOps',50]];
+const QUOTES=EN?['You mistook an admin for a botnet. Coffee’s on us: try again, everyone starts somewhere.','You can read an alert, that’s a start. A few more nights and you’ll finally sleep.','The bots are starting to fear you. Push on to the boss!','So close to expert that the botnet is still shaking. One last try?','Well done! You slept 6 h more than the naive rule. The SOC salutes you.']:['Tu as confondu un admin avec un botnet. Le café est offert : retente, tout le monde commence quelque part.','Tu sais lire une alerte, c’est déjà ça. Encore quelques nuits et tu dormiras enfin.','Les bots commencent à te craindre. Pousse jusqu’au boss !','Si près du titre d’expert que le botnet en tremble encore. Un dernier essai ?','Bravo ! Tu as dormi 6 h de plus que la règle naïve. Le SOC te salue.'];let tutDone=false,againLv=0;
 
 // ---------- son (synthétisé, sans fichier) ----------
 const A={c:null,m:null,n:null,mute:false,last:0,
@@ -426,7 +447,7 @@ let hl=null,hlast=0;
 function tick(){if(!hl){hl=document.createElement('label');const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');hl.appendChild(i);hl.style.cssText='position:fixed;left:-200px;top:0;opacity:0;pointer-events:none';hl.setAttribute('aria-hidden','true');document.body.appendChild(hl)}try{hl.click()}catch(e){}}
 const buzz=p=>{if(RM.matches)return;try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(e){}
  if(!IOS)return;const n=performance.now();if(n-hlast<60)return;hlast=n;const a=Array.isArray(p)?p:[p];let t=0;a.forEach((d,i)=>{if(i%2===0)setTimeout(tick,t);t+=d})};
-function setMute(m){A.mute=m;if(A.m)A.m.gain.value=m?0:.6;$('wave').style.display=m?'none':'';$('mute').setAttribute('aria-label',m?'Activer le son':'Couper le son')}
+function setMute(m){A.mute=m;if(A.m)A.m.gain.value=m?0:.6;$('wave').style.display=m?'none':'';$('mute').setAttribute('aria-label',m?L('Activer le son','Unmute'):L('Couper le son','Mute'))}
 $('mute').addEventListener('click',()=>setMute(!A.mute));
 
 // ---------- état et effets ----------
@@ -485,34 +506,42 @@ function blk(o){
  if(xr&&k==='th'){x.strokeStyle='#FAFF69';x.lineWidth=3;x.setLineDash([8,6]);x.lineDashOffset=-t*30;rr(-w/2-8,-h/2-8,w+16,h+16,U*.3);x.stroke();x.setLineDash([])}
  x.rotate(-o.rot);x.textAlign='center';x.textBaseline='middle';
  if(big){const bw=Math.min(W*.7,w*1.3),by=-h/2-U*.9;x.fillStyle='#000a';rr(-bw/2-3,by-3,bw+6,18,9);x.fill();const f=o.hp/o.max;const gg=x.createLinearGradient(-bw/2,0,bw/2,0);gg.addColorStop(0,'#E10500');gg.addColorStop(1,'#FFD800');x.fillStyle=gg;rr(-bw/2,by,Math.max(6,bw*f),12,6);x.fill();
-  x.font=`800 ${Math.max(15,U*.34)}px ${SANS}`;x.lineWidth=5;x.strokeStyle='#141414';x.strokeText('BOSS · botnet',0,by-U*.35);x.fillStyle='#fff';x.fillText('BOSS · botnet',0,by-U*.35);tag('tape sans t’arrêter !',h/2+U*.45,'#FFD800')}
- else if(dis)tag('? inconnu',h/2+U*.34,'#c4c4c4');
+  x.font=`800 ${Math.max(15,U*.34)}px ${SANS}`;x.lineWidth=5;x.strokeStyle='#141414';x.strokeText('BOSS · botnet',0,by-U*.35);x.fillStyle='#fff';x.fillText('BOSS · botnet',0,by-U*.35);tag(L('tape sans t’arrêter !','keep slashing!'),h/2+U*.45,'#FFD800')}
+ else if(dis)tag(L('? inconnu','? unknown'),h/2+U*.34,'#c4c4c4');
  else if(!T.ch&&!o.idle){}
- else if(k==='th')tag('↗ va grossir',h/2+U*.4,'#FFD800');
- else if(k==='no')tag('↘ bruit',h/2+U*.34,'#c4c4c4');
- else tag('✓ utilisateur',h/2+U*.36,'#9cc8ff');
+ else if(k==='th')tag(L('↗ va grossir','↗ will grow'),h/2+U*.4,'#FFD800');
+ else if(k==='no')tag(L('↘ bruit','↘ noise'),h/2+U*.34,'#c4c4c4');
+ else tag(L('✓ utilisateur','✓ user'),h/2+U*.36,'#9cc8ff');
  if(o.hint){const f=Math.max(15,U*.36);x.font=`800 ${f}px ${SANS}`;let y=-(k==='th'?haloR(o,w):h/2)-U*.4;x.lineWidth=5;x.strokeStyle='#141414';x.strokeText(o.hint,0,y);x.fillStyle='#fff';x.fillText(o.hint,0,y)}
  x.globalAlpha=1}
 const hitR=o=>POW[o.type]?U*.95:o.type==='big'?U*2.6:o.type==='th'?U*1.3:o.type==='no'?U*1.0:U*1.1;
 
 // ---------- découpe et score ----------
 let VA='',VB='',vT=0,vM=0,vBusy=0;
-const VL={l0:['Je suis le Baron Brute-Force. Mes bots arrivent, stagiaire.','Cette nuit, ton téléphone va sonner. Beaucoup.'],l1:['Échauffement fini. Mes bots accélèrent.','02:00. Tu bâilles déjà ?'],l2:['04:00, l’heure où tu dors le mieux. Parfait pour moi.','Pic d’attaques ! Bon courage, hihi.'],
+const VL_FR={l0:['Je suis le Baron Brute-Force. Mes bots arrivent, stagiaire.','Cette nuit, ton téléphone va sonner. Beaucoup.'],l1:['Échauffement fini. Mes bots accélèrent.','02:00. Tu bâilles déjà ?'],l2:['04:00, l’heure où tu dors le mieux. Parfait pour moi.','Pic d’attaques ! Bon courage, hihi.'],
  clear:['Grr… simple coup de chance.','Profite. Le niveau suivant va te réveiller.','Hmpf. Mes bots étaient fatigués.'],
  fa:['Tu coupes du bruit ? Continue, ça m’arrange.','Fausse alerte ! J’adore.','Encore un réveil pour rien. Mwahaha.'],
  human:['Merci d’avoir coupé ton propre admin !','Un vrai utilisateur ! Bravo, champion.','Ton collègue ne peut plus se connecter. Génial.'],
  miss:['Un de mes bots est passé. Délicieux.','Escalade réussie, merci !','Trop lent, stagiaire.'],
  streak:['Hé ! Arrête de couper mes bots !','Une série ?! Coup de chance.','Mes bots… mes pauvres bots !'],
  ts:'Timestral ?! Tu vois mes attaques 6 h avant ? Tricheur !',ch:'ClickHouse trie mes logs… mon bruit ne sert plus à rien !',lf:'Langfuse trace tout… je ne peux plus me cacher.',mi:'Un agent Mistral ET un humain qui valide ? Injuste !'};
+const VL_EN={l0:['I am Baron Brute-Force. My bots are coming, intern.','Tonight, your phone will ring. A lot.'],l1:['Warm-up’s over. My bots speed up.','02:00. Yawning already?'],l2:['04:00, when you sleep best. Perfect for me.','Attack peak! Good luck, hehe.'],
+ clear:['Grr… pure luck.','Enjoy it. The next level will wake you up.','Hmpf. My bots were tired.'],
+ fa:['Slashing noise? Keep going, suits me.','False alarm! I love it.','Another wake-up for nothing. Mwahaha.'],
+ human:['Thanks for cutting off your own admin!','A real user! Well done, champ.','Your colleague can’t log in anymore. Great.'],
+ miss:['One of my bots got through. Delicious.','Escalation complete, thanks!','Too slow, intern.'],
+ streak:['Hey! Stop slicing my bots!','A streak?! Lucky.','My bots… my poor bots!'],
+ ts:'Timestral?! You see my attacks 6 h early? Cheater!',ch:'ClickHouse sorts my logs… my noise is useless now!',lf:'Langfuse traces everything… I can’t hide anymore.',mi:'A Mistral agent AND a human approving? Unfair!'};
+const VL=EN?VL_EN:VL_FR;
 function say(t,mood,pri){if(!S||!S.on)return;const n=performance.now();if(!pri&&n<vBusy)return;vBusy=n+(pri?1700:1100);const v=$('vil');v.hidden=false;$('vb').textContent=Array.isArray(t)?pick(t):t;v.className='on '+(mood||'laugh');
  clearTimeout(vT);vT=setTimeout(()=>{if(!v.classList.contains('dead'))v.className=''},2900);clearInterval(vM);let k=0;vM=setInterval(()=>{$('vimg').src=(k++%2)?VA:VB;if(k>11){clearInterval(vM);$('vimg').src=VA}},110)}
-const BADGES=[['combo4','×4','Série ×4'],['clean','0 faute','Niveau sans faute'],['boss','Boss','Boss atteint'],['win','★','Botnet démantelé'],['nohuman','0 humain','Victoire sans couper d’humain'],['solo','Solo','Victoire sans pilote auto'],['speed','2 000','Score de 2 000 pts'],['extreme','Extrême','Victoire sans aucun outil']];
+const BADGES=EN?[['combo4','×4','×4 streak'],['clean','0 error','Flawless level'],['boss','Boss','Boss reached'],['win','★','Botnet taken down'],['nohuman','0 human','Win without cutting a human'],['solo','Solo','Win without autopilot'],['speed','2,000','Score 2,000 pts'],['extreme','Extreme','Win with no tools']]:[['combo4','×4','Série ×4'],['clean','0 faute','Niveau sans faute'],['boss','Boss','Boss atteint'],['win','★','Botnet démantelé'],['nohuman','0 humain','Victoire sans couper d’humain'],['solo','Solo','Victoire sans pilote auto'],['speed','2 000','Score de 2 000 pts'],['extreme','Extrême','Victoire sans aucun outil']];
 let BAD=new Set();try{BAD=new Set(JSON.parse(localStorage.getItem('astreinte-badges')||'[]'))}catch(e){}
 function unlock(id){if(BAD.has(id)||!S)return;BAD.add(id);S.newB.push(id);try{localStorage.setItem('astreinte-badges',JSON.stringify([...BAD]))}catch(e){}
  const b=BADGES.find(q=>q[0]===id);if(S.on)txt(W/2,H*.7+(S.newB.length-1)*U*1.3,`★ ${b[2]}`,'#FFD800',1);A.combo(6)}
-function breakStreak(px,py){S.lvErr++;if(S.mult>1)txt(px,py-U*.8,'Série perdue','#c9c9c9');S.streak=0;S.mult=1}
+function breakStreak(px,py){S.lvErr++;if(S.mult>1)txt(px,py-U*.8,L('Série perdue','Streak lost'),'#c9c9c9');S.streak=0;S.mult=1}
 function bump(){const e=$('sc');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
-function lose(msg,px,py){breakStreak(px,py);S.lives--;S.flash=1;txt(px,py,msg,'#FF5A3C',1);A.strike();shake(8);drawLives();if(S.lives===1&&S.dead<0)setTimeout(()=>say('Plus qu’un café… je sens que tu fatigues.','laugh',1),1300);if(S.lives<=0&&S.dead<0){S.dead=1.6;S.cause='cafe';say('Plus de café ! À la nuit prochaine, stagiaire.','laugh',1)}}
+function lose(msg,px,py){breakStreak(px,py);S.lives--;S.flash=1;txt(px,py,msg,'#FF5A3C',1);A.strike();shake(8);drawLives();if(S.lives===1&&S.dead<0)setTimeout(()=>say(L('Plus qu’un café… je sens que tu fatigues.','One coffee left… you’re getting tired.'),'laugh',1),1300);if(S.lives<=0&&S.dead<0){S.dead=1.6;S.cause='cafe';say(L('Plus de café ! À la nuit prochaine, stagiaire.','Out of coffee! See you next night, intern.'),'laugh',1)}}
 function rec(k,o,good){const b=Math.floor(S.el/3);S.tl[b]=S.tl[b]||[0,0];S.tl[b][good?0:1]++;S.log.push({t:clockOf(),k,ip:o?o.ip:'',lat:o&&o.born?Math.round(performance.now()-o.born):0,auto:AUTO})}
 let AUTO=false,lasers=[],flies=[];
 function slice(o,ang){
@@ -522,22 +551,22 @@ function slice(o,ang){
  const col=o.type==='th'?['#FFD800','#FF8205','#FA500F','#E10500']:o.type==='lg'?['#fff','#ccc']:POW[o.type]?[POW[o.type].c,'#fff']:['#888','#555','#aaa'];
  burst(o,col,o.type==='no'?10:22);
  if(o.type==='th'){S.stroke++;S.hit++;S.streak++;const nm=Math.min(4,1+Math.floor(S.streak/4));
-  if(nm>S.mult){S.mult=nm;if(nm===4)unlock('combo4');say(VL.streak,'mad');banner(`Série ×${nm} !`,`${S.streak} coupes parfaites d’affilée`,'#FFD800');A.combo(nm+2);buzz(HP.streak);rings.push({x:W/2,y:H*.34,c:'#FFD800',t:0,m:U*4})}
+  if(nm>S.mult){S.mult=nm;if(nm===4)unlock('combo4');say(VL.streak,'mad');banner(L(`Série ×${nm} !`,`Streak ×${nm}!`),L(`${S.streak} coupes parfaites d’affilée`,`${S.streak} perfect slashes in a row`),'#FFD800');A.combo(nm+2);buzz(HP.streak);rings.push({x:W/2,y:H*.34,c:'#FFD800',t:0,m:U*4})}
   const pts=10*S.mult*(S.xray>0?2:1);S.score+=pts;bump();addXP(1);flies.push({x:o.x,y:o.y,t:0,c:S.mult>2?'#fff':'#FFD800'});txt(o.x,o.y-U,`+${pts}`,['#FFD800','#FFD800','#FFAF00','#FF8205','#fff'][S.mult],S.mult>1);
   if(Math.random()<.3)txt(o.x+rnd(-30,30),o.y-U*1.7,pick(QUIP),'#FF8205');
   A.slice(1+Math.min(S.streak,16)*.035);A.ding(1+Math.min(S.streak,16)*.04);buzz(HP.slice);shake(3+S.mult);hitstop=Math.max(hitstop,.045)}
- else if(o.type==='no'){breakStreak(o.x,o.y);S.score=Math.max(0,S.score-5);S.fa++;txt(o.x,o.y-U,'Fausse alerte −5','#c9c9c9');A.bad();buzz(HP.bad);shake(4);addXP(-2);say(VL.fa,'laugh')}
- else if(o.type==='lg'){S.legit++;A.slice(.7);buzz(HP.human);addXP(-6);say(VL.human,'laugh',1);lose('Accès légitime coupé !',o.x,o.y-U)}
+ else if(o.type==='no'){breakStreak(o.x,o.y);S.score=Math.max(0,S.score-5);S.fa++;txt(o.x,o.y-U,L('Fausse alerte −5','False alarm −5'),'#c9c9c9');A.bad();buzz(HP.bad);shake(4);addXP(-2);say(VL.fa,'laugh')}
+ else if(o.type==='lg'){S.legit++;A.slice(.7);buzz(HP.human);addXP(-6);say(VL.human,'laugh',1);lose(L('Accès légitime coupé !','Legit user cut off!'),o.x,o.y-U)}
  else power(o)}
 function power(o){A.power();buzz(HP.power);hitstop=.08;
- if(o.type==='ts'){S.slow=4;A.slow();banner('Prévision Timestral','le temps ralentit · 6 h d’avance','#FFD800');say(VL.ts,'mad',1)}
+ if(o.type==='ts'){S.slow=4;A.slow();banner(L('Prévision Timestral','Timestral forecast'),L('le temps ralentit · 6 h d’avance','time slows down · 6 h ahead'),'#FFD800');say(VL.ts,'mad',1)}
  if(o.type==='ch'){S.xray=6;banner('ClickHouse','SELECT * FROM ssh_risk WHERE level = act · points ×2','#FAFF69');say(VL.ch,'mad',1)}
- if(o.type==='lf'){const up=S.lives<S.maxL;if(up){S.lives++;drawLives()}else S.score+=50;banner('Trace Langfuse',up?'chaque décision tracée · +1 café':'chaque décision tracée · +50','#EDEDED');say(VL.lf,'mad',1)}
+ if(o.type==='lf'){const up=S.lives<S.maxL;if(up){S.lives++;drawLives()}else S.score+=50;banner(L('Trace Langfuse','Langfuse trace'),up?L('chaque décision tracée · +1 café','every decision traced · +1 coffee'):L('chaque décision tracée · +50','every decision traced · +50'),'#EDEDED');say(VL.lf,'mad',1)}
  if(o.type==='mi'){S.ap=3.5;$('apn').textContent=objs.filter(q=>q.type==='th'&&!q.idle).length;$('ap').hidden=false;setTimeout(()=>$('apok').focus({preventScroll:true}),30)}}
 function decide(ok){if(!S||S.ap<=0)return;S.ap=0;$('ap').hidden=true;
  if(ok){S.stroke=0;objs.filter(q=>q.type==='th'&&!q.idle).forEach(q=>slice(q,rnd(-1,1)));S.approved++;const n=S.stroke;endStroke();
-  banner('Approve ✓',n?`${n} campagnes limitées · tracé dans Langfuse`:'rien en vol, mais c’est tracé','#7fd88f');S.score+=15;say(VL.mi,'mad',1);const bo=objs.find(q=>q.type==='big');if(bo)hitBoss(bo,6)}
- else banner('Reject','rien n’est exécuté sans toi','#c9c9c9')}
+  banner('Approve ✓',n?L(`${n} campagnes limitées · tracé dans Langfuse`,`${n} campaigns rate-limited · traced in Langfuse`):L('rien en vol, mais c’est tracé','nothing in flight, but it’s traced'),'#7fd88f');S.score+=15;say(VL.mi,'mad',1);const bo=objs.find(q=>q.type==='big');if(bo)hitBoss(bo,6)}
+ else banner('Reject',L('rien n’est exécuté sans toi','nothing runs without you'),'#c9c9c9')}
 $('apok').addEventListener('click',()=>decide(true));$('apko').addEventListener('click',()=>decide(false));
 function endStroke(){if(!S)return;const n=S.stroke;S.stroke=0;S.maxCombo=Math.max(S.maxCombo,n);if(!S.on||n<3)return;
  const v=n*n*10;S.score+=v;banner(COMBO[n]||'Six hours ahead',`combo ×${n} · +${v}`,n>=5?'#FFD800':'#FF8205');A.combo(n);shake(4+n);confetti(last?last.x:W/2,last?last.y:H/2,10*n);buzz([15,30,15])}
@@ -550,15 +579,15 @@ function cut(a,b){
   else slice(o,ang)}}
 function hitBoss(o,d){if(S.dead>=0)return;S.bossHits+=d;{const b=Math.floor(S.el/3);S.tl[b]=S.tl[b]||[0,0];S.tl[b][0]+=d}o.hp=Math.max(0,o.hp-d);o.fl=.14;const pts=20*d*S.mult;S.score+=pts;bump();A.thunk(o.max-o.hp);A.ding(1+(o.max-o.hp)*.04);shake(4+d);buzz(HP.boss);addXP(.5*d);hitstop=Math.max(hitstop,.04);
  burst(o,['#FFD800','#FF8205','#E10500'],8+4*d);txt(o.x+rnd(-60,60),o.y-U*2.4,`+${pts}`,'#FFD800',d>1);rings.push({x:o.x,y:o.y,c:'#FF8205',t:0,m:U*3});
- if(!o.half&&o.hp<=o.max/2&&o.hp>0){o.half=1;say('Aïe ! Mon beau botnet !','mad',1)}
- if(o.hp<=0){o.dying=1.3;S.score+=500;S.hit++;bump();S.cause='win';S.dead=4;A.strike();shake(12);buzz(HP.bossIn);banner('Coup critique !','le botnet vacille…','#FFD800');say('Noooon ! Mon botnet !','mad',1);addXP(99);
+ if(!o.half&&o.hp<=o.max/2&&o.hp>0){o.half=1;say(L('Aïe ! Mon beau botnet !','Ouch! My beautiful botnet!'),'mad',1)}
+ if(o.hp<=0){o.dying=1.3;S.score+=500;S.hit++;bump();S.cause='win';S.dead=4;A.strike();shake(12);buzz(HP.bossIn);banner(L('Coup critique !','Critical hit!'),L('le botnet vacille…','the botnet is wobbling…'),'#FFD800');say(L('Noooon ! Mon botnet !','Nooooo! My botnet!'),'mad',1);addXP(99);
   unlock('win');if(!S.legit)unlock('nohuman');if(!S.autoN)unlock('solo');if(!nOn())unlock('extreme')}}
 function explodeBoss(o){objs.splice(objs.indexOf(o),1);const m=SPR.th.m,P=SPR.th.p,cell=U*.36,w=m[0].length,h=m.length;
  m.forEach((r,y)=>[...r].forEach((ch,i)=>{if(ch==='.')return;const px=o.x+(i-w/2+.5)*cell,py=o.y+(y-h/2+.5)*cell,a=Math.atan2(py-o.y,px-o.x)+rnd(-.3,.3),v=rnd(U*4,U*13);parts.push({k:0,x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-U*3,c:P[ch],l:rnd(1.4,2.4),s:cell*.95})}));
  ['#fff','#FFD800','#FF8205','#E10500'].forEach((c,i)=>rings.push({x:o.x,y:o.y,c,t:0,m:U*(4+i*2.2)}));
  burst(o,['#FFD800','#FF8205','#E10500','#fff'],70);confetti(o.x,o.y,120);confetti(W*.15,H*.75,50);confetti(W*.85,H*.75,50);
- S.wflash=1;A.boom();A.fanfare();shake(26);hitstop=.28;buzz(HP.win);banner('VICTOIRE !','botnet démantelé · astreinte réussie','#FFD800');
- const v=$('vil');v.hidden=false;clearTimeout(vT);clearInterval(vM);$('vb').textContent='Je reviendraaai…';v.className='on dead'}
+ S.wflash=1;A.boom();A.fanfare();shake(26);hitstop=.28;buzz(HP.win);banner(L('VICTOIRE !','VICTORY!'),L('botnet démantelé · astreinte réussie','botnet taken down · shift survived'),'#FFD800');
+ const v=$('vil');v.hidden=false;clearTimeout(vT);clearInterval(vM);$('vb').textContent=L('Je reviendraaai…','I’ll be baaack…');v.className='on dead'}
 let down=false,last=null;
 cv.addEventListener('pointerdown',e=>{down=true;last={x:e.clientX,y:e.clientY,t:performance.now()};trail=[last];if(S)S.stroke=0;cut(last,last);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(!down)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];
@@ -569,8 +598,8 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // ---------- écrans ----------
 function drawLives(){$('lv').innerHTML=Array.from({length:S.maxL},(_,i)=>i).map(i=>`<svg class="${i<S.lives?'':'off'}"><use href="#cup"/></svg>`).join('')}
 const clockOf=()=>{const m=Math.min(360,Math.floor(S.phase==='boss'?330+30*(1-Math.max(0,S.bt)/BOSS_T):S.lvl*120+(S.lvl===2?90:120)*Math.min(1,S.lt/LV[Math.min(S.lvl,2)].d)));return`0${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
-function hud(){$('clk').firstChild.nodeValue=clockOf();S.disp+=(S.score-S.disp)*.18;if(Math.abs(S.score-S.disp)<1)S.disp=S.score;$('sc').textContent=fmt(S.disp);$('recd').textContent=S.best?(S.score>S.best?'nouveau record !':`record ${fmt(S.best)}`):'';
- if(!S.rec&&S.best>0&&S.score>S.best){S.rec=1;banner('Nouveau record !',`tu dépasses ${fmt(S.best)} pts`,'#FFD800');A.combo(6);buzz(HP.up);say('Un nouveau record ?! Impossible…','mad',1)}
+function hud(){$('clk').firstChild.nodeValue=clockOf();S.disp+=(S.score-S.disp)*.18;if(Math.abs(S.score-S.disp)<1)S.disp=S.score;$('sc').textContent=fmt(S.disp);$('recd').textContent=S.best?(S.score>S.best?L('nouveau record !','new record!'):L(`record ${fmt(S.best)}`,`best ${fmt(S.best)}`)):'';
+ if(!S.rec&&S.best>0&&S.score>S.best){S.rec=1;banner(L('Nouveau record !','New record!'),L(`tu dépasses ${fmt(S.best)} pts`,`you beat ${fmt(S.best)} pts`),'#FFD800');A.combo(6);buzz(HP.up);say(L('Un nouveau record ?! Impossible…','A new record?! Impossible…'),'mad',1)}
  if(S.score>=2000)unlock('speed');$('mul').textContent=S.mult>1?'×'+S.mult:'';
  for(let i=0;i<3;i++){const e=$('p'+i),f=S.phase==='boss'||i<S.lvl||(i===S.lvl&&S.phase==='clear')?1:i===S.lvl?Math.min(1,S.lt/LV[i].d):0;e.style.width=f*100+'%';e.parentNode.classList.toggle('done',f>=1);e.parentNode.classList.toggle('cur',i===S.lvl&&S.phase==='play')}
  $('pb').classList.toggle('on',S.phase==='boss');$('pbt').textContent=S.phase==='boss'?Math.ceil(Math.max(0,S.bt))+' s':'Boss';$('clk').classList.toggle('crunch',S.phase==='boss')}
@@ -579,54 +608,55 @@ let lvT=0;
 function updRank(){const i=rankOf(S.xp),r=RANKS[i],nx=RANKS[i+1],f=nx?(S.xp-r[1])/(nx[1]-r[1]):1;document.querySelectorAll('.pr').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));$('arw').style.top=((4-i)*30+30-Math.min(1,f)*30+ (i===4?15:0))+'px'}
 function flashLv(c){const e=$('pyr');e.classList.remove('up','down');void e.offsetWidth;e.classList.add(c);clearTimeout(lvT);lvT=setTimeout(()=>e.classList.remove(c),700)}
 function addXP(d){const b=rankOf(S.xp);S.xp=cl(S.xp+d,0,S.cause==='win'?50:49.9);const a=rankOf(S.xp);
- if(a>b){banner(`Promu : ${RANKS[a][0]} !`,a===4?'le titre suprême':'continue comme ça','#7fd88f');A.combo(5);buzz(HP.up);flashLv('up')}
- else if(a<b){banner(`Rétrogradé : ${RANKS[a][0]}`,'une erreur se paie cher en SOC','#FF5A3C');buzz(HP.down);flashLv('down')}
+ if(a>b){banner(L(`Promu : ${RANKS[a][0]} !`,`Promoted: ${RANKS[a][0]}!`),a===4?L('le titre suprême','the ultimate title'):L('continue comme ça','keep it up'),'#7fd88f');A.combo(5);buzz(HP.up);flashLv('up')}
+ else if(a<b){banner(L(`Rétrogradé : ${RANKS[a][0]}`,`Demoted: ${RANKS[a][0]}`),L('une erreur se paie cher en SOC','mistakes cost a lot in a SOC'),'#FF5A3C');buzz(HP.down);flashLv('down')}
  else if(d<0)flashLv('down');else if(d>=3)flashLv('up');updRank()}
 function drawAuto(){const ok=nOn()===4,b=$('autob');b.hidden=!S||!S.on;b.setAttribute('aria-pressed',!!(S&&S.auto));
- $('autot').textContent=S&&S.auto?'Six hours ahead : ON':'Activer Six hours ahead';$('autos').textContent=!ok?'1 clic : les 4 outils et le pilote auto':S.auto?`${S.autoN} coupes · touche pour reprendre la main`:'l’agent coupe les attaques, tu approuves'}
-$('autob').addEventListener('click',()=>{if(!S||!S.on||S.dead>=0)return;if(nOn()<4){Object.keys(T).forEach(k=>T[k]=true);drawTools();S.maxL=3;drawLives();S.auto=false}S.auto=!S.auto;if(S.auto){S.autoAct=(S.autoAct||0)+1;banner('Six hours ahead : pilote auto','l’agent coupe les attaques, tu approuves','#FF8205');A.power();buzz(HP.up);say('NON ! Pas Six hours ahead ! Éteins ça tout de suite !','mad',1)}else{banner('Pilote auto coupé','à toi de jouer','#c9c9c9');A.click();say('Voilà, éteins ta solution. C’est mieux.','laugh',1)}drawAuto()});
+ $('autot').textContent=S&&S.auto?L('Six hours ahead : ON','Six hours ahead: ON'):L('Activer Six hours ahead','Turn on Six hours ahead');$('autos').textContent=!ok?L('1 clic : les 4 outils et le pilote auto','1 tap: all 4 tools and autopilot'):S.auto?L(`${S.autoN} coupes · touche pour reprendre la main`,`${S.autoN} slashes · tap to take back control`):L('l’agent coupe les attaques, tu approuves','the agent slashes attacks, you approve')}
+$('autob').addEventListener('click',()=>{if(!S||!S.on||S.dead>=0)return;if(nOn()<4){Object.keys(T).forEach(k=>T[k]=true);drawTools();S.maxL=3;drawLives();S.auto=false}S.auto=!S.auto;if(S.auto){S.autoAct=(S.autoAct||0)+1;banner(L('Six hours ahead : pilote auto','Six hours ahead: autopilot'),L('l’agent coupe les attaques, tu approuves','the agent slashes attacks, you approve'),'#FF8205');A.power();buzz(HP.up);say(L('NON ! Pas Six hours ahead ! Éteins ça tout de suite !','NO! Not Six hours ahead! Turn it off right now!'),'mad',1)}else{banner(L('Pilote auto coupé','Autopilot off'),L('à toi de jouer','your turn'),'#c9c9c9');A.click();say(L('Voilà, éteins ta solution. C’est mieux.','That’s it, turn your solution off. Much better.'),'laugh',1)}drawAuto()});
 function autoStep(rdt,now){if(!S.auto||S.dead>=0)return;S.autoT+=rdt;if(S.ap>0)decide(true);S.autoCd-=rdt;if(S.autoCd>0)return;
  const t=objs.find(o=>!o.idle&&o.type==='th'&&o.y<H-U*.6&&now-o.born>180);
  const fire=o=>lasers.push({x:W/2,y:H-70,tx:o.x,ty:o.y,t:0});
  if(t){fire(t);AUTO=true;slice(t,rnd(-1.2,1.2));AUTO=false;S.autoN++;S.autoCd=.11;drawAuto();return}
  const b=objs.find(o=>o.type==='big'&&!o.esc&&o.y<H*.55);if(b){fire(b);AUTO=true;hitBoss(b,1);AUTO=false;S.autoN++;S.autoCd=.16;drawAuto()}}
 function levelClear(){S.phase='clear';S.ct=1.9;const bonus=100*(S.lvl+1);S.score+=bonus;bump();const up=T.lf&&S.lives<S.maxL;if(up){S.lives++;drawLives()}
- banner(`${LV[S.lvl].n} réussi !`,`+${bonus}${up?' · +1 café':''}`,'#7fd88f');A.fanfare();confetti(W*.3,H*.55,40);confetti(W*.7,H*.55,40);buzz(HP.level);addXP(3);if(!S.lvErr)unlock('clean');say(VL.clear,'mad',1)}
-function beginLevel(){const L=LV[S.lvl];S.phase='play';S.lvErr=0;setTimeout(()=>say(S.lvl===0&&!nOn()?'Mode Extrême, sans outils ? Tu me plais, toi.':VL['l'+S.lvl],'laugh',1),S.lvl===0&&S.tut.length?6200:700);S.lt=0;S.tail=0;S.tk=-1;S.next=S.tut.length?5.4:.8;S.plan=L.pl.filter(q=>T[q[1]]);GM=L.g*(1+.06*(4-nOn()));G=H*1.15*GM;banner(L.n,L.sub,'#FF8205');A.combo(S.lvl+2)}
-function beginBoss(){S.phase='boss';S.bt=BOSS_T;S.tk=-1;S.next=2.5;S.plan=[[3,'mi'],[7.5,'ts']].filter(q=>T[q[1]]);GM=1.1*(1+.06*(4-nOn()));G=H*1.15*GM;banner('BOSS : le botnet','05:30 · tape-le sans t’arrêter !','#FF5A3C');A.boom();shake(12);buzz(HP.bossIn);spawn('big');unlock('boss');say('Voici mon botnet. Tu ne verras pas 06:00 !','laugh',1)}
+ banner(L(`${LV[S.lvl].n} réussi !`,`${LV[S.lvl].n} cleared!`),`+${bonus}${up?L(' · +1 café',' · +1 coffee'):''}`,'#7fd88f');A.fanfare();confetti(W*.3,H*.55,40);confetti(W*.7,H*.55,40);buzz(HP.level);addXP(3);if(!S.lvErr)unlock('clean');say(VL.clear,'mad',1)}
+function beginLevel(){const Lv=LV[S.lvl];S.phase='play';S.lvErr=0;setTimeout(()=>say(S.lvl===0&&!nOn()?L('Mode Extrême, sans outils ? Tu me plais, toi.','Extreme mode, no tools? I like you.'):VL['l'+S.lvl],'laugh',1),S.lvl===0&&S.tut.length?6200:700);S.lt=0;S.tail=0;S.tk=-1;S.next=S.tut.length?5.4:.8;S.plan=Lv.pl.filter(q=>T[q[1]]);GM=Lv.g*(1+.06*(4-nOn()));G=H*1.15*GM;banner(Lv.n,Lv.sub,'#FF8205');A.combo(S.lvl+2)}
+function beginBoss(){S.phase='boss';S.bt=BOSS_T;S.tk=-1;S.next=2.5;S.plan=[[3,'mi'],[7.5,'ts']].filter(q=>T[q[1]]);GM=1.1*(1+.06*(4-nOn()));G=H*1.15*GM;banner(L('BOSS : le botnet','BOSS: the botnet'),L('05:30 · tape-le sans t’arrêter !','05:30 · slash it non-stop!'),'#FF5A3C');A.boom();shake(12);buzz(HP.bossIn);spawn('big');unlock('boss');say(L('Voici mon botnet. Tu ne verras pas 06:00 !','Behold my botnet. You won’t see 06:00!'),'laugh',1)}
 function best(){try{return+localStorage.getItem('astreinte-best')||0}catch(e){return 0}}
 function show(id){$('vil').hidden=true;['start','end','credits','pause','dash','share'].forEach(k=>$(k).hidden=k!==id)}
 function start(lv){lv=typeof lv==='number'?lv:0;
  A.unlock();A.click();objs=[];bits=[];parts=[];txts=[];bans=[];rings=[];streaks=[];paused=false;
- const tut=lv===0&&!tutDone?[[.3,'th','Coupe : ça va grossir !',.5],[2.1,'no','Bruit : laisse passer',.32],[3.9,'lg','Humain : ne touche pas',.68]]:[];if(tut.length)tutDone=true;
+ const tut=lv===0&&!tutDone?[[.3,'th',L('Coupe : ça va grossir !','Slash: it will grow!'),.5],[2.1,'no',L('Bruit : laisse passer','Noise: let it go'),.32],[3.9,'lg',L('Humain : ne touche pas','Human: don’t touch'),.68]]:[];if(tut.length)tutDone=true;
  S={on:true,lvl:lv,startLvl:lv,phase:'play',lt:0,bt:0,ct:0,next:1,tut,score:0,lives:T.lf?3:2,maxL:T.lf?3:2,xp:0,hit:0,total:0,fa:0,legit:0,slow:0,xray:0,ap:0,flash:0,first:lv===0,stroke:0,maxCombo:0,approved:0,dead:-1,tail:0,plan:[],tk:-1,cause:'',streak:0,mult:1,disp:0,auto:false,autoCd:0,autoN:0,autoT:0,el:0,log:[],tl:[],bossHits:0,n:0,newB:[],lvErr:0,best:best(),rec:0,wflash:0};
  show(null);$('hud').hidden=false;$('prog').hidden=false;$('pyr').hidden=false;$('pyr').className='pyr';updRank();drawAuto();$('vil').hidden=false;$('vil').className='';$('ap').hidden=true;drawLives();if(lv<3)beginLevel();else beginBoss();hud()}
-function postText(){return`${S.cause==='win'?'J’ai terminé les 3 niveaux et démantelé le botnet':'J’ai atteint le '+(S.lvl>2?'boss':'niveau '+(S.lvl+1))} de l'astreinte SOC « Six hours ahead » (mode ${DIFF[nOn()][0]}) : ${fmt(S.score)} pts, niveau ${RANKS[rankOf(S.xp)][0]}, ${S.hit}/${S.total} escalades contenues. Qui fait mieux ?\n\nLe vrai agent (Mistral Large 4 + Timestral + ClickHouse + Langfuse) prévoit quelles attaques SSH vont s'aggraver dans les 6 h : −85 % de fausses alertes, et un humain valide toujours.\n\nJouer : ${GAME}\nCode : ${REPO}\n\n#Mistral #ClickHouse #Langfuse #Cybersécurité #Hackathon`}
+function postText(){const play=GAME+(EN?'?lang=en':'');return EN?`${S.cause==='win'?'I cleared all 3 levels and took down the botnet':'I reached '+(S.lvl>2?'the boss':'level '+(S.lvl+1))} in the SOC on-call game “Six hours ahead” (${DIFF[nOn()][0]} mode): ${fmt(S.score)} pts, rank ${RANKS[rankOf(S.xp)][0]}, ${S.hit}/${S.total} escalations contained. Can you beat that?\n\nThe real agent (Mistral Large 4 + Timestral + ClickHouse + Langfuse) predicts which SSH attacks will escalate within 6 h: −85% false alerts, and a human always approves.\n\nPlay: ${play}\nProject code: ${REPO}\nGame code: ${GREPO}\n\n#Mistral #ClickHouse #Langfuse #Cybersecurity #Hackathon`
+ :`${S.cause==='win'?'J’ai terminé les 3 niveaux et démantelé le botnet':'J’ai atteint le '+(S.lvl>2?'boss':'niveau '+(S.lvl+1))} de l'astreinte SOC « Six hours ahead » (mode ${DIFF[nOn()][0]}) : ${fmt(S.score)} pts, niveau ${RANKS[rankOf(S.xp)][0]}, ${S.hit}/${S.total} escalades contenues. Qui fait mieux ?\n\nLe vrai agent (Mistral Large 4 + Timestral + ClickHouse + Langfuse) prévoit quelles attaques SSH vont s'aggraver dans les 6 h : −85 % de fausses alertes, et un humain valide toujours.\n\nJouer : ${play}\nCode du projet : ${REPO}\nCode du jeu : ${GREPO}\n\n#Mistral #ClickHouse #Langfuse #Cybersécurité #Hackathon`}
 function finish(){
  S.on=false;S.ap=0;$('ap').hidden=true;$('hud').hidden=true;$('prog').hidden=true;$('pyr').hidden=true;$('autob').hidden=true;objs=objs.filter(o=>o.idle);GM=1;G=H*1.15;
  const ok=S.cause==='win',b=S.best,nb=Math.max(b,S.score);try{localStorage.setItem('astreinte-best',nb)}catch(e){}
  if(S.score>=2000)unlock('speed');
- const where=S.lvl>2?'au boss':'au niveau '+(S.lvl+1);
- $('why').textContent=ok?'06:00 · astreinte réussie, botnet démantelé !':S.cause==='boss'?'05:59 · le botnet s’est échappé':`Plus de café ${where}`;
+ const where=S.lvl>2?L('au boss','at the boss'):L('au niveau ','at level ')+(S.lvl+1);
+ $('why').textContent=ok?L('06:00 · astreinte réussie, botnet démantelé !','06:00 · shift survived, botnet taken down!'):S.cause==='boss'?L('05:59 · le botnet s’est échappé','05:59 · the botnet escaped'):L(`Plus de café ${where}`,`Out of coffee ${where}`);
  const miss=S.total-S.hit;let tip='';
- if(!ok){if(S.cause==='boss')tip='Le boss s’échappe au bout de 12 s. Balaie-le en zigzag sans lever le doigt, ou active <b>Six hours ahead</b> : le pilote auto le frappe pour toi.';
-  else if(S.legit>0&&S.legit>=miss)tip='Tu as coupé des humains. Attrape le bonus <b>ClickHouse</b> : il grise tout ce qui n’est pas une attaque et double tes points.';
-  else if(S.fa>4)tip='Trop de fantômes coupés. Ne vise que les <b>bots rouges au halo pointillé</b> : le bruit retombe tout seul.';
-  else tip='Des bots rouges sont passés. Fais de grands balayages, ou touche <b>Six hours ahead</b> en bas de l’écran : l’agent coupe pour toi.'}
- const off=Object.keys(T).filter(k=>!T[k]).map(k=>TN[k]);if(!ok&&off.length)tip=`Tu jouais sans <b>${off.join(', ')}</b>. Sans la solution, l’astreinte est ${off.length>2?'quasi impossible':'bien plus dure'} : active les outils, c’est tout l’intérêt de Six hours ahead. `+(off.length>2?'':tip);
- $('tip').innerHTML=tip?'<b>Conseil :</b> '+tip:'';$('tip').hidden=!tip;
- $('near').textContent=!ok&&S.cause==='boss'?`Il ne restait que ${S.bossLeft||0} coups au botnet !`:!ok&&S.lvl===2?'Tu étais au niveau 3, à un souffle du boss !':S.score>b&&b>0?`Nouveau record : +${fmt(S.score-b)} pts !`:b>S.score?`À ${fmt(b-S.score)} pts de ton record (${fmt(b)}).`:'Premier record posé. Bats-le !';
- $('vend').textContent=ok?'« Mon botnet… en miettes. Je reviendrai la nuit prochaine, plus fort. »':S.cause==='boss'?'« Mwahaha ! Si près, et pourtant… Mon botnet court toujours. »':pick(['« Mwahaha ! Retente si tu l’oses. »','« Plus de café, plus d’astreinte. À la prochaine, stagiaire. »']);
- $('vrev').textContent=ok?'« Une revanche ? Cette fois, je prépare un botnet deux fois plus gros. »':'« Revanche ? Je t’attends au même endroit. Même heure. »';
- againLv=ok?0:S.lvl;$('again').textContent=ok?'Revanche contre le Baron':`Revanche ${where}`;$('rsw').hidden=ok||(S.lvl===0&&!off.length);$('restart').hidden=S.lvl===0;$('allgo').hidden=!off.length;
+ if(!ok){if(S.cause==='boss')tip=L('Le boss s’échappe au bout de 12 s. Balaie-le en zigzag sans lever le doigt, ou active <b>Six hours ahead</b> : le pilote auto le frappe pour toi.','The boss escapes after 12 s. Zigzag across it without lifting your finger, or turn on <b>Six hours ahead</b>: the autopilot hits it for you.');
+  else if(S.legit>0&&S.legit>=miss)tip=L('Tu as coupé des humains. Attrape le bonus <b>ClickHouse</b> : il grise tout ce qui n’est pas une attaque et double tes points.','You cut off humans. Grab the <b>ClickHouse</b> bonus: it greys out everything that isn’t an attack and doubles your points.');
+  else if(S.fa>4)tip=L('Trop de fantômes coupés. Ne vise que les <b>bots rouges au halo pointillé</b> : le bruit retombe tout seul.','Too many ghosts slashed. Only aim at <b>red bots with a dotted halo</b>: noise fades on its own.');
+  else tip=L('Des bots rouges sont passés. Fais de grands balayages, ou touche <b>Six hours ahead</b> en bas de l’écran : l’agent coupe pour toi.','Red bots got through. Make big swipes, or tap <b>Six hours ahead</b> at the bottom: the agent slashes for you.')}
+ const off=Object.keys(T).filter(k=>!T[k]).map(k=>TN[k]);if(!ok&&off.length)tip=L(`Tu jouais sans <b>${off.join(', ')}</b>. Sans la solution, l’astreinte est ${off.length>2?'quasi impossible':'bien plus dure'} : active les outils, c’est tout l’intérêt de Six hours ahead. `,`You played without <b>${off.join(', ')}</b>. Without the solution, the shift is ${off.length>2?'nearly impossible':'much harder'}: turn the tools on, that’s the whole point of Six hours ahead. `)+(off.length>2?'':tip);
+ $('tip').innerHTML=tip?L('<b>Conseil :</b> ','<b>Tip:</b> ')+tip:'';$('tip').hidden=!tip;
+ $('near').textContent=EN?(!ok&&S.cause==='boss'?`The botnet only had ${S.bossLeft||0} hits left!`:!ok&&S.lvl===2?'You were on level 3, a breath away from the boss!':S.score>b&&b>0?`New record: +${fmt(S.score-b)} pts!`:b>S.score?`${fmt(b-S.score)} pts short of your record (${fmt(b)}).`:'First record set. Beat it!'):(!ok&&S.cause==='boss'?`Il ne restait que ${S.bossLeft||0} coups au botnet !`:!ok&&S.lvl===2?'Tu étais au niveau 3, à un souffle du boss !':S.score>b&&b>0?`Nouveau record : +${fmt(S.score-b)} pts !`:b>S.score?`À ${fmt(b-S.score)} pts de ton record (${fmt(b)}).`:'Premier record posé. Bats-le !');
+ $('vend').textContent=EN?(ok?'“My botnet… in pieces. I’ll be back next night, stronger.”':S.cause==='boss'?'“Mwahaha! So close, and yet… My botnet is still on the loose.”':pick(['“Mwahaha! Try again if you dare.”','“No coffee, no shift. See you, intern.”'])):(ok?'« Mon botnet… en miettes. Je reviendrai la nuit prochaine, plus fort. »':S.cause==='boss'?'« Mwahaha ! Si près, et pourtant… Mon botnet court toujours. »':pick(['« Mwahaha ! Retente si tu l’oses. »','« Plus de café, plus d’astreinte. À la prochaine, stagiaire. »']));
+ $('vrev').textContent=EN?(ok?'“A rematch? This time I’m building a botnet twice as big.”':'“Rematch? I’ll be waiting. Same place, same time.”'):(ok?'« Une revanche ? Cette fois, je prépare un botnet deux fois plus gros. »':'« Revanche ? Je t’attends au même endroit. Même heure. »');
+ againLv=ok?0:S.lvl;$('again').textContent=ok?L('Revanche contre le Baron','Rematch against the Baron'):L(`Revanche ${where}`,`Rematch ${where}`);$('rsw').hidden=ok||(S.lvl===0&&!off.length);$('restart').hidden=S.lvl===0;$('allgo').hidden=!off.length;
  $('s1').textContent=`${S.hit}/${S.total}`;$('s2').textContent=S.fa;$('s3').textContent=S.legit;$('s4').textContent=S.maxCombo?'×'+S.maxCombo:'–';
- const ri=rankOf(S.xp);$('rk').textContent=`Ton niveau : ${RANKS[ri][0]}`;$('rkq').textContent=QUOTES[ri];
+ const ri=rankOf(S.xp);$('rk').textContent=L(`Ton niveau : ${RANKS[ri][0]}`,`Your rank: ${RANKS[ri][0]}`);$('rkq').textContent=QUOTES[ri];
  $('bcount').textContent=`${BAD.size}/${BADGES.length}`;$('bgrid').innerHTML=BADGES.map(([id,sh,lb])=>`<div class="bd${BAD.has(id)?' on':''}${S.newB.includes(id)?' new':''}" title="${lb}"><b>${sh}</b>${lb}</div>`).join('');
- const nx=BADGES.find(q=>!BAD.has(q[0]));$('bnext').innerHTML=S.newB.length?`<b>+${S.newB.length} succès</b> débloqué${S.newB.length>1?'s':''} cette partie. `+(nx?`Prochain défi : <b>${nx[2]}</b>.`:''):nx?`Prochain défi : <b>${nx[2]}</b>.`:'<b>Tous les succès débloqués.</b> Respect.';
- $('best2').textContent=S.score>b?'Nouveau record sur cet appareil !':`Record sur cet appareil : ${fmt(nb)} pts`;
+ const nx=BADGES.find(q=>!BAD.has(q[0]));const nxt=nx?L(`Prochain défi : <b>${nx[2]}</b>.`,`Next challenge: <b>${nx[2]}</b>.`):'';$('bnext').innerHTML=S.newB.length?L(`<b>+${S.newB.length} succès</b> débloqué${S.newB.length>1?'s':''} cette partie. `,`<b>+${S.newB.length} achievement${S.newB.length>1?'s':''}</b> unlocked this game. `)+nxt:nx?nxt:L('<b>Tous les succès débloqués.</b> Respect.','<b>All achievements unlocked.</b> Respect.');
+ $('best2').textContent=S.score>b?L('Nouveau record sur cet appareil !','New record on this device!'):L(`Record sur cet appareil : ${fmt(nb)} pts`,`Best on this device: ${fmt(nb)} pts`);
  $('li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(postText());
- S.termL=ok?[['cmd','soc.oncall --night 2026-12-05'],['ok','✓ 3 niveaux · botnet démantelé'],['ok',`✓ ${S.hit} rate-limits proposés, ${S.approved} validations Mistral`],['com',`# mode ${DIFF[nOn()][0]} · ${nOn()}/4 outils · aucune action sans Approve`]]
-  :[['cmd','soc.oncall --night 2026-12-05'],['err',`✗ ${S.cause==='boss'?'botnet échappé':'plus de café'} à ${clockOf()}`],['err',`✗ ${S.total-S.hit} escalades passées · ${S.legit} accès coupés`],['com',`# mode ${DIFF[nOn()][0]} · ${nOn()}/4 outils`]];
+ S.termL=ok?[['cmd','soc.oncall --night 2026-12-05'],['ok',L('✓ 3 niveaux · botnet démantelé','✓ 3 levels · botnet taken down')],['ok',L(`✓ ${S.hit} rate-limits proposés, ${S.approved} validations Mistral`,`✓ ${S.hit} rate-limits proposed, ${S.approved} Mistral approvals`)],['com',L(`# mode ${DIFF[nOn()][0]} · ${nOn()}/4 outils · aucune action sans Approve`,`# ${DIFF[nOn()][0]} mode · ${nOn()}/4 tools · no action without Approve`)]]
+  :[['cmd','soc.oncall --night 2026-12-05'],['err',L(`✗ ${S.cause==='boss'?'botnet échappé':'plus de café'} à ${clockOf()}`,`✗ ${S.cause==='boss'?'botnet escaped':'out of coffee'} at ${clockOf()}`)],['err',L(`✗ ${S.total-S.hit} escalades passées · ${S.legit} accès coupés`,`✗ ${S.total-S.hit} escalations missed · ${S.legit} users cut off`)],['com',L(`# mode ${DIFF[nOn()][0]} · ${nOn()}/4 outils`,`# ${DIFF[nOn()][0]} mode · ${nOn()}/4 tools`)]];
  show('end');const t0=performance.now(),dur=Math.min(1400,400+S.score/3),fin=S.score;
  const cu=n=>{const k=Math.min(1,(n-t0)/dur);$('fs').textContent=fmt(fin*(1-Math.pow(1-k,3)))+' pts';if(k<1&&!$('end').hidden)requestAnimationFrame(cu)};requestAnimationFrame(cu);
  setTimeout(()=>$('dashb').focus({preventScroll:true}),60)}
@@ -635,17 +665,17 @@ $('again').addEventListener('click',()=>start(againLv));
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const OUT={th:['rate_limit_6h','ok1','1'],no:['faux_positif','ko1','0'],lg:['acces_legitime_coupe','ko1','0'],miss:['escalade_manquee','ko1','0']};
 function pct(a,p){if(!a.length)return 0;const b=[...a].sort((x,y)=>x-y);return b[Math.min(b.length-1,Math.floor(p*b.length))]}
-function openDash(){const L=S.log,good=L.filter(e=>e.k==='th'),lat=good.filter(e=>!e.auto).map(e=>e.lat),latA=good.filter(e=>e.auto).map(e=>e.lat);
+function openDash(){const LG=S.log,good=LG.filter(e=>e.k==='th'),lat=good.filter(e=>!e.auto).map(e=>e.lat),latA=good.filter(e=>e.auto).map(e=>e.lat);
  const prec=S.hit+S.fa+S.legit?Math.round(S.hit/(S.hit+S.fa+S.legit)*100):0,rec_=S.total?Math.round(S.hit/S.total*100):0,inc=good.length+S.approved;
- $('dhead').innerHTML=[`env: astreinte-de-nuit`,`mode: ${DIFF[nOn()][0]}`,`outils: ${nOn()}/4`,`niveau: ${RANKS[rankOf(S.xp)][0]}`,`issue: ${S.cause==='win'?'botnet démantelé':'échec'}`].map(t=>`<span>${esc(t)}</span>`).join('');
- const K=[['Traces',fmt(L.length),'décisions enregistrées'],['Latence p50',(lat.length?fmt(pct(lat,.5)):'–')+' ms','réaction humaine'],['Latence p95',(lat.length?fmt(pct(lat,.95)):'–')+' ms','réaction humaine'],
-  ['Précision',prec+' %','coupes justes / coupes'],['Rappel',rec_+' %','escalades stoppées'],['Coût estimé',(inc*.021).toFixed(2).replace('.',',')+' $',`${inc} incidents × 0,021 $`],
-  ['human_validation',`${S.approved+(S.autoAct||0)} ✓`,'Approve humains : Mistral et pilote auto'],['Pilote auto',S.autoN?`${fmt(S.autoN)} coupes`:'non utilisé',S.autoN?`${latA.length?fmt(pct(latA,.5))+' ms p50':''} · ${Math.round(S.autoT)} s actif`:'débloqué avec les 4 outils']];
+ $('dhead').innerHTML=[`env: astreinte-de-nuit`,`mode: ${DIFF[nOn()][0]}`,`${L('outils','tools')}: ${nOn()}/4`,`${L('niveau','rank')}: ${RANKS[rankOf(S.xp)][0]}`,`${L('issue','outcome')}: ${S.cause==='win'?L('botnet démantelé','botnet taken down'):L('échec','failed')}`].map(t=>`<span>${esc(t)}</span>`).join('');
+ const t=(f,e)=>EN?e:f,K=[['Traces',fmt(LG.length),t('décisions enregistrées','decisions logged')],[t('Latence p50','Latency p50'),(lat.length?fmt(pct(lat,.5)):'–')+' ms',t('réaction humaine','human reaction')],[t('Latence p95','Latency p95'),(lat.length?fmt(pct(lat,.95)):'–')+' ms',t('réaction humaine','human reaction')],
+  [t('Précision','Precision'),prec+(EN?'%':' %'),t('coupes justes / coupes','correct slashes / slashes')],[t('Rappel','Recall'),rec_+(EN?'%':' %'),t('escalades stoppées','escalations stopped')],[t('Coût estimé','Estimated cost'),EN?'$'+(inc*.021).toFixed(2):(inc*.021).toFixed(2).replace('.',',')+' $',t(`${inc} incidents × 0,021 $`,`${inc} incidents × $0.021`)],
+  ['human_validation',`${S.approved+(S.autoAct||0)} ✓`,t('Approve humains : Mistral et pilote auto','human Approves: Mistral and autopilot')],[t('Pilote auto','Autopilot'),S.autoN?t(`${fmt(S.autoN)} coupes`,`${fmt(S.autoN)} slashes`):t('non utilisé','not used'),S.autoN?`${latA.length?fmt(pct(latA,.5))+' ms p50':''} · ${Math.round(S.autoT)} s ${t('actif','active')}`:t('débloqué avec les 4 outils','unlocked with all 4 tools')]];
  $('kpis').innerHTML=K.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
- const rows=L.slice(-8).reverse();
- $('trc').innerHTML='<tr><th>Heure</th><th>Nom</th><th>Entrée</th><th>Sortie</th><th>Latence</th><th>Score</th></tr>'+(rows.length?rows.map(e=>{const o=OUT[e.k];return`<tr><td>${esc(e.t)}</td><td>${e.auto?'agent-propose':'astreinte-humaine'}</td><td>${esc(e.ip||'–')}</td><td class="${o[1]}">${o[0]}</td><td class="n">${e.k==='miss'?'–':fmt(e.lat)+' ms'}</td><td class="${o[1]}">${o[2]}</td></tr>`}).join(''):'<tr><td colspan="6">Aucune décision enregistrée.</td></tr>');
+ const rows=LG.slice(-8).reverse();
+ $('trc').innerHTML=(EN?'<tr><th>Time</th><th>Name</th><th>Input</th><th>Output</th><th>Latency</th><th>Score</th></tr>':'<tr><th>Heure</th><th>Nom</th><th>Entrée</th><th>Sortie</th><th>Latence</th><th>Score</th></tr>')+(rows.length?rows.map(e=>{const o=OUT[e.k];return`<tr><td>${esc(e.t)}</td><td>${e.auto?'agent-propose':'astreinte-humaine'}</td><td>${esc(e.ip||'–')}</td><td class="${o[1]}">${o[0]}</td><td class="n">${e.k==='miss'?'–':fmt(e.lat)+' ms'}</td><td class="${o[1]}">${o[2]}</td></tr>`}).join(''):`<tr><td colspan="6">${EN?'No decisions logged.':'Aucune décision enregistrée.'}</td></tr>`);
  $('sql').innerHTML="<em>SELECT</em> action, count() AS n, round(avg(latency_ms)) AS latence_ms\n<em>FROM</em> soc_decisions <em>WHERE</em> run = 'ta-partie'\n<em>GROUP BY</em> action <em>ORDER BY</em> n <em>DESC</em>";
- const G={};L.forEach(e=>{const o=OUT[e.k][0];G[o]=G[o]||{n:0,s:0,c:0};G[o].n++;if(e.k!=='miss'){G[o].s+=e.lat;G[o].c++}});
+ const G={};LG.forEach(e=>{const o=OUT[e.k][0];G[o]=G[o]||{n:0,s:0,c:0};G[o].n++;if(e.k!=='miss'){G[o].s+=e.lat;G[o].c++}});
  $('sqr').innerHTML='<tr><th>action</th><th>n</th><th>latence_ms</th></tr>'+Object.entries(G).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${k}</td><td class="n">${v.n}</td><td class="n">${v.c?fmt(v.s/v.c):'–'}</td></tr>`).join('');
  show('dash');requestAnimationFrame(drawTl);
  const TM=$('term');TM.innerHTML='';(S.termL||[]).forEach(([c,t],i)=>setTimeout(()=>{if($('dash').hidden)return;const d=document.createElement('div');d.className=c;TM.appendChild(d);let j=0;const st=()=>{d.textContent=t.slice(0,j+=2);if(j<t.length)setTimeout(st,12)};st()},150+i*280))}
@@ -654,7 +684,7 @@ function drawTl(){const sv=$('tls'),Wd=sv.clientWidth,Hd=sv.clientHeight;if(!Wd)
  for(let i=0;i<n;i++){const b=S.tl[i]||[0,0],g=(Hd-pad-8)*b[0]/mx,r=(Hd-pad-8)*b[1]/mx,x0=i*bw+bw*.15,w=Math.max(2,bw*.7);
   h+=`<rect x="${x0}" y="${Hd-pad-g}" width="${w}" height="${g}" rx="2" fill="#FF8205"/><rect x="${x0}" y="${Hd-pad-g-r}" width="${w}" height="${r}" rx="2" fill="#E10500" opacity=".85"/>`}
  h+=`<text x="0" y="${Hd-3}" fill="#8a8a8a" font-size="12" font-family="JetBrains Mono">0 s</text><text x="${Wd}" y="${Hd-3}" fill="#8a8a8a" font-size="12" text-anchor="end" font-family="JetBrains Mono">${Math.round(S.el)} s</text>`;
- h+=`<g font-size="12" font-family="Sora"><rect x="${Wd-150}" y="2" width="10" height="10" fill="#FF8205"/><text x="${Wd-136}" y="11" fill="#cfcfcf">justes</text><rect x="${Wd-80}" y="2" width="10" height="10" fill="#E10500"/><text x="${Wd-66}" y="11" fill="#cfcfcf">erreurs</text></g>`;
+ h+=`<g font-size="12" font-family="Sora"><rect x="${Wd-150}" y="2" width="10" height="10" fill="#FF8205"/><text x="${Wd-136}" y="11" fill="#cfcfcf">${L('justes','correct')}</text><rect x="${Wd-80}" y="2" width="10" height="10" fill="#E10500"/><text x="${Wd-66}" y="11" fill="#cfcfcf">${L('erreurs','errors')}</text></g>`;
  sv.innerHTML=h}
 addEventListener('resize',()=>{if(!$('dash').hidden)drawTl()});
 $('dashb').addEventListener('click',()=>{A.click();openDash()});$('dashx').addEventListener('click',()=>show('end'));$('dashn').addEventListener('click',()=>{A.click();show('share');setTimeout(()=>$('li').focus({preventScroll:true}),60)});$('back2').addEventListener('click',()=>show('dash'));$('restart').addEventListener('click',()=>start(0));
@@ -663,20 +693,22 @@ $('quit').addEventListener('click',()=>{paused=false;S.on=false;$('hud').hidden=
 let back='start';
 const openCr=from=>{back=from;show('credits');A.click()};
 $('cr1').addEventListener('click',()=>openCr('start'));$('cr2').addEventListener('click',()=>openCr('share'));$('crx').addEventListener('click',()=>show(back));
-['gh2','gh3'].forEach(k=>$(k).href=REPO);
+['gh2','gh3'].forEach(k=>$(k).href=REPO);$('gh4').href=GREPO;
 $('team').innerHTML=TEAM.map((n,i)=>`<div style="animation-delay:${i*.08}s"><div class="av">${n.split(' ').map(w=>w[0]).join('')}</div>${n}</div>`).join('');
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(postText());$('copy').textContent='Copié ✓'}catch(e){$('copy').textContent='Copie refusée'}setTimeout(()=>$('copy').textContent='Copier le post',1800)});
-{const b=best();if(b)$('best1').textContent=`Record sur cet appareil : ${fmt(b)} pts. 3 cafés pour aller au bout.`}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(postText());$('copy').textContent=L('Copié ✓','Copied ✓')}catch(e){$('copy').textContent=L('Copie refusée','Copy blocked')}setTimeout(()=>$('copy').textContent=L('Copier le post','Copy the post'),1800)});
+{const b=best();if(b)$('best1').textContent=L(`Record sur cet appareil : ${fmt(b)} pts. 3 cafés pour aller au bout.`,`Best on this device: ${fmt(b)} pts. 3 coffees to go the distance.`)}
 let slide=0,sT0=performance.now();
 function go(i){slide=i;document.querySelectorAll('.sl').forEach((e,j)=>e.classList.toggle('on',j===i));[...$('pips').children].forEach((e,j)=>e.classList.toggle('on',j===i));
  $('next').style.visibility=i===3?'hidden':'visible';$('skip').style.visibility=i>=2?'hidden':'visible';if(i===0)sT0=performance.now()}
 $('next').addEventListener('click',()=>{A.click();if(slide<3)go(slide+1)});$('skip').addEventListener('click',()=>{A.click();go(2)});
 function drawTools(){document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',T[b.dataset.k]));const n=nOn();
  [...$('dbar').children].forEach((e,i)=>e.classList.toggle('on',i===n));$('dlab').textContent=DIFF[n][0];$('dlab').style.color=['#ff5a3c','#FA500F','#FF8205','#FFAF00','#4fbf6a'][n];$('dtxt').textContent=DIFF[n][1];
- $('all').textContent=n===4?'Jouer · conditions idéales':n?`Activer les ${4-n} outils restants et jouer`:'Activer la solution et jouer';$('solo').textContent=n===4?'':`Jouer en mode ${DIFF[n][0]}`;$('solo').hidden=n===4;try{localStorage.setItem('astreinte-tools',JSON.stringify(T))}catch(e){}}
+ $('master').setAttribute('aria-pressed',n===4?'true':n?'mixed':'false');$('tapgo').textContent=n===4?L('Solution activée · touche n’importe où pour jouer','Solution on · tap anywhere to play'):L(`Touche n’importe où pour jouer en mode ${DIFF[n][0]}`,`Tap anywhere to play in ${DIFF[n][0]} mode`);try{localStorage.setItem('astreinte-tools',JSON.stringify(T))}catch(e){}}
 document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;T[k]=!T[k];A.unlock();T[k]?A.ding(1+nOn()*.15):A.bad();buzz(T[k]?HP.tap:HP.bad);drawTools()}));
-$('all').addEventListener('click',()=>{Object.keys(T).forEach(k=>T[k]=true);A.unlock();A.combo(4);buzz(HP.up);drawTools();setTimeout(()=>start(0),250)});
-$('solo').addEventListener('click',()=>start(0));
+$('master').addEventListener('click',()=>{const on=nOn()<4;Object.keys(T).forEach(k=>T[k]=on);A.unlock();on?A.combo(4):A.bad();buzz(on?HP.up:HP.bad);drawTools()});
+$('start').addEventListener('click',e=>{if(e.target.closest('button,a,summary,details,.lang'))return;A.unlock();if(slide<3){A.click();go(slide+1)}else start(0)});
+const setLang=l=>{try{localStorage.setItem('astreinte-lang',l)}catch(e){}const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);location.replace(u.href)}else location.reload()};
+$('lgfr').setAttribute('aria-pressed',!EN);$('lgen').setAttribute('aria-pressed',EN);$('lgfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('lgen').addEventListener('click',()=>{if(!EN)setLang('en')});
 $('allgo').addEventListener('click',()=>{Object.keys(T).forEach(k=>T[k]=true);drawTools();start(againLv)});
 drawTools();
 VA=spr('vil').toDataURL();VB=spr('vil2').toDataURL();document.querySelectorAll('.vimg').forEach(i=>i.src=VA);$('vimg').src=VA;
@@ -695,16 +727,16 @@ function scene(now){const g=g2,t=(now-sT0)/1000,ph=t%3.4,ring=ph>2.1,n=Math.floo
  g.fillStyle='#FA500F';g.fillRect(20,55,38,7);g.fillStyle='#FF8205';g.fillRect(20,55,38,2);
  g.fillStyle='#3a2a20';g.fillRect(62,62,14,10);const sx=ring?(Math.floor(t*30)%2?1:-1):0;g.fillStyle='#111';g.fillRect(65+sx,55,7,7);g.fillStyle=ring?(Math.floor(t*8)%2?'#E10500':'#FF8205'):'#2a2a2a';g.fillRect(66+sx,56,5,5);
  g.font='bold 7px monospace';
- if(ring){g.fillStyle='#fff';g.fillRect(66,38,34,11);g.fillRect(69,49,3,3);g.fillStyle='#E10500';g.fillText('ALERTE',69,46);g.fillStyle='#FFD800';g.fillText('!?',23,44)}
+ if(ring){g.fillStyle='#fff';g.fillRect(66,38,34,11);g.fillRect(69,49,3,3);g.fillStyle='#E10500';g.fillText(L('ALERTE','ALERT!'),69,46);g.fillStyle='#FFD800';g.fillText('!?',23,44)}
  else{g.fillStyle='#9cc8ff';for(let i=0;i<3;i++){const q=(ph+i*.7)%2.1;g.globalAlpha=1-q/2.1;g.fillText('z',24+q*5,47-q*7)}g.globalAlpha=1}
- const m=n*9;g.fillStyle='#FF8205';g.fillText(`réveils : ${n}`,4,9);g.fillStyle='#9a9a9a';g.fillText(`${String((23+Math.floor(m/60))%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,4,18)}
+ const m=n*9;g.fillStyle='#FF8205';g.fillText(L(`réveils : ${n}`,`wake-ups: ${n}`),4,9);g.fillStyle='#9a9a9a';g.fillText(`${String((23+Math.floor(m/60))%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,4,18)}
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  if(k==='s'&&S&&S.on){$('autob').click();return}
  if(k==='m')setMute(!A.mute);
  else if((k==='p'||k==='escape')&&S&&S.on&&S.ap<=0)pause(!paused);
  else if(k==='a'&&S&&S.ap>0)decide(true);else if(k==='r'&&S&&S.ap>0)decide(false);
  else if(!$('start').hidden&&(k==='arrowright'||k==='arrowleft')){go(cl(slide+(k==='arrowright'?1:-1),0,3))}
- else if((k===' '||k==='enter')&&!$('start').hidden&&document.activeElement.tagName!=='BUTTON'&&document.activeElement.tagName!=='A'){e.preventDefault();if(slide<3)go(slide+1)}});
+ else if((k===' '||k==='enter')&&!$('start').hidden&&document.activeElement.tagName!=='BUTTON'&&document.activeElement.tagName!=='A'){e.preventDefault();if(slide<3)go(slide+1);else start(0)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.on&&S.ap<=0)pause(true)});
 
 // ---------- boucle ----------
@@ -717,7 +749,7 @@ function loop(now){
  const play=S&&S.on,k=play?(S.ap>0?.12:S.slow>0?.4:1):1,g=dt*k;
  if(play){
   S.slow-=rdt;S.xray-=rdt;S.wflash=Math.max(0,(S.wflash||0)-rdt*1.4);S.flash=Math.max(0,S.flash-rdt*2);
-  if(S.ap>0){S.ap-=rdt;$('apbar').style.transform=`scaleX(${Math.max(0,S.ap/3.5)})`;if(S.ap<=0){$('ap').hidden=true;banner('Pas de validation','sans Approve, rien ne part','#c9c9c9')}}
+  if(S.ap>0){S.ap-=rdt;$('apbar').style.transform=`scaleX(${Math.max(0,S.ap/3.5)})`;if(S.ap<=0){$('ap').hidden=true;banner(L('Pas de validation','No approval'),L('sans Approve, rien ne part','no Approve, nothing ships'),'#c9c9c9')}}
   if(S.dead>=0){S.dead-=rdt;if(S.dead<0)finish()}
   else{
    if(S.phase==='play'){S.lt+=g;const L=LV[S.lvl];
@@ -730,7 +762,7 @@ function loop(now){
    else if(S.phase==='boss'){S.bt-=g;S.next-=g;if(S.next<=0){spawn();S.next=rnd(1.2,1.6)}
     while(S.plan.length&&BOSS_T-S.bt>=S.plan[0][0])spawn(S.plan.shift()[1]);
     if(S.bt<=3&&Math.ceil(S.bt)!==S.tk){S.tk=Math.ceil(S.bt);A.tick()}
-    if(S.bt<=0){S.cause='boss';S.dead=1.4;const b=objs.find(o=>o.type==='big');if(b)b.esc=1;banner('Le botnet s’échappe…','il reviendra la nuit prochaine','#FF5A3C');S.bossLeft=b?b.hp:0;say('Mwahaha ! Mon botnet s’échappe !','laugh',1);A.strike();buzz(HP.down)}}
+    if(S.bt<=0){S.cause='boss';S.dead=1.4;const b=objs.find(o=>o.type==='big');if(b)b.esc=1;banner(L('Le botnet s’échappe…','The botnet escapes…'),L('il reviendra la nuit prochaine','it’ll be back next night'),'#FF5A3C');S.bossLeft=b?b.hp:0;say(L('Mwahaha ! Mon botnet s’échappe !','Mwahaha! My botnet escapes!'),'laugh',1);A.strike();buzz(HP.down)}}
    if(S.dead<0){S.el+=rdt;autoStep(rdt,now)}
    hud()}
  }else{idleT-=rdt;if(idleT<=0){spawn(pick(['th','th','no','lg']),true);idleT=rnd(.9,1.6)}}
@@ -739,7 +771,7 @@ function loop(now){
    const ty=H*.44,tt=now/1000;if(o.y>ty+3){o.y-=Math.max(U*3,(o.y-ty)*3)*rdt}else{o.x=W/2+Math.sin(tt*1.5)*W*.2;o.y=ty+Math.sin(tt*2.4)*H*.05}continue}
   step(o,play?g:dt*.8);
   if(o.dis&&o.vy>-G*.3){o.dis=false;rings.push({x:o.x,y:o.y,c:'#FF5A3C',t:0,m:U*1.8});if(play)A.tick()}
-  if(o.vy>0&&o.y>H+U*3){objs.splice(objs.indexOf(o),1);if(!o.idle&&o.type==='th'&&play&&S.dead<0){rec('miss',o,false);if(!S.nudged&&!S.auto&&S.lives>1){S.nudged=1;say('Surtout, n’appuie pas sur « Six hours ahead » en bas…','laugh',1)}else say(VL.miss,'laugh');buzz(HP.miss);addXP(-2);lose('Escalade manquée',o.x,H-U*1.5)}}}
+  if(o.vy>0&&o.y>H+U*3){objs.splice(objs.indexOf(o),1);if(!o.idle&&o.type==='th'&&play&&S.dead<0){rec('miss',o,false);if(!S.nudged&&!S.auto&&S.lives>1){S.nudged=1;say(L('Surtout, n’appuie pas sur « Six hours ahead » en bas…','Whatever you do, don’t press “Six hours ahead” down there…'),'laugh',1)}else say(VL.miss,'laugh');buzz(HP.miss);addXP(-2);lose(L('Escalade manquée','Escalation missed'),o.x,H-U*1.5)}}}
  for(const b of bits.slice()){step(b,g);b.life-=rdt;if(b.life<=0||b.y>H+U*4)bits.splice(bits.indexOf(b),1)}
  for(const p of parts.slice()){const dr=Math.max(0,1-(p.k===2?2.2:.7)*g);p.vx*=dr;p.vy=p.vy*dr+G*(p.k===2?.35:.6)*g;p.x+=p.vx*g;p.y+=p.vy*g;p.l-=rdt;if(p.r!==undefined)p.r+=p.vr*g;if(p.ph!==undefined)p.ph+=g*9;if(p.l<=0)parts.splice(parts.indexOf(p),1)}
  for(const t of txts.slice()){t.t+=rdt;t.y-=U*.8*rdt;if(t.t>1.1)txts.splice(txts.indexOf(t),1)}
