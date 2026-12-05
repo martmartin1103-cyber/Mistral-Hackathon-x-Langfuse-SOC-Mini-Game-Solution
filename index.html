@@ -1031,12 +1031,12 @@ const setLi=()=>$('li').href='https://www.linkedin.com/feed/?shareActive=true&te
 const sbf=(q,o={})=>fetch(SB+q,{...o,headers:{apikey:SBK,'Content-Type':'application/json',...(o.headers||{})}});
 let ROLE_='',PROJ_='',VOTED='';try{ROLE_=localStorage.getItem('astreinte-role')||'';PROJ_=localStorage.getItem('astreinte-proj')||'';VOTED=localStorage.getItem('astreinte-vote')||''}catch(e){}
 let PROJS=[['six-hours-ahead','Six hours ahead']];
-const myProj=()=>ROLE_==='team'&&PROJ_||null,projName=id=>(PROJS.find(p=>p[0]===id)||[0,id])[1];
-function fillProj(){const s=$('hproj');if(!s)return;const v=s.value||PROJ_;s.innerHTML=`<option value="">${L('— Choisis ton projet —','— Pick your project —')}</option>`+PROJS.map(p=>`<option value="${esc(p[0])}">${esc(p[1])}</option>`).join('');if(PROJS.some(p=>p[0]===v))s.value=v}
-sbf('/projects?select=id,name&order=sort.asc,name.asc').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){PROJS=j.map(p=>[p.id,p.name]);fillProj()}}).catch(()=>{});
+const optTxt=p=>esc(p[1])+(p[2]?` · ${L('équipe','team')} n°${p[2]}`:''),myProj=()=>ROLE_==='team'&&PROJ_||null,projName=id=>(PROJS.find(p=>p[0]===id)||[0,id])[1];
+function fillProj(){const s=$('hproj');if(!s)return;const v=s.value||PROJ_;s.innerHTML=`<option value="">${L('— Choisis ton projet —','— Pick your project —')}</option>`+PROJS.map(p=>`<option value="${esc(p[0])}">${optTxt(p)}</option>`).join('');if(PROJS.some(p=>p[0]===v))s.value=v}
+sbf('/projects?select=id,name,pitch&order=sort.asc,name.asc').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){PROJS=j.map(p=>[p.id,p.name,((p.pitch||'').match(/n°\s*(\d+)/)||[])[1]||'']);fillProj()}}).catch(()=>{});
 function fillVote(){const box=$('vote'),opts=PROJS.filter(p=>p[0]!==myProj());box.classList.remove('done');$('vgo').disabled=false;$('vsel').disabled=false;
  if(VOTED||!PSEUDO||!opts.length){box.hidden=true;return}box.hidden=false;
- $('vsel').innerHTML=`<option value="">${L('— Choisis un projet —','— Pick a project —')}</option>`+opts.map(p=>`<option value="${esc(p[0])}">${esc(p[1])}</option>`).join('');
+ $('vsel').innerHTML=`<option value="">${L('— Choisis un projet —','— Pick a project —')}</option>`+opts.map(p=>`<option value="${esc(p[0])}">${optTxt(p)}</option>`).join('');
  $('vs').textContent=myProj()?L(`Pas de vote pour ta propre équipe (${projName(myProj())}) 😉 · 1 vote par personne`,`No voting for your own team (${projName(myProj())}) 😉 · 1 vote per person`):L('1 vote par personne · résultat annoncé en direct au jury','1 vote per person · result revealed live to the jury')}
 $('vgo').addEventListener('click',async()=>{const v=$('vsel').value;if(!v){$('vs').textContent=L('Choisis d’abord un projet dans la liste.','Pick a project from the list first.');$('vsel').focus();return}
  if(v===myProj())return;$('vgo').disabled=true;A.click();
