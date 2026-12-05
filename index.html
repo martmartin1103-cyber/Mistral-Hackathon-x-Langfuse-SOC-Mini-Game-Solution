@@ -252,6 +252,14 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 .hmsg{min-height:18px;font-size:13px;color:#ff8a75;margin:6px 0 10px}
 .hi{font-size:14px;color:var(--mut);margin:8px 0 0}.hi b{color:#fff}
 .podium{background:radial-gradient(circle at 50% 0,#3a220855,#151515 70%);border:1px solid #3a2a14;border-radius:16px;padding:12px 10px 8px;margin:8px 0 12px;text-align:center}
+.pbub{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:0 0 12px}.pbub img{width:40px;height:40px;image-rendering:pixelated;flex:none}
+.pbub p{position:relative;margin:0;background:#fff;color:#151515;border-radius:14px;padding:9px 12px;font-size:14px;line-height:1.35;box-shadow:0 3px 0 #0006}.pbub p b{color:#c2410c}.pbub p .nm{font-weight:700}
+.pbub p:before{content:"";position:absolute;left:-8px;top:12px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.eli5b{display:inline-block;margin:0 0 10px;background:#13261a;color:#9be7a9;border:1px solid #4fbf6a66;border-radius:999px;padding:6px 12px;font:600 13px Sora,sans-serif;cursor:pointer}
+#eli5{place-items:start center}#eli5 .card{margin:auto 0;text-align:left}
+.eli{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.eli span{font-size:22px;line-height:1.2;flex:none;width:28px;text-align:center}.eli p{margin:0;font-size:15px;line-height:1.4}.eli b{color:var(--o3)}
+.eh{font:800 19px/1.2 Sora,sans-serif;background:none;-webkit-text-fill-color:currentColor;color:#fff;margin:16px 0 4px}
+.glo{margin:10px 0 14px;font-size:14px;color:var(--mut)}.glo summary{cursor:pointer;color:var(--o3);font-weight:600}.glo p{margin:6px 0 0;line-height:1.45}.glo b{color:#fff}
 .podium h3{margin:0 0 10px;font:800 17px/1.2 Sora,sans-serif;color:#ffd75e}
 .pods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:end}
 .pod{display:flex;flex-direction:column;align-items:center;min-width:0;animation:podin .6s cubic-bezier(.2,1.4,.4,1) both}.pod.p1{animation-delay:.25s}.pod.p3{animation-delay:.1s}
@@ -369,6 +377,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <div class="nrow"><input id="hname" maxlength="28" autocomplete="name" autocapitalize="words" enterkeyhint="go" placeholder="Prénom Nom"></div>
   <p class="hhi" id="hhi" aria-live="polite"></p>
   <div class="chips2" id="hchips" hidden></div>
+  <button class="eli5b" id="eb0" data-en="🤔 Not a techie? Simple explanation">🤔 Pas du métier ? Explication simple</button>
   <p class="hmsg" id="hmsg"></p>
   <button class="btn" id="hgo" data-en="Start my shift →">Prendre mon poste →</button>
   <button class="lk hdice" id="hdice" data-en="Rather stay anonymous? 🎲 random nickname">Plutôt rester anonyme ? 🎲 pseudo au hasard</button>
@@ -382,8 +391,9 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
    <canvas id="scene" width="320" height="180" role="img" aria-label="Scène en pixel art : l'analyste d'astreinte dort à côté des serveurs, son téléphone le réveille sans arrêt"></canvas>
    <p class="kick" data-en="Six hours ahead · the mini-game">Six hours ahead · le mini-jeu</p>
    <h1 data-en="23:00, you’re on call">23:00, tu es d'astreinte</h1>
+   <button class="eli5b" id="eb1" data-en="🤔 Not a techie? Simple explanation">🤔 Pas du métier ? Explication simple</button>
    <p class="mut" data-en="The SSH server takes thousands of intrusion attempts every night, and your phone rings at every alert.">Le serveur SSH encaisse des milliers d'intrusions chaque nuit, et ton téléphone sonne à chaque alerte.</p>
-   <div class="podium" id="podium"><h3 data-en="🏆 Can you become a SOC expert?">🏆 Arriveras-tu à devenir expert SOC ?</h3><div class="pods" id="pods"></div><button class="lk podlb" id="podlb" data-en="See the full leaderboard →">Voir tout le classement →</button></div>
+   <div class="podium" id="podium"><div class="pbub"><img class="himg" alt="Sixtine"><p data-en="Here are the &lt;b&gt;3 best players&lt;/b&gt;. Can you become the best SecOps, &lt;span class=&quot;nm&quot;&gt;&lt;/span&gt;, with the &lt;b&gt;Six hours ahead&lt;/b&gt; solution?">Voici les <b>3 meilleurs joueurs</b>. Arriveras-tu à devenir le meilleur SecOps, <span class="nm"></span>, avec la solution <b>Six hours ahead</b> ?</p></div><div class="pods" id="pods"></div><button class="lk podlb" id="podlb" data-en="See the full leaderboard →">Voir tout le classement →</button></div>
    <div class="trio">
     <div class="ok"><em data-en="✓ Slash!">✓ Coupe !</em><img id="r-th" alt=""><b data-en="Red bot">Bot rouge</b><span data-en="the attack will grow">l'attaque va grossir</span></div>
     <div class="no"><em data-en="Let go">Laisse</em><img id="r-no" alt=""><b data-en="Grey ghost">Fantôme gris</b><span data-en="noise that fades">du bruit qui retombe</span></div>
@@ -398,6 +408,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <section class="sl">
    <p class="kick" data-en="Key step · the solution">Étape clé · la solution</p>
    <h1 data-en="Turn on Six hours ahead">Active Six hours ahead</h1>
+   <button class="eli5b" id="eb2" data-en="🤔 Not a techie? Simple explanation">🤔 Pas du métier ? Explication simple</button>
    <div class="vrow good"><img class="himg" alt="Sixtine"><p data-en="“Six hours ahead is 4 building blocks: &lt;b&gt;ClickHouse&lt;/b&gt; reads the logs, &lt;b&gt;Timestral&lt;/b&gt; forecasts the attack 6 h early, the &lt;b&gt;Mistral&lt;/b&gt; agent proposes the action, &lt;b&gt;Langfuse&lt;/b&gt; traces everything. Each one gives you a boost in the game.”">« Six hours ahead, c’est 4 briques : <b>ClickHouse</b> lit les logs, <b>Timestral</b> prévoit l’attaque 6 h avant, l’agent <b>Mistral</b> propose l’action, <b>Langfuse</b> trace tout. Chacune te donne un boost en jeu. »</p></div>
    <button class="master" id="master" aria-pressed="false"><span class="cb"></span><span><b>Six hours ahead</b><small data-en="ClickHouse · Timestral · Mistral agent · Langfuse">ClickHouse · Timestral · agent Mistral · Langfuse</small></span><span class="micons" aria-hidden="true"><svg><use href="#i-ch"/></svg><svg><use href="#i-ts"/></svg><svg><use href="#i-mi"/></svg><svg><use href="#i-lf"/></svg></span><span class="hand" aria-hidden="true">👆</span></button>
    <div class="tdet"><p class="tdh" data-en="Or pick the building blocks one by one">Ou choisis les briques une par une</p>
@@ -493,6 +504,12 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <p id="vrev" hidden></p>
   <p class="best" id="best2"></p>
   <div class="links"><button id="back2" data-en="← My result">← Mon résultat</button></div>
+ </div>
+</div>
+
+<div class="ov" id="eli5" hidden>
+ <div class="card"><div id="elic"></div>
+  <button class="btn" id="elix" data-en="Got it, let’s play!">J’ai compris, on joue !</button>
  </div>
 </div>
 
@@ -819,7 +836,7 @@ function levelClear(){S.phase='clear';S.ct=1;const bonus=100*(S.lvl+1);S.score+=
 function beginLevel(){const Lv=LV[S.lvl];S.phase='play';S.lvErr=0;setTimeout(()=>say(S.lvl===0&&!nOn()?L('Mode Extrême, sans outils ? Tu me plais, {n}.','Extreme mode, no tools? I like you, {n}.'):VL['l'+S.lvl],'laugh',1),S.lvl===0&&S.tut.length?3400:600);{const d=(S.lvl===0&&S.tut.length?3400:600)+2300;hsay(()=>S.rescued?null:S.lvl===0?(nOn()?HL.l0on:HL.l0off):S.auto?HL.autoKeep:S.lvl===1?HL.auto:HL.auto2,d);if(S.lvl===0&&TOP[0]&&!S.rescued){const t=TOP[0];hsay(t.name.toLowerCase()===PSEUDO.toLowerCase()?L(`{n}, tu es n°1 avec ${fmt(t.score)} pts. Défends ta place !`,`{n}, you’re #1 with ${fmt(t.score)} pts. Defend your spot!`):L(`{n}, le record : ${fmt(t.score)} pts par ${t.name} (${tagTxt(t)}). À toi de le battre !`,`{n}, the record: ${fmt(t.score)} pts by ${t.name} (${tagTxt(t)}). Go beat it!`),d+3900)}}S.lt=0;S.tail=0;S.tk=-1;S.next=S.tut.length?3.1:.6;S.plan=Lv.pl.filter(q=>T[q[1]]);GM=Lv.g*(1+.06*(4-nOn()));G=H*1.15*GM;banner(Lv.n,Lv.sub,'#FF8205');A.combo(S.lvl+2)}
 function beginBoss(){S.phase='boss';S.bt=BOSS_T;S.tk=-1;S.next=2.5;S.plan=[[1.8,'mi'],[5.5,'ts']].filter(q=>T[q[1]]);GM=1.1*(1+.06*(4-nOn()));G=H*1.15*GM;banner(L('BOSS : le botnet','BOSS: the botnet'),L('05:30 · tape-le sans t’arrêter !','05:30 · slash it non-stop!'),'#FF5A3C');A.boom();shake(12);buzz(HP.bossIn);spawn('big');unlock('boss');say(L('Voici mon botnet. Tu ne verras pas 06:00 !','Behold my botnet. You won’t see 06:00!'),'laugh',1);hsay(S.auto?HL.bossAuto:HL.boss,1900)}
 function best(){try{return+localStorage.getItem('astreinte-best')||0}catch(e){return 0}}
-function show(id){$('vil').hidden=true;$('hero').hidden=true;['hello','start','end','credits','pause','dash','share','lbov','rankv'].forEach(k=>$(k).hidden=k!==id)}
+function show(id){$('vil').hidden=true;$('hero').hidden=true;['hello','start','end','credits','pause','dash','share','lbov','rankv','eli5'].forEach(k=>$(k).hidden=k!==id)}
 const BENCH=[['Pierre',250,L('stagiaire','intern')],['Paul',600,L('stagiaire','intern')],['Jacques',1200,L('analyste SOC N1','SOC analyst L1')],['Inès',2000,L('analyste SOC N2','SOC analyst L2')],['Karim',3000,L('analyste senior','senior analyst')],['Sofia',4200,L('experte SOC','SOC expert')],['Sixtine',4800,L('l’agent, pilote auto','the agent, autopilot'),1]].map(([name,score,role,agent])=>({name,score,role,agent,bench:1}));
 let rkFrom=0;
 function openRank(from){rkFrom=from;show('rankv');A.click();$('rname').textContent=NAME();$('rpos').textContent='…';$('rpos').className='rpos';$('rof').textContent=L('Calcul de ta position…','Working out your position…');$('rlvl').innerHTML='';$('rnext').innerHTML='';$('rlist').innerHTML='';$('rmsg').textContent='';
@@ -846,6 +863,36 @@ async function fillRank(){let rows=[],err=0;try{const r=await sbf('/leaderboard?
  const m=$('rlist').querySelector('.me'),ls=$('rlist');if(m)setTimeout(()=>ls.scrollTo({top:m.offsetTop-ls.clientHeight/2+m.offsetHeight/2,behavior:'smooth'}),400)}
 $('ragain').addEventListener('click',()=>start(againLv));$('rdet').addEventListener('click',()=>{A.click();show('end')});$('rall').addEventListener('click',()=>openLb('rankv'));$('rback').addEventListener('click',()=>{A.click();show('rankv')});
 $('rli').addEventListener('click',()=>{try{navigator.clipboard.writeText(postText())}catch(e){}});
+let eliBack='start';const ELI_FR=`<p class="kick">Explication simple</p>
+  <h1>Le jeu en 30 secondes</h1>
+  <div class="eli"><span>🏢</span><p>Imagine que tu es <b>gardien de nuit</b> d’un immeuble. L’immeuble, c’est un <b>serveur</b> : un ordinateur d’entreprise allumé jour et nuit.</p></div>
+  <div class="eli"><span>🔑</span><p>Toute la nuit, des <b>robots cambrioleurs</b> essaient des clés au hasard sur la porte, des milliers de fois. Et à chaque essai, ton téléphone sonne.</p></div>
+  <div class="eli"><span>👆</span><p><b>Ton rôle :</b> glisse le doigt sur les <b>bots rouges</b> (ceux qui insistent et vont finir par entrer). <b>Laisse passer les fantômes gris</b> (ils abandonnent seuls) et <b>ne touche jamais les humains</b> (ce sont les vrais habitants qui rentrent chez eux).</p></div>
+  <div class="eli"><span>☕</span><p>Chaque erreur te coûte un <b>café</b>. Plus de café : fin de la nuit. Tiens jusqu’à 6 h du matin !</p></div>
+  <h2 class="eh">Et notre solution, Six hours ahead ?</h2>
+  <p class="mut">Un assistant qui fait le tri pour le gardien. Il prévient <b>6 heures à l’avance</b> quels cambrioleurs vont revenir en force, pour qu’on ne le réveille plus pour rien.</p>
+  <div class="eli"><span>📒</span><p><b>ClickHouse</b> : le <b>registre</b> de tout ce qui se passe à la porte, rangé heure par heure.</p></div>
+  <div class="eli"><span>🌦️</span><p><b>Timestral</b> : la <b>météo des attaques</b>. Comme la météo prévoit la pluie, il prévoit quelles attaques vont grossir.</p></div>
+  <div class="eli"><span>🧠</span><p><b>Mistral</b> : l’<b>assistant</b> qui lit la prévision et propose quoi faire : surveiller, freiner ou bloquer. Il ne fait rien sans ton accord.</p></div>
+  <div class="eli"><span>🎥</span><p><b>Langfuse</b> : la <b>boîte noire</b>. Elle garde une trace de chaque décision, pour vérifier après coup.</p></div>
+  <p class="mut"><b>Résultat sur une vraie semaine :</b> 107 réveils pour rien sans la solution, 16 avec.</p>
+  <details class="glo"><summary>Les mots techniques</summary><p><b>SOC</b> : l’équipe qui surveille la sécurité informatique. <b>SecOps</b> : un gardien de la sécurité informatique. <b>Astreinte</b> : être de garde la nuit, joignable à tout moment. <b>SSH</b> : la porte d’entrée à distance d’un serveur. <b>Bot</b> : un programme automatique. <b>Fausse alerte</b> : une alarme qui sonne pour rien.</p></details>`,ELI_EN=`<p class="kick">Plain-language explanation</p>
+  <h1>The game in 30 seconds</h1>
+  <div class="eli"><span>🏢</span><p>Imagine you’re the <b>night guard</b> of a building. The building is a <b>server</b>: a company computer that runs day and night.</p></div>
+  <div class="eli"><span>🔑</span><p>All night, <b>burglar robots</b> try random keys on the door, thousands of times. And every try makes your phone ring.</p></div>
+  <div class="eli"><span>👆</span><p><b>Your job:</b> swipe the <b>red bots</b> (the ones that keep trying and will get in). <b>Let the grey ghosts go</b> (they give up on their own) and <b>never touch humans</b> (they’re the real residents coming home).</p></div>
+  <div class="eli"><span>☕</span><p>Each mistake costs you a <b>coffee</b>. Out of coffee: the night is over. Hold on until 6 a.m.!</p></div>
+  <h2 class="eh">And our solution, Six hours ahead?</h2>
+  <p class="mut">An assistant that sorts things out for the guard. It warns <b>6 hours ahead</b> which burglars will come back in force, so nobody gets woken up for nothing.</p>
+  <div class="eli"><span>📒</span><p><b>ClickHouse</b>: the <b>logbook</b> of everything happening at the door, sorted hour by hour.</p></div>
+  <div class="eli"><span>🌦️</span><p><b>Timestral</b>: the <b>attack weather forecast</b>. Like the weather predicts rain, it predicts which attacks will grow.</p></div>
+  <div class="eli"><span>🧠</span><p><b>Mistral</b>: the <b>assistant</b> that reads the forecast and suggests what to do: watch, slow down or block. Nothing happens without your OK.</p></div>
+  <div class="eli"><span>🎥</span><p><b>Langfuse</b>: the <b>black box</b>. It records every decision so it can be checked later.</p></div>
+  <p class="mut"><b>Result on a real week:</b> 107 useless wake-ups without the solution, 16 with it.</p>
+  <details class="glo"><summary>The tech words</summary><p><b>SOC</b>: the team watching over IT security. <b>SecOps</b>: an IT security guard. <b>On call</b>: being on duty at night, reachable anytime. <b>SSH</b>: a server’s remote front door. <b>Bot</b>: an automatic program. <b>False alarm</b>: an alarm that rings for nothing.</p></details>`;
+function openEli(from){eliBack=from;$('elic').innerHTML=EN?ELI_EN:ELI_FR;show('eli5');A.click();$('eli5').scrollTop=0}
+['eb0','eb1','eb2'].forEach((k,i)=>$(k).addEventListener('click',e=>{e.stopPropagation();A.unlock();openEli(i?'start':'hello')}));
+$('elix').addEventListener('click',()=>{A.click();show(eliBack)});
 let bonusLife=0;
 function start(lv){lv=typeof lv==='number'?lv:0;if(!$('wheel').hidden&&wState<3){clearTimeout(wAuto);if(wState===2){wheelClose()}else{wState=3;$('wheel').hidden=true;lbSubmit()}}const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG})}).catch(()=>{})}catch(e){}
  A.unlock();A.click();objs=[];bits=[];parts=[];txts=[];bans=[];rings=[];streaks=[];paused=false;
@@ -995,10 +1042,10 @@ const fillNm=()=>document.querySelectorAll('.nm').forEach(e=>e.textContent=NAME(
 $('hfr').setAttribute('aria-pressed',!EN);$('hen').setAttribute('aria-pressed',EN);$('hname').value=PSEUDO;
 $('hfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('hen').addEventListener('click',()=>{if(!EN)setLang('en')});
 const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');if(!PRX.test(n)){$('hmsg').textContent=L('Entre ton prénom et ton nom (2 à 28 caractères).','Enter your first and last name (2 to 28 characters).');$('hname').focus();return}
- PSEUDO=n;try{localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);fillNm();loadTop3();show('start');go(0)};
+ PSEUDO=n;try{sessionStorage.setItem('astreinte-seen','1');localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);fillNm();loadTop3();show('start');go(0)};
 const chips=()=>{$('hchips').innerHTML=Array.from({length:3},()=>funny()).map(n=>`<button type="button">${esc(n)}</button>`).join('')};
 $('hchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('hname').value=b.textContent;$('hmsg').textContent='';A.unlock();A.ding(1.2);buzz(HP.tap)});
-const hhi=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');$('hhi').innerHTML=n.length>=2?L(`Bonjour <b>${esc(n)}</b> 👋 prêt·e pour ta nuit d’astreinte ?`,`Hi <b>${esc(n)}</b> 👋 ready for your night shift?`):'';try{sessionStorage.setItem('astreinte-draft',$('hname').value)}catch(e){}};
+const hhi=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');$('hhi').innerHTML=n.length>=2?(PSEUDO&&n===PSEUDO?L(`Re-bonjour <b>${esc(n)}</b> 👋 C’est bien toi ? Sinon, tape ton nom.`,`Welcome back <b>${esc(n)}</b> 👋 Is that you? If not, type your name.`):L(`Bonjour <b>${esc(n)}</b> 👋 prêt·e pour ta nuit d’astreinte ?`,`Hi <b>${esc(n)}</b> 👋 ready for your night shift?`)):'';try{sessionStorage.setItem('astreinte-draft',$('hname').value)}catch(e){}};
 $('hname').addEventListener('input',()=>{$('hmsg').textContent='';hhi()});
 $('hdice').addEventListener('click',()=>{$('hname').value=funny();$('hmsg').textContent='';A.unlock();A.ding(1+Math.random()*.4);buzz(HP.tap);hhi()});$('hname').placeholder=L('Prénom Nom','First Last');
 try{if(!$('hname').value)$('hname').value=sessionStorage.getItem('astreinte-draft')||''}catch(e){}hhi();
@@ -1025,8 +1072,8 @@ const setLang=l=>{try{localStorage.setItem('astreinte-lang',l)}catch(e){}const u
 $('lgfr').setAttribute('aria-pressed',!EN);$('lgen').setAttribute('aria-pressed',EN);$('lgfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('lgen').addEventListener('click',()=>{if(!EN)setLang('en')});
 $('allgo').addEventListener('click',()=>{Object.keys(T).forEach(k=>T[k]=true);drawTools();start(againLv)});
 drawTools();
-let needHello=false;try{needHello=!localStorage.getItem('astreinte-pseudo')||!localStorage.getItem('astreinte-lang')}catch(e){}
-if(needHello){show('hello');setTimeout(()=>$('hname').focus({preventScroll:true}),300)}
+let needHello=false;try{needHello=!localStorage.getItem('astreinte-pseudo')||!localStorage.getItem('astreinte-lang')||!sessionStorage.getItem('astreinte-seen')}catch(e){}
+if(needHello){show('hello');if(!$('hname').value)setTimeout(()=>$('hname').focus({preventScroll:true}),300)}
 VA=spr('vil').toDataURL();VB=spr('vil2').toDataURL();HA=spr('hero').toDataURL();HB=spr('hero2').toDataURL();document.querySelectorAll('.himg').forEach(i=>i.src=HA);$('rqimg').src=HA;$('himg').src=HA;document.querySelectorAll('.vimg').forEach(i=>i.src=VA);$('vimg').src=VA;
 ['mli1','mli2','mli3'].forEach(id=>{if(MARTIN_LI){$(id).href=MARTIN_LI;$(id).hidden=false}});
 ['th','no','lg'].forEach(k=>$('r-'+k).src=spr(k).toDataURL());$('pbi').src=spr('th').toDataURL();
