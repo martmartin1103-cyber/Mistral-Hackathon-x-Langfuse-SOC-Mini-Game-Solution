@@ -93,7 +93,31 @@ blockquote{margin:16px 0 0;padding:0;font:700 17px/1.4 Sora,sans-serif;text-wrap
 .gains div{text-align:center;background:#151515;border-radius:12px;padding:10px 4px}
 .gains b{display:block;font:800 22px/1.1 Sora,sans-serif;color:var(--o3);white-space:nowrap}.gains span{font-size:13px;color:var(--mut);line-height:1.25;display:block;margin-top:3px}
 .rules img{width:52px;height:46px;object-fit:contain;image-rendering:pixelated}
-.lotto{background:#1b1405;border:1px dashed #ffc54266;border-radius:12px;padding:8px 12px;margin:8px 0;text-align:center}.lotto .lk2{margin:0;font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+#wheel{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#3a220899,#000000e0 70%);backdrop-filter:blur(3px);padding:16px}
+#wheel[hidden]{display:none}
+.wcard{position:relative;width:min(360px,94vw);text-align:center;background:linear-gradient(#24170b,#120c06);border:2px solid #ffc542;border-radius:24px;padding:18px 16px 16px;box-shadow:0 0 0 6px #ffc54222,0 20px 60px #000;animation:wpop .55s cubic-bezier(.2,1.6,.4,1) both}
+.wcard.out{animation:wout .28s ease-in forwards}
+@keyframes wpop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes wout{to{transform:scale(.6);opacity:0}}
+.wk{margin:0;font:800 12px Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffc542}
+.wt{margin:4px 0 10px;font-size:22px;line-height:1.15}
+.wbox{position:relative;width:min(270px,70vw);aspect-ratio:1;margin:0 auto}
+.wrot{width:100%;height:100%;will-change:transform}.wrot svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 16px #0008)}
+.wptr{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid #fff;z-index:2;filter:drop-shadow(0 2px 3px #000)}
+.whub{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#ffd75e,#ff8205);border:4px solid #fff;display:grid;place-items:center;font-size:24px;box-shadow:0 0 18px #ffc542aa}
+.wbulb{animation:bulb .8s steps(2) infinite}.wbulb:nth-of-type(2n){animation-delay:.4s}
+@keyframes bulb{50%{fill:#5a4210}}
+.wres{min-height:2.6em;margin:12px 0 10px;font-size:16px;line-height:1.35}.wres b{color:#ffd75e}.wres .jk{font-size:24px;display:block;animation:hpb .5s 4}
+.wcard.won{border-color:#ffd75e;box-shadow:0 0 0 6px #ffc54244,0 0 60px #ffc54277}
+.wcard.lost .wrot{filter:saturate(.4) brightness(.8)}
+.btn.wgo{width:100%;margin:0}.btn.pulse{animation:wpulse 1s ease-in-out infinite}
+@keyframes wpulse{50%{transform:scale(1.05);box-shadow:0 0 0 4px #ffc54266}}
+.wconf{position:absolute;left:50%;top:48%;width:0;height:0;pointer-events:none}
+.wconf i{position:absolute;width:8px;height:12px;border-radius:2px;animation:wcf 1.4s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes wcf{0%{transform:translate(0,0) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 340px)) rotate(var(--r));opacity:0}}
+#fs.bumpx{animation:hpb .35s 3}
+.lotto{background:#1b1405;border:1px dashed #ffc54266;border-radius:12px;padding:8px 12px;margin:8px 0;text-align:center}.hhi{min-height:1.4em;margin:8px 0 0;font-size:15px}.hhi b{color:var(--o3)}.hdice{display:block;margin:12px auto 0;font-size:13px;color:var(--mut)}
+.lotto .lk2{margin:0;font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .lwin{margin:4px auto;width:150px;height:48px;border-radius:10px;background:#000;border:2px solid #ffc542;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .lreel{font:800 28px/1 'JetBrains Mono',monospace;color:#ffd75e}.lreel.stop{animation:hpb .4s 3}
 .lotto.won{border-style:solid;border-color:#ffc542;box-shadow:0 0 22px #ffc54244}.lotto.lost .lreel{color:#777}
@@ -177,6 +201,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 @keyframes vsh{25%{transform:translateX(-3px) rotate(-4deg)}75%{transform:translateX(3px) rotate(4deg)}}
 @keyframes vlg{50%{transform:translateY(-6px) scale(1.06)}}
 @keyframes vboom{0%{transform:none}25%{transform:scale(1.5) rotate(-12deg);filter:brightness(3) drop-shadow(0 0 20px #fff)}60%{transform:scale(1.9) rotate(15deg);opacity:.8}100%{transform:scale(2.6) rotate(40deg);opacity:0}}
+.score .pnm{margin:0 0 3px;color:var(--o3);font-weight:700;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;margin-right:auto}
 .score small{display:block;font:600 13px/1.3 Sora,sans-serif;color:var(--mut);text-shadow:none;margin-top:2px}
 #autob{min-height:62px;padding:6px 16px 6px 8px;border-color:var(--o2);background:linear-gradient(90deg,#2a1206,#2a1c06)}
 #autob:not([aria-pressed=true]){animation:ring 1.6s infinite}
@@ -199,6 +224,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 .micons{display:flex;gap:2px;flex:none}.micons svg{width:20px;height:20px}
 .hand{position:absolute;left:16px;top:26px;font-size:30px;line-height:1;animation:tapme 1.5s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 2px 4px #000)}.master[aria-pressed=true] .hand{display:none}
 @keyframes tapme{0%,100%{transform:translate(16px,20px)}40%{transform:translate(0,0)}50%{transform:translate(0,0) scale(.82)}60%{transform:translate(0,0)}}
+.tdh{color:var(--mut);font-size:14px;margin:4px 0 6px;font-weight:600}.tools.big .tool span em{display:block;font-style:normal;color:#7fd88f;font-weight:600;margin-top:2px}.tool[aria-pressed=false] span em{color:var(--mut)}
 .tdet summary{cursor:pointer;color:var(--mut);font-size:14px;margin:2px 0 8px;list-style-position:inside}.tdet .tools{margin-top:0}
 .tapgo{text-align:center;font-weight:800;font-size:17px;color:var(--o3);margin:14px 0 2px;animation:blink 1.3s ease-in-out infinite}
 @keyframes blink{50%{opacity:.35}}
@@ -275,7 +301,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 
 <div class="hud" id="hud" hidden>
   <div class="clock" id="clk"><b id="clkn">0:49</b><small data-en="until the 06:00 handover">avant la relève de 06:00</small></div>
-  <div class="score"><span id="sc">0</span><em id="mul"></em><small id="recd"></small></div>
+  <div class="score"><small class="pnm nm" id="pnm"></small><span id="sc">0</span><em id="mul"></em><small id="recd"></small></div>
   <div class="right"><div class="lives" id="lv" aria-label="Cafés restants"></div>
   <button class="ib" id="pz" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg></button>
   <button class="ib" id="mute" aria-label="Couper le son"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 7h3l5-4v14l-5-4H3z" fill="currentColor"/><path id="wave" d="M14 6.5a5 5 0 0 1 0 7M16.5 4a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button></div>
@@ -295,6 +321,16 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 <div id="ach" aria-live="polite"><div class="ic" id="achi"></div><div><small data-en="Achievement unlocked">Succès débloqué</small><span id="achn"></span></div><em id="achc"></em></div>
 <div class="lvlb" id="lvlb" hidden style="display:none!important"><div class="rt"><b id="rkn">Stagiaire junior</b><span id="rkx">→ Analyste SOC N1</span></div><div class="rbar"><i id="rkf"></i></div></div>
 
+<div id="wheel" hidden role="dialog" aria-modal="true" aria-label="Roue bonus">
+ <div class="wcard" id="wcard">
+  <p class="wk" data-en="🎁 Bonus draw">🎁 Tirage bonus</p>
+  <h2 class="wt" id="wt"></h2>
+  <div class="wbox"><div class="wptr"></div><div class="wrot" id="wrot"><svg id="wsvg" viewBox="-110 -110 220 220"></svg></div><div class="whub">🎁</div></div>
+  <p class="wres" id="wres"></p>
+  <button class="btn wgo" id="wgo"></button>
+  <div class="wconf" id="wconf"></div>
+ </div>
+</div>
 <div id="resq" hidden role="dialog" aria-label="Sixtine">
   <div class="who"><img id="rqimg" alt="Sixtine"><p id="rqt"></p></div>
   <div class="row"><button class="btn" id="rqok" data-en="Yes, show me">Oui, montre-moi</button><button class="btn ghost" id="rqko" data-en="No, my score">Non, mon score</button></div>
@@ -309,14 +345,16 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
  <div class="card">
   <p class="kick" data-en="Six hours ahead · the mini-game">Six hours ahead · le mini-jeu</p>
   <h1 data-en="Welcome on call">Bienvenue d’astreinte</h1>
-  <p class="mut" data-en="Before your shift starts: your language and your nickname. The characters will call you by it, and it’s your name on the leaderboard.">Avant ta prise de poste : ta langue et ton pseudo. Les personnages t’appelleront ainsi, et c’est ton nom au classement.</p>
+  <p class="mut" data-en="Before your shift starts: your language and your name. The characters will call you by it, and it’s shown on the live leaderboard during our pitch.">Avant ta prise de poste : ta langue et ton nom. Les personnages t’appelleront ainsi, et il s’affiche au classement en direct pendant notre présentation.</p>
   <label data-en="Language">Langue</label>
   <div class="lpick"><button id="hfr" aria-pressed="true">🇫🇷 Français</button><button id="hen" aria-pressed="false">🇬🇧 English</button></div>
-  <label for="hname" data-en="Your nickname">Ton pseudo</label>
-  <div class="nrow"><input id="hname" maxlength="16" autocomplete="nickname" enterkeyhint="go" placeholder="ex. Martin"><button class="dice" id="hdice" aria-label="Pseudo au hasard" title="Pseudo au hasard">🎲</button></div>
-  <div class="chips2" id="hchips"></div>
+  <label for="hname" data-en="Your first and last name">Ton prénom et nom</label>
+  <div class="nrow"><input id="hname" maxlength="28" autocomplete="name" autocapitalize="words" enterkeyhint="go" placeholder="Prénom Nom"></div>
+  <p class="hhi" id="hhi" aria-live="polite"></p>
+  <div class="chips2" id="hchips" hidden></div>
   <p class="hmsg" id="hmsg"></p>
   <button class="btn" id="hgo" data-en="Start my shift →">Prendre mon poste →</button>
+  <button class="lk hdice" id="hdice" data-en="Rather stay anonymous? 🎲 random nickname">Plutôt rester anonyme ? 🎲 pseudo au hasard</button>
  </div>
 </div>
 
@@ -342,16 +380,16 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <section class="sl">
    <p class="kick" data-en="Key step · the solution">Étape clé · la solution</p>
    <h1 data-en="Turn on Six hours ahead">Active Six hours ahead</h1>
-   <div class="vrow good"><img class="himg" alt="Sixtine"><p data-en="“Tick &lt;b&gt;Six hours ahead&lt;/b&gt;: you’ll see attacks coming. And from level 2, the button at the bottom does everything on autopilot.”">« Coche <b>Six hours ahead</b> : tu verras venir les attaques. Et dès le niveau 2, le bouton en bas de l’écran fait tout en automatique. »</p></div>
+   <div class="vrow good"><img class="himg" alt="Sixtine"><p data-en="“Six hours ahead is 4 building blocks: &lt;b&gt;ClickHouse&lt;/b&gt; reads the logs, &lt;b&gt;Timestral&lt;/b&gt; forecasts the attack 6 h early, the &lt;b&gt;Mistral&lt;/b&gt; agent proposes the action, &lt;b&gt;Langfuse&lt;/b&gt; traces everything. Each one gives you a boost in the game.”">« Six hours ahead, c’est 4 briques : <b>ClickHouse</b> lit les logs, <b>Timestral</b> prévoit l’attaque 6 h avant, l’agent <b>Mistral</b> propose l’action, <b>Langfuse</b> trace tout. Chacune te donne un boost en jeu. »</p></div>
    <button class="master" id="master" aria-pressed="false"><span class="cb"></span><span><b>Six hours ahead</b><small data-en="ClickHouse · Timestral · Mistral agent · Langfuse">ClickHouse · Timestral · agent Mistral · Langfuse</small></span><span class="micons" aria-hidden="true"><svg><use href="#i-ch"/></svg><svg><use href="#i-ts"/></svg><svg><use href="#i-mi"/></svg><svg><use href="#i-lf"/></svg></span><span class="hand" aria-hidden="true">👆</span></button>
-   <details class="tdet"><summary data-en="Pick tool by tool">Choisir outil par outil</summary>
+   <div class="tdet"><p class="tdh" data-en="Or pick the building blocks one by one">Ou choisis les briques une par une</p>
     <div class="tools big" id="tools">
-    <button class="tool" data-k="ts" aria-pressed="false"><svg><use href="#i-ts"/></svg><span data-en="&lt;b&gt;Timestral · forecast&lt;/b&gt;see from the start which attacks will grow"><b>Timestral · prévision</b>tu vois dès le départ quelles attaques vont grossir</span><i></i></button>
-    <button class="tool" data-k="ch" aria-pressed="false"><svg><use href="#i-ch"/></svg><span data-en="&lt;b&gt;ClickHouse · data&lt;/b&gt;logs sorted in SQL: less noise, clear labels"><b>ClickHouse · données</b>logs triés en SQL : moins de bruit, étiquettes claires</span><i></i></button>
-    <button class="tool" data-k="mi" aria-pressed="false"><svg><use href="#i-mi"/></svg><span data-en="&lt;b&gt;Mistral · agents&lt;/b&gt;the agent proposes a grouped strike, you approve"><b>Mistral · agents</b>l'agent propose une frappe groupée, tu valides</span><i></i></button>
-    <button class="tool" data-k="lf" aria-pressed="false"><svg><use href="#i-lf"/></svg><span data-en="&lt;b&gt;Langfuse · traces&lt;/b&gt;every decision traced: +1 coffee and refills"><b>Langfuse · traces</b>chaque décision tracée : +1 café et recharges</span><i></i></button>
+    <button class="tool" data-k="ch" aria-pressed="false"><svg><use href="#i-ch"/></svg><span data-en="&lt;b&gt;ClickHouse · data&lt;/b&gt;In the product: turns 655,147 SSH log lines into hourly series, in SQL.&lt;em&gt;Boost: less noise, clear labels, ×2 points.&lt;/em&gt;"><b>ClickHouse · données</b>Dans le produit : agrège 655 147 lignes de logs SSH en séries horaires, en SQL.<em>Boost : moins de bruit, étiquettes claires, points ×2.</em></span><i></i></button>
+    <button class="tool" data-k="ts" aria-pressed="false"><svg><use href="#i-ts"/></svg><span data-en="&lt;b&gt;Timestral · forecast&lt;/b&gt;In the product: forecasts each network’s attempts for the next 6 hours.&lt;em&gt;Boost: you see from the start which bots will grow.&lt;/em&gt;"><b>Timestral · prévision</b>Dans le produit : prévoit, réseau par réseau, les tentatives des 6 prochaines heures.<em>Boost : tu vois dès le départ quels bots vont grossir.</em></span><i></i></button>
+    <button class="tool" data-k="mi" aria-pressed="false"><svg><use href="#i-mi"/></svg><span data-en="&lt;b&gt;Mistral · agent&lt;/b&gt;In the product: Mistral Large 4 reads the forecast and proposes watch, rate-limit or block.&lt;em&gt;Boost: grouped strike to approve, then autopilot.&lt;/em&gt;"><b>Mistral · agent</b>Dans le produit : Mistral Large 4 lit la prévision et propose surveiller, limiter ou bloquer.<em>Boost : frappe groupée à valider, puis pilote auto.</em></span><i></i></button>
+    <button class="tool" data-k="lf" aria-pressed="false"><svg><use href="#i-lf"/></svg><span data-en="&lt;b&gt;Langfuse · traces&lt;/b&gt;In the product: traces every forecast and agent decision: audit, quality, cost.&lt;em&gt;Boost: +1 coffee and refills between levels.&lt;/em&gt;"><b>Langfuse · traces</b>Dans le produit : trace chaque prévision et chaque décision de l’agent : audit, qualité, coût.<em>Boost : +1 café et recharges entre les niveaux.</em></span><i></i></button>
+    </div>
    </div>
-   </details>
    <div class="diff"><div class="dbar" id="dbar"><i style="background:#E10500;color:#E10500"></i><i style="background:#FA500F;color:#FA500F"></i><i style="background:#FF8205;color:#FF8205"></i><i style="background:#FFAF00;color:#FFAF00"></i><i style="background:#4fbf6a;color:#4fbf6a"></i></div><p><b id="dlab">Extrême</b><span id="dtxt"></span></p></div>
    <div class="vrow"><img class="vimg" alt=""><p data-en="“Psst… play Extreme, no tools. It’ll be more fun. &lt;b&gt;For me.&lt;/b&gt;”">« Psst… joue en Extrême, sans outils. Ce sera plus drôle. <b>Pour moi.</b> »</p></div>
    <div class="top3" id="top3" hidden><h4 data-en="🏆 Top 3 to beat">🏆 Le top 3 à battre</h4><ol class="lbl" id="top3l"></ol></div>
@@ -374,7 +412,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <p class="rank" id="rk"></p>
   <p class="quote" id="rkq" hidden></p>
   <p class="near" id="near"></p>
-  <div class="lotto" id="lotto"><p class="lk2" data-en="🎰 Bonus draw">🎰 Tirage bonus</p><div class="lwin"><div class="lreel" id="lreel"></div></div><p class="lres" id="lres"></p></div>
+  <div class="lotto" id="lotto" hidden><p class="lres" id="lres"></p></div>
   <div class="endact"><button class="btn" id="again">Revanche</button>
   <a class="btn li" id="li" target="_blank" rel="noopener" data-en="&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-in&quot;/&gt;&lt;/svg&gt;Share on LinkedIn"><svg width="18" height="18"><use href="#i-in"/></svg>Partager sur LinkedIn</a></div>
   <button class="lk sendg" id="sg3" data-en="📤 Send the game to a friend">📤 Envoyer le jeu à un ami</button>
@@ -502,7 +540,7 @@ const BOSS_T=11;
 const T={ts:false,ch:false,mi:false,lf:false};try{Object.assign(T,JSON.parse(localStorage.getItem('astreinte-tools')||'{}'))}catch(e){}
 const nOn=()=>Object.values(T).filter(Boolean).length,TN={ts:'Timestral',ch:'ClickHouse',mi:'Agent Mistral',lf:'Langfuse'};
 const DIFF=EN?[['Extreme','Without the solution, it’s nearly impossible.'],['Very hard','One tool only: still very tough.'],['Hard','Now it’s playable.'],['Normal','Doable with good reflexes.'],['Ideal conditions','The full solution: your best chance to win.']]:[['Extrême','Sans la solution, c’est quasi impossible.'],['Très difficile','Un seul outil : ça reste très dur.'],['Difficile','Ça devient jouable.'],['Normal','Faisable avec de bons réflexes.'],['Conditions idéales','La solution complète : les meilleures chances de réussir.']];
-const SB='https://mfdgcswsfiogkskvoetw.supabase.co/rest/v1',SBK='sb_publishable_jwt0OnZBgAhHNXAixt4TYA_z8QTy4Ga',PRX=/^[A-Za-z0-9À-ÖØ-öø-ÿ _.\-]{2,16}$/;
+const SB='https://mfdgcswsfiogkskvoetw.supabase.co/rest/v1',SBK='sb_publishable_jwt0OnZBgAhHNXAixt4TYA_z8QTy4Ga',PRX=/^[A-Za-z0-9À-ÖØ-öø-ÿ _.'’\-]{2,28}$/;
 let PSEUDO='';try{PSEUDO=localStorage.getItem('astreinte-pseudo')||''}catch(e){}
 const FUNNY=['Mistral Gagnant','Mistral4Dog','Mistralala','Mistral Tempête','Mistral Pagnol','Petit Mistral','Click Norris','ClickHouse MD','Click Jagger','ClickHouse Party','Klick Klack','Lang Fusée','Langfuse Tonique','Fuse Lee','Langfuse Lumière','Timestral Wars','Time Lapin','Tic Timestral','Six Heures Pile','Kitty Klaus','Little Canary','Croco Dile','Brute Farce','Baron Sardine','Root Canard','Sudo Nym','SSHérif','Ping Pong Bot','Fail2Banane','Rate Limiteuse','Captain Crash','Ctrl Alt Délice','Café Crème Bot','Dr Firewall','Nuit Blanche','Agent Zéro Café','Kernel Panique','Botox Botnet','Patch Adams','Log Ness','Hacker Vinci','Monsieur Patate','Cyber Tartine','Ninja Pyjama','Pizza Proxy'];
 const funny=()=>{const b=pick(FUNNY);return b.length<=13?b+' '+Math.floor(rnd(10,100)):b};
@@ -751,7 +789,7 @@ function beginBoss(){S.phase='boss';S.bt=BOSS_T;S.tk=-1;S.next=2.5;S.plan=[[1.8,
 function best(){try{return+localStorage.getItem('astreinte-best')||0}catch(e){return 0}}
 function show(id){$('vil').hidden=true;$('hero').hidden=true;['hello','start','end','credits','pause','dash','share','lbov'].forEach(k=>$(k).hidden=k!==id)}
 let bonusLife=0;
-function start(lv){lv=typeof lv==='number'?lv:0;const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG})}).catch(()=>{})}catch(e){}
+function start(lv){lv=typeof lv==='number'?lv:0;if(!$('wheel').hidden&&wState<3){clearTimeout(wAuto);if(wState===2){wheelClose()}else{wState=3;$('wheel').hidden=true;lbSubmit()}}const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG})}).catch(()=>{})}catch(e){}
  A.unlock();A.click();objs=[];bits=[];parts=[];txts=[];bans=[];rings=[];streaks=[];paused=false;
  const tut=lv===0&&!tutDone?[[.15,'th',L('Coupe : ça va grossir !','Slash: it will grow!'),.5],[1.1,'no',L('Bruit : laisse passer','Noise: let it go'),.32],[2.1,'lg',L('Humain : ne touche pas','Human: don’t touch'),.68]]:[];if(tut.length)tutDone=true;
  bonusLife=0;S={bl,runB:new Set(),on:true,lvl:lv,startLvl:lv,phase:'play',lt:0,bt:0,ct:0,next:1,tut,score:0,lives:(T.lf?4:3)+bonusLife,maxL:(T.lf?4:3)+bonusLife,xp:0,hit:0,total:0,fa:0,legit:0,slow:0,xray:0,ap:0,flash:0,first:lv===0,stroke:0,maxCombo:0,approved:0,dead:-1,tail:0,plan:[],tk:-1,cause:'',streak:0,mult:1,disp:0,auto:false,autoCd:0,autoN:0,autoT:0,el:0,log:[],tl:[],bossHits:0,n:0,hFa:0,hHu:0,lbRank:'',newB:[],lvErr:0,best:best(),rec:0,wflash:0};
@@ -813,7 +851,7 @@ function finish(){
  $('bcount').textContent=`${BAD.size}/${BADGES.length}`;$('bgrid').innerHTML=BADGES.map(([id,sh,lb])=>`<div class="bd${BAD.has(id)?' on':''}${S.newB.includes(id)?' new':''}" title="${lb}"><b>${sh}</b>${lb}</div>`).join('');
  const nx=BADGES.find(q=>!BAD.has(q[0]));const nxt=nx?L(`Prochain défi : <b>${nx[2]}</b>.`,`Next challenge: <b>${nx[2]}</b>.`):'';$('bnext').innerHTML=(S.runB.size?L(`🏅 <b>${S.runB.size} succès cette partie : +${S.runB.size*100} pts</b>. `,`🏅 <b>${S.runB.size} achievement${S.runB.size>1?'s':''} this game: +${S.runB.size*100} pts</b>. `):'')+(S.newB.length?L(`<b>+${S.newB.length} succès</b> débloqué${S.newB.length>1?'s':''} cette partie. `,`<b>+${S.newB.length} achievement${S.newB.length>1?'s':''}</b> unlocked this game. `)+nxt:nx?nxt:L('<b>Tous les succès débloqués.</b> Respect.','<b>All achievements unlocked.</b> Respect.'));
  $('best2').textContent=S.score>b?L('Nouveau record sur cet appareil !','New record on this device!'):L(`Record sur cet appareil : ${fmt(nb)} pts`,`Best on this device: ${fmt(nb)} pts`);
- setLi();lbSent=false;$('lbmsg').textContent=L('Tirage bonus en cours…','Bonus draw in progress…');$('lbrank').textContent='';$('lbl').innerHTML='';$('vend').parentNode.hidden=!!S.rescued;$('hend').parentNode.hidden=!S.rescued;
+ setLi();lbSent=false;$('lbmsg').textContent=L('Roue bonus en cours…','Bonus wheel in progress…');$('lotto').hidden=true;$('lbrank').textContent='';$('lbl').innerHTML='';$('vend').parentNode.hidden=!!S.rescued;$('hend').parentNode.hidden=!S.rescued;
  $('hend').textContent=S.rescued?nmz(L('« Tu vois, {n} ? Avec la solution, la nuit se passe toute seule. Active-la dès le début la prochaine fois ! »','“See, {n}? With the solution, the night runs itself. Turn it on from the start next time!”')):EN?(ok?(S.autoN?'“Great teamwork! Next challenge: win without the autopilot.”':nOn()<4?'“Won without the full solution? Respect.”':'“We make a great team. Try Extreme mode for the ultimate achievement!”'):nOn()<4?'“Turn on Six hours ahead next time: I’ll see the attacks 6 h early for you.”':'“From level 2, tap Six hours ahead at the bottom: I slash on autopilot.”'):(ok?(S.autoN?'« Super travail d’équipe ! Prochain défi : gagner sans le pilote auto. »':nOn()<4?'« Gagner sans la solution complète ? Respect. »':'« On forme une belle équipe. Tente le mode Extrême pour le succès ultime ! »'):nOn()<4?'« Active Six hours ahead la prochaine fois : je verrai les attaques 6 h avant pour toi. »':'« Dès le niveau 2, touche Six hours ahead en bas : je coupe en automatique. »');
  S.termL=ok?[['cmd','soc.oncall --night 2026-12-05'],['ok',L('✓ 3 niveaux · botnet démantelé','✓ 3 levels · botnet taken down')],['ok',L(`✓ ${S.hit} rate-limits proposés, ${S.approved} validations Mistral`,`✓ ${S.hit} rate-limits proposed, ${S.approved} Mistral approvals`)],['com',L(`# mode ${DIFF[nOn()][0]} · ${nOn()}/4 outils · aucune action sans Approve`,`# ${DIFF[nOn()][0]} mode · ${nOn()}/4 tools · no action without Approve`)]]
   :[['cmd','soc.oncall --night 2026-12-05'],['err',L(`✗ ${S.cause==='boss'?'botnet échappé':'plus de café'} à ${clockOf()}`,`✗ ${S.cause==='boss'?'botnet escaped':'out of coffee'} at ${clockOf()}`)],['err',L(`✗ ${S.total-S.hit} escalades passées · ${S.legit} accès coupés`,`✗ ${S.total-S.hit} escalations missed · ${S.legit} users cut off`)],['com',L(`# mode ${DIFF[nOn()][0]} · ${nOn()}/4 outils`,`# ${DIFF[nOn()][0]} mode · ${nOn()}/4 tools`)]];
@@ -821,17 +859,40 @@ function finish(){
  const cu=n=>{const k=Math.min(1,(n-t0)/dur);$('fs').textContent=fmt(fin*(1-Math.pow(1-k,3)))+' pts';if(k<1&&!$('end').hidden)requestAnimationFrame(cu)};requestAnimationFrame(cu);
  setTimeout(()=>$('again').focus({preventScroll:true}),60);setTimeout(lotto,dur+350)}
 const PRIZES=[[8,'+500',500],[17,'+250',250],[25,'+100',100],[15,'+1 ☕',0,1],[35,'✗',0]];
-function lotto(){if(!S||S.on||S.lot)return;S.lot=1;const r=$('lreel'),res=$('lres');let tot=PRIZES.reduce((a,p)=>a+p[0],0),x=Math.random()*tot,win=PRIZES[PRIZES.length-1];
- for(const p of PRIZES){if((x-=p[0])<0){win=p;break}}
- let k=0;const N=16;const spin=()=>{const p=k<N?PRIZES[k%PRIZES.length]:win;r.textContent=p[1];r.className='lreel'+(k>=N?' stop':'');A.click();
-  if(k++<N){setTimeout(spin,50+k*k*1.4);return}
-  if(win[2]){S.score=Math.min(15000,S.score+win[2]);const from=S.score-win[2];const t0=performance.now();const cu=n=>{const q=Math.min(1,(n-t0)/700);$('fs').textContent=fmt(from+win[2]*q)+' pts';if(q<1)requestAnimationFrame(cu)};requestAnimationFrame(cu);
-   try{if(S.score>(+localStorage.getItem('astreinte-best')||0))localStorage.setItem('astreinte-best',S.score)}catch(e){}
-   res.innerHTML=win[2]>=500?L(`<b>JACKPOT !</b> +${win[2]} pts ajoutés à ton score.`,`<b>JACKPOT!</b> +${win[2]} pts added to your score.`):L(`<b>Gagné !</b> +${win[2]} pts ajoutés à ton score.`,`<b>Won!</b> +${win[2]} pts added to your score.`);A.fanfare();buzz(HP.level);setLi()}
-  else if(win[3]){bonusLife=1;res.innerHTML=L('<b>Bonus !</b> Ta revanche démarre avec <b>+1 café</b>.','<b>Bonus!</b> Your rematch starts with <b>+1 coffee</b>.');$('again').textContent+=' · +1 ☕';$('again').classList.add('glow');A.fanfare();buzz(HP.level)}
-  else{res.textContent=L('Perdu… Rejoue pour retenter ta chance au tirage.','No luck… Play again to retry the draw.');A.slow()}
-  $('lotto').classList.add(win[2]||win[3]?'won':'lost');lbSubmit()};
- $('lotto').classList.remove('won','lost');res.textContent='';spin()}
+const SEGS=[['+100',100],['✗',0],['+250',250],['+1 ☕',0,1],['+100',100],['✗',0],['+500',500],['+250',250]];
+let wRot=0,wState=0,wWin=null,wAuto=0;
+function wheelSvg(){const n=SEGS.length,R=100,col=['#FF8205','#2a1d12','#FA500F','#1f3a26','#FFAF00','#2a1d12','#ffd75e','#E10500'];let h='';
+ SEGS.forEach((g,i)=>{const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,am=(a0+a1)/2;
+  h+=`<path d="M0 0L${R*Math.cos(a0)} ${R*Math.sin(a0)}A${R} ${R} 0 0 1 ${R*Math.cos(a1)} ${R*Math.sin(a1)}Z" fill="${col[i]}" stroke="#0b0b0b" stroke-width="2"/>`;
+  h+=`<text x="${62*Math.cos(am)}" y="${62*Math.sin(am)}" transform="rotate(${am*180/Math.PI+90} ${62*Math.cos(am)} ${62*Math.sin(am)})" text-anchor="middle" dominant-baseline="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="${g[0].length>4?13:17}" fill="${[1,5].includes(i)?'#9a8f80':i===3?'#7fd88f':'#111'}">${g[0]}</text>`});
+ for(let i=0;i<n;i++){const a=(i/n)*2*Math.PI-Math.PI/2;h+=`<circle cx="${103*Math.cos(a)}" cy="${103*Math.sin(a)}" r="3.2" fill="#ffd75e" class="wbulb"/>`}
+ $('wsvg').innerHTML=`<circle r="108" fill="#3a2208" stroke="#ffc542" stroke-width="4"/>`+h}
+function lotto(){if(!S||S.on||S.lot)return;S.lot=1;wheelSvg();wState=0;
+ let tot=PRIZES.reduce((a,p)=>a+p[0],0),x=Math.random()*tot;wWin=PRIZES[PRIZES.length-1];for(const p of PRIZES){if((x-=p[0])<0){wWin=p;break}}
+ $('wt').textContent=L(`Tourne la roue, ${NAME()} !`,`Spin the wheel, ${NAME()}!`);$('wres').textContent=L('Des points en plus, ou un café pour ta revanche…','Extra points, or a coffee for your rematch…');
+ $('wgo').textContent=L('🎰 Tourner la roue','🎰 Spin the wheel');$('wgo').className='btn wgo pulse';$('wconf').innerHTML='';$('wcard').classList.remove('won','lost','out');
+ $('wrot').style.transition='none';$('wrot').style.transform=`rotate(${wRot%360}deg)`;wRot%=360;
+ $('wheel').hidden=false;A.combo(4);buzz(HP.up);clearTimeout(wAuto);wAuto=setTimeout(()=>{if(wState===0)wheelSpin()},6000);setTimeout(()=>$('wgo').focus({preventScroll:true}),60)}
+function wheelSpin(){if(wState)return;wState=1;clearTimeout(wAuto);A.unlock();A.click();$('wgo').className='btn wgo';$('wgo').textContent=L('Ça tourne…','Spinning…');$('wgo').disabled=true;
+ const idx=SEGS.map((g,i)=>i).filter(i=>SEGS[i][0]===wWin[1]),k=idx[Math.floor(Math.random()*idx.length)],n=SEGS.length,c=(k+.5)*360/n;
+ const target=wRot+360*5+((360-c-wRot%360)+360)%360+rnd(-14,14);wRot=target;
+ requestAnimationFrame(()=>{$('wrot').style.transition='transform 4.4s cubic-bezier(.12,.7,.08,1)';$('wrot').style.transform=`rotate(${target}deg)`});
+ let last=null;const t0=performance.now();const tick=n2=>{const m=getComputedStyle($('wrot')).transform;if(m&&m!=='none'){const v=m.match(/matrix\(([^)]+)\)/);if(v){const q=v[1].split(',').map(Number),a=(Math.atan2(q[1],q[0])*180/Math.PI+360)%360,sg=Math.floor(a/(360/n));if(last!==null&&sg!==last){A.click();buzz(HP.tap)}last=sg}}
+  if(n2-t0<4500)requestAnimationFrame(tick);else wheelLand()};requestAnimationFrame(tick)}
+function wheelLand(){if(wState!==1)return;wState=2;const w=wWin,c=$('wcard');$('wgo').disabled=false;
+ if(w[2]||w[3]){c.classList.add('won');A.fanfare();buzz(HP.level);let h='';const cols=['#FFD800','#FFAF00','#FF8205','#FA500F','#E10500','#fff','#7fd88f'];for(let i=0;i<46;i++)h+=`<i style="--x:${rnd(-170,170)}px;--y:${rnd(-260,-60)}px;--r:${rnd(-540,540)}deg;background:${pick(cols)};animation-delay:${rnd(0,.15)}s"></i>`;$('wconf').innerHTML=h}
+ else{c.classList.add('lost');A.slow()}
+ $('wres').innerHTML=w[2]>=500?L(`<b class="jk">JACKPOT !</b> +${w[2]} pts`,`<b class="jk">JACKPOT!</b> +${w[2]} pts`):w[2]?L(`<b>Gagné !</b> +${w[2]} pts sur ton score`,`<b>You win!</b> +${w[2]} pts on your score`):w[3]?L('<b>Bonus !</b> Ta revanche démarre avec +1 café','<b>Bonus!</b> Your rematch starts with +1 coffee'):L('Raté… Rejoue pour retenter ta chance !','Missed… Play again to try your luck!');
+ $('wgo').textContent=w[2]?L(`Récupérer +${w[2]} pts →`,`Collect +${w[2]} pts →`):w[3]?L('Garder mon café →','Keep my coffee →'):L('Voir mon score →','See my score →');$('wgo').className='btn wgo'+(w[2]||w[3]?' pulse':'');$('wgo').focus({preventScroll:true});clearTimeout(wAuto);wAuto=setTimeout(wheelClose,9000)}
+function wheelClose(){if(wState!==2)return;wState=3;clearTimeout(wAuto);const w=wWin;$('wcard').classList.add('out');setTimeout(()=>$('wheel').hidden=true,280);A.click();
+ $('lotto').hidden=false;$('lotto').className='lotto '+(w[2]||w[3]?'won':'lost');
+ if(w[2]){const from=S.score;S.score=Math.min(15000,S.score+w[2]);const add=S.score-from,t0=performance.now();setTimeout(()=>{$('fs').classList.add('bumpx');const cu=n=>{const q=Math.min(1,(n-t0-300)/700);if(q>0)$('fs').textContent=fmt(from+add*q)+' pts';if(q<1)requestAnimationFrame(cu);else $('fs').classList.remove('bumpx')};requestAnimationFrame(cu)},0);
+  try{if(S.score>(+localStorage.getItem('astreinte-best')||0))localStorage.setItem('astreinte-best',S.score)}catch(e){}
+  $('lres').innerHTML=L(`🎁 Roue bonus : <b>+${w[2]} pts</b>`,`🎁 Bonus wheel: <b>+${w[2]} pts</b>`);setLi()}
+ else if(w[3]){bonusLife=1;$('lres').innerHTML=L('🎁 Roue bonus : <b>+1 café</b> pour ta revanche','🎁 Bonus wheel: <b>+1 coffee</b> for your rematch');$('again').textContent+=' · +1 ☕';$('again').classList.add('glow')}
+ else $('lres').textContent=L('🎁 Roue bonus : raté cette fois. Rejoue pour retenter !','🎁 Bonus wheel: no luck this time. Play again to retry!');
+ lbSubmit()}
+$('wgo').addEventListener('click',()=>{if(wState===0)wheelSpin();else if(wState===2)wheelClose()});
 function pause(on){if(!S||!S.on||S.offer)return;paused=on;$('pause').hidden=!on;if(on)A.slow()}
 $('again').addEventListener('click',()=>start(againLv));
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -871,13 +932,16 @@ $('lgd').innerHTML=[['solo',L('sans aide','no help'),L('aucun outil','no tools')
 const fillNm=()=>document.querySelectorAll('.nm').forEach(e=>e.textContent=NAME());fillNm();
 $('hfr').setAttribute('aria-pressed',!EN);$('hen').setAttribute('aria-pressed',EN);$('hname').value=PSEUDO;
 $('hfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('hen').addEventListener('click',()=>{if(!EN)setLang('en')});
-const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');if(!PRX.test(n)){$('hmsg').textContent=L('2 à 16 caractères : lettres, chiffres, espace . _ -','2 to 16 characters: letters, digits, space . _ -');$('hname').focus();return}
+const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');if(!PRX.test(n)){$('hmsg').textContent=L('Entre ton prénom et ton nom (2 à 28 caractères).','Enter your first and last name (2 to 28 characters).');$('hname').focus();return}
  PSEUDO=n;try{localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);fillNm();loadTop3();show('start');go(0)};
 const chips=()=>{$('hchips').innerHTML=Array.from({length:3},()=>funny()).map(n=>`<button type="button">${esc(n)}</button>`).join('')};
 $('hchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('hname').value=b.textContent;$('hmsg').textContent='';A.unlock();A.ding(1.2);buzz(HP.tap)});
-$('hdice').addEventListener('click',()=>{$('hname').value=funny();$('hmsg').textContent='';A.unlock();A.ding(1+Math.random()*.4);buzz(HP.tap);chips()});chips();if(!PSEUDO)$('hname').placeholder=L('ex. ','e.g. ')+funny();
+const hhi=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');$('hhi').innerHTML=n.length>=2?L(`Bonjour <b>${esc(n)}</b> 👋 prêt·e pour ta nuit d’astreinte ?`,`Hi <b>${esc(n)}</b> 👋 ready for your night shift?`):'';try{sessionStorage.setItem('astreinte-draft',$('hname').value)}catch(e){}};
+$('hname').addEventListener('input',()=>{$('hmsg').textContent='';hhi()});
+$('hdice').addEventListener('click',()=>{$('hname').value=funny();$('hmsg').textContent='';A.unlock();A.ding(1+Math.random()*.4);buzz(HP.tap);hhi()});$('hname').placeholder=L('Prénom Nom','First Last');
+try{if(!$('hname').value)$('hname').value=sessionStorage.getItem('astreinte-draft')||''}catch(e){}hhi();
 $('hgo').addEventListener('click',hgo);$('hname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();hgo()}});
-$('chg').addEventListener('click',()=>{show('hello');$('hname').value=PSEUDO;setTimeout(()=>$('hname').focus(),50)});
+$('chg').addEventListener('click',()=>{show('hello');$('hname').value=PSEUDO;hhi();setTimeout(()=>$('hname').focus(),50)});
 loadTop3();
 
 $('li').addEventListener('click',()=>{try{navigator.clipboard.writeText(postText())}catch(e){}$('linote').textContent=L('Texte du post copié aussi : si LinkedIn ne l’affiche pas, colle-le.','Post text copied too: if LinkedIn doesn’t show it, just paste it.')});$('cr2').addEventListener('click',()=>openCr('share'));$('crx').addEventListener('click',()=>show(back));
