@@ -30,14 +30,15 @@ button.on{background:var(--org);border-color:var(--org);color:#111}
 .board{grid-area:board;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
 .board h2,.side h2{margin:0 0 12px;font-size:16px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 ol{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:56px 1fr auto auto;align-items:center;gap:14px;padding:11px 12px;border-radius:12px;font-size:24px;transition:transform .4s}
+.row{display:grid;grid-template-columns:56px 1fr auto auto auto;align-items:center;gap:14px;padding:11px 12px;border-radius:12px;font-size:24px;transition:transform .4s}
 .row:nth-child(odd){background:#ffffff06}
 .row .rk{font:800 24px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
 .row:nth-child(1) .rk{color:var(--gold)}.row:nth-child(2) .rk{color:#d9dde8}.row:nth-child(3) .rk{color:#d4905a}
 .row .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .sc{font:800 28px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
 .tag{font:600 13px Sora,sans-serif;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
-.tag.solo{color:var(--gold);border-color:#ffc54266}.tag.auto{color:var(--grn);border-color:#4fbf6a66}.tag.sol{color:var(--org);border-color:#ff7a1a66}
+.bd{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:330px}.bd i{font:600 12px Sora,sans-serif;font-style:normal;background:#2b2410;color:#ffd75e;border-radius:6px;padding:2px 7px;white-space:nowrap}.bd i.n{background:none;color:var(--gold);font:800 16px 'JetBrains Mono',monospace}
+.tag.mid{color:#cfcfcf}.tag.solo{color:var(--gold);border-color:#ffc54266}.tag.auto{color:var(--grn);border-color:#4fbf6a66}.tag.sol{color:var(--org);border-color:#ff7a1a66}
 .row.new{animation:flash 2.4s ease-out}
 @keyframes flash{0%{background:#ff7a1a55;transform:scale(1.02)}100%{background:transparent;transform:none}}
 .empty{color:var(--mut);padding:30px 10px;font-size:20px;text-align:center}
@@ -106,7 +107,9 @@ setMode();
 const sbf=p=>fetch(SB+p,{headers:{apikey:SBK,Authorization:'Bearer '+SBK}}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fmt=n=>Number(n).toLocaleString(LANG).replace(/ /g,' ');
-const tag=r=>r.auto?(r.win?['auto',L('🤖 avec la solution','🤖 with the solution')]:['sol',L('🤖 sauvé par Sixtine','🤖 saved by Sixtine')]):r.win?['solo',L('💪 sans aide','💪 unassisted')]:['',L('💀 tombé','💀 fell')];
+const tag=r=>r.auto?['auto',L('🤖 pilote auto','🤖 autopilot')]:r.mode===4?['sol',L('avec la solution','with the solution')]:r.mode===0?['solo',L('💪 sans aide','💪 no help')]:['mid',L(`${r.mode}/4 outils`,`${r.mode}/4 tools`)];
+const BN=EN?{combo4:'×4',clean:'0 error',boss:'Boss',win:'★',nohuman:'0 human',solo:'Solo',speed:'2,000',extreme:'Extreme'}:{combo4:'×4',clean:'0 faute',boss:'Boss',win:'★',nohuman:'0 humain',solo:'Solo',speed:'2 000',extreme:'Extrême'};
+const NB=Object.keys(BN).length;
 const ago=t=>{const s=Math.max(0,(Date.now()-new Date(t))/1000|0);return s<60?s+' s':s<3600?(s/60|0)+' min':(s/3600|0)+' h'};
 let seen=null,fails=0;
 async function tick(){
@@ -114,13 +117,15 @@ async function tick(){
   const live=new Date(Date.now()-90e3).toISOString();
   try{
     const [sc,st,act]=await Promise.all([
-      sbf('/scores?select=name,score,mode,win,auto,created_at&order=created_at.desc&limit=2000'+f),
+      sbf('/scores?select=name,score,mode,win,auto,badges,created_at&order=created_at.desc&limit=2000'+f),
       sbf('/starts?select=name&limit=5000'+(since?'&created_at=gte.'+encodeURIComponent(since):'')),
       sbf('/starts?select=name,created_at&created_at=gte.'+encodeURIComponent(live)+'&limit=500')]);
     fails=0;$('live').classList.remove('off');
     const best=new Map();
-    for(const r of sc){const k=r.name.toLowerCase();const b=best.get(k);if(!b||r.score>b.score)best.set(k,r)}
-    const rows=[...best.values()].sort((a,b)=>b.score-a.score);
+    const bset=new Map();
+    for(const r of sc){const k=r.name.toLowerCase();const b=best.get(k);if(!b||r.score>b.score||(r.score===b.score&&r.created_at<b.created_at))best.set(k,r);const u=bset.get(k)||new Set();(r.badges||[]).forEach(x=>BN[x]&&u.add(x));bset.set(k,u)}
+    for(const [k,r] of best)r.bd=[...(bset.get(k)||[])];
+    const rows=[...best.values()].sort((a,b)=>b.score-a.score||b.bd.length-a.bd.length||(a.created_at<b.created_at?-1:1));
     const nowSet=new Set(act.map(a=>(a.name||'?'+a.created_at).toLowerCase()));
     $('kNow').textContent=nowSet.size;
     const players=new Set([...sc.map(r=>r.name.toLowerCase()),...st.filter(s=>s.name).map(s=>s.name.toLowerCase())]);
@@ -131,7 +136,7 @@ async function tick(){
     const newIds=new Set(),cur=new Set(sc.map(r=>r.name+'|'+r.created_at));
     if(seen)for(const k of cur)if(!seen.has(k))newIds.add(k);
     seen=cur;
-    $('top').innerHTML=rows.slice(0,10).map((r,i)=>{const[t,tx]=tag(r);return`<li class="row${newIds.has(r.name+'|'+r.created_at)?' new':''}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="tag ${t}">${tx}</span><span class="sc">${fmt(r.score)}</span></li>`}).join('')
+    $('top').innerHTML=rows.slice(0,10).map((r,i)=>{const[t,tx]=tag(r);return`<li class="row${newIds.has(r.name+'|'+r.created_at)?' new':''}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="tag ${t}">${tx}</span><span class="bd">${r.bd.length?`<i class="n">🏅 ${r.bd.length}/${NB}</i>`+Object.keys(BN).filter(x=>r.bd.includes(x)).map(x=>`<i>${esc(BN[x])}</i>`).join(''):''}</span><span class="sc">${fmt(r.score)}</span></li>`}).join('')
       ||`<li class="empty">${since?L('Session jury lancée : à vous de jouer ! 📱','Jury session started: your turn to play! 📱'):L('Aucun score pour l’instant','No scores yet')}</li>`;
     $('feed').innerHTML=sc.slice(0,8).map(r=>`<li><span>${esc(r.name)} ${r.auto?'🤖':r.win?'💪':'💀'}</span><span><b>${fmt(r.score)}</b> <span class="t">${ago(r.created_at)}</span></span></li>`).join('')||`<li class="t">—</li>`;
     $('foot').textContent=L('Mis à jour à ','Updated at ')+new Date().toLocaleTimeString(LANG);

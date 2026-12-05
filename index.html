@@ -218,7 +218,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 .hmsg{min-height:18px;font-size:13px;color:#ff8a75;margin:6px 0 10px}
 .hi{font-size:14px;color:var(--mut);margin:8px 0 0}.hi b{color:#fff}
 .top3{background:#151515;border:1px solid #2e2e2e;border-radius:12px;padding:10px 12px;margin:10px 0 0}.top3 h4{margin:0 0 6px;font:700 14px Sora,sans-serif;color:var(--o3)}.top3 .lbl{margin:0}
-.tg{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap;vertical-align:1px}.tg.auto{background:#3a2208;color:#FFAF00}.tg.sol{background:#13261a;color:#7fd88f}.tg.solo{background:#3a1010;color:#ff8a75}.tg.mid{background:#262626;color:#cfcfcf}
+.tg{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap;vertical-align:1px}.tg.auto{background:#3a2208;color:#FFAF00}.tg.sol{background:#13261a;color:#7fd88f}.tg.solo{background:#3a1010;color:#ff8a75}.tg.mid{background:#262626;color:#cfcfcf}.tg.bd{background:#2b2410;color:#ffd75e}
 .lbtabs{display:flex;gap:6px;margin:0 0 8px}.lbtabs button{flex:1;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:10px;color:var(--mut);font:700 13px Sora,sans-serif;padding:8px;cursor:pointer}.lbtabs button[aria-pressed=true]{color:#141414;background:var(--o2);border-color:var(--o2)}
 .resc{background:#102016;border:1px solid #2f6b3f;border-radius:12px;padding:10px 12px;margin:10px 0 12px;font-size:14px;line-height:1.4;color:#dcf3e1}.resc b{color:#7fd88f}
 .nrow{display:flex;gap:8px}.nrow input{flex:1;min-width:0}.dice{flex:none;width:54px;border-radius:12px;border:2px solid #3a3a3a;background:#1b1b1b;font-size:24px;cursor:pointer}.dice:active{transform:rotate(25deg)}
@@ -638,6 +638,7 @@ const VL=EN?VL_EN:VL_FR;
 function say(t,mood,pri){if(!S||!S.on)return;const n=performance.now();if(!pri&&n<vBusy)return;vBusy=n+(pri?1700:1100);const v=$('vil');v.hidden=false;$('vb').textContent=nmz(Array.isArray(t)?pick(t):t);v.className='on '+(mood||'laugh');
  clearTimeout(vT);vT=setTimeout(()=>{if(!v.classList.contains('dead'))v.className=''},2900);clearInterval(vM);let k=0;vM=setInterval(()=>{$('vimg').src=(k++%2)?VA:VB;if(k>11){clearInterval(vM);$('vimg').src=VA}},110)}
 const BADGES=EN?[['combo4','×4','×4 streak'],['clean','0 error','Flawless level'],['boss','Boss','Boss reached'],['win','★','Botnet taken down'],['nohuman','0 human','Win without cutting a human'],['solo','Solo','Win without autopilot'],['speed','2,000','Score 2,000 pts'],['extreme','Extreme','Win with no tools']]:[['combo4','×4','Série ×4'],['clean','0 faute','Niveau sans faute'],['boss','Boss','Boss atteint'],['win','★','Botnet démantelé'],['nohuman','0 humain','Victoire sans couper d’humain'],['solo','Solo','Victoire sans pilote auto'],['speed','2 000','Score de 2 000 pts'],['extreme','Extrême','Victoire sans aucun outil']];
+const bdNames=a=>(a||[]).map(id=>(BADGES.find(b=>b[0]===id)||[,,id])[2]).join(' · ');
 let BAD=new Set();try{BAD=new Set(JSON.parse(localStorage.getItem('astreinte-badges')||'[]'))}catch(e){}
 function unlock(id){if(BAD.has(id)||!S||S.rescued)return;BAD.add(id);S.newB.push(id);try{localStorage.setItem('astreinte-badges',JSON.stringify([...BAD]))}catch(e){}
  const b=BADGES.find(q=>q[0]===id);achQ.push(b);achShow();A.combo(6);if(S.on)confetti(W/2,H*.18,24)}
@@ -762,15 +763,15 @@ function postText(){const play=GAME+(EN?'?lang=en':''),win=S.cause==='win',rk=S.
 const setLi=()=>$('li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(postText());
 const sbf=(q,o={})=>fetch(SB+q,{...o,headers:{apikey:SBK,'Content-Type':'application/json',...(o.headers||{})}});
 let lbSent=false;
-async function lbTop(n,solo){const r=await sbf(`/leaderboard?select=name,score,mode,win,auto${solo?'&auto=eq.false':''}&order=score.desc,created_at.asc&limit=${n}`);if(!r.ok)throw new Error(r.status);return r.json()}
+async function lbTop(n,solo){const r=await sbf(`/leaderboard?select=name,score,mode,win,auto,badges,nb${solo?'&auto=eq.false':''}&order=score.desc,nb.desc,created_at.asc&limit=${n}`);if(!r.ok)throw new Error(r.status);return r.json()}
 const lbRows=rows=>rows.length?rows.map(lbRow).join(''):`<li><b></b><span>${L('Personne encore. Sois le premier !','Nobody yet. Be the first!')}</span><b></b></li>`;
 const lbHtml=(rows,me)=>lbRows(rows)+(me&&me.rank&&!rows.some(r=>r.name.toLowerCase()===PSEUDO.toLowerCase())?`<li class="gap"><b>⋮</b><span></span><b></b></li>`+lbRow(me,me.rank-1):'');
-async function lbMe(){if(!PSEUDO)return null;const r=await sbf(`/leaderboard?select=name,score,mode,win,auto&name=ilike.${encodeURIComponent(PSEUDO)}`);if(!r.ok)throw new Error(r.status);return (await r.json())[0]||null}
+async function lbMe(){if(!PSEUDO)return null;const r=await sbf(`/leaderboard?select=name,score,mode,win,auto,badges,nb&name=ilike.${encodeURIComponent(PSEUDO)}`);if(!r.ok)throw new Error(r.status);return (await r.json())[0]||null}
 async function lbAll(solo){const r=await sbf(`/leaderboard?select=score${solo?'&auto=eq.false':''}&limit=5000`);if(!r.ok)throw new Error(r.status);return (await r.json()).map(x=>x.score)}
 async function lbAbove(v){const r=await sbf(`/leaderboard?select=score&score=gt.${Math.round(v)}&limit=5000`);if(!r.ok)throw new Error(r.status);return (await r.json()).length}
 const tagK=r=>r.auto?'auto':r.mode===4?'sol':r.mode===0?'solo':'mid',tagTxt=r=>({auto:L('pilote auto','autopilot'),sol:L('avec la solution','with the solution'),solo:L('sans aide','no help'),mid:L(`${r.mode}/4 outils`,`${r.mode}/4 tools`)})[tagK(r)];
 const ordn=n=>EN?n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th'):(n===1?'1er':n+'ᵉ');
-const lbRow=(r,i)=>`<li class="${PSEUDO&&r.name.toLowerCase()===PSEUDO.toLowerCase()?'me':''}"><b>${i+1}</b><span>${esc(r.name)}<i class="tg ${tagK(r)}">${esc(tagTxt(r))}</i></span><b>${fmt(r.score)}</b></li>`;
+const lbRow=(r,i)=>`<li class="${PSEUDO&&r.name.toLowerCase()===PSEUDO.toLowerCase()?'me':''}"><b>${i+1}</b><span>${esc(r.name)}<i class="tg ${tagK(r)}">${esc(tagTxt(r))}</i>${r.nb?`<i class="tg bd" title="${esc(bdNames(r.badges))}">🏅 ${r.nb}/${BADGES.length}</i>`:''}</span><b>${fmt(r.score)}</b></li>`;
 const LBERR=()=>L('Classement indisponible ici. Ouvre la version GitHub du jeu pour y entrer.','Leaderboard unavailable here. Open the GitHub version of the game to enter it.');
 async function lbRefresh(){try{const [rows,me,all]=await Promise.all([lbTop(5),lbMe(),lbAll()]);
  if(me){me.rank=all.filter(v=>v>me.score).length+1;S.lbRank='#'+me.rank;$('lbrank').textContent=L(`${ordn(me.rank)} sur ${all.length}`,`${ordn(me.rank)} of ${all.length}`);setLi();
@@ -779,7 +780,7 @@ async function lbRefresh(){try{const [rows,me,all]=await Promise.all([lbTop(5),l
 async function lbSubmit(){if(!PSEUDO){$('lbmsg').innerHTML=L('<button class="lk" id="lbpick">Choisis un pseudo</button> pour entrer au classement.','<button class="lk" id="lbpick">Pick a nickname</button> to enter the leaderboard.');$('lbpick').onclick=()=>show('hello');return lbRefresh()}
  if(S.score<=0){$('lbmsg').textContent=L('0 pt cette fois : marque des points pour entrer au classement.','0 pts this time: score some points to enter the leaderboard.');return lbRefresh()}
  $('lbmsg').textContent=L('Envoi de ton score…','Sending your score…');
- try{const r=await sbf('/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO,score:Math.min(15000,Math.round(S.score)),mode:nOn(),win:S.cause==='win',auto:S.real?S.real.auto:!!S.autoN,lang:LANG})});
+ try{const r=await sbf('/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO,score:Math.min(15000,Math.round(S.score)),mode:nOn(),win:S.cause==='win',auto:S.real?S.real.auto:!!S.autoN,lang:LANG,badges:[...BAD].filter(id=>BADGES.some(b=>b[0]===id))})});
   if(!r.ok)throw new Error(r.status);lbSent=true;await lbRefresh();loadTop3()}
  catch(e){$('lbmsg').textContent=e instanceof TypeError?LBERR():L('Score non envoyé (deux parties trop rapprochées ?). Il comptera à la prochaine.','Score not sent (two games too close together?). The next one will count.');lbRefresh()}}
 let lbSolo=false;async function loadTop3(){try{TOP=await lbTop(3);$('top3l').innerHTML=lbRows(TOP);$('top3').hidden=!TOP.length}catch(e){$('top3').hidden=true}}
@@ -854,7 +855,7 @@ const openCr=from=>{back=from;show('credits');A.click()};
 $('cr1').addEventListener('click',()=>openCr('start'));$('lb1').addEventListener('click',()=>openLb('start'));
 const shareGame=async b=>{const url=GAME+(EN?'?lang=en':'');A.click();try{if(navigator.share){await navigator.share({title:'Astreinte de nuit',text:L('Survis à une nuit d’astreinte SOC face au Baron Brute-Force 🌙 (1 min, sur téléphone)','Survive a SOC night shift against Baron Brute-Force 🌙 (1 min, on your phone)'),url});return}await navigator.clipboard.writeText(url);const t=b.textContent;b.textContent=L('Lien copié ✓','Link copied ✓');setTimeout(()=>b.textContent=t,1800)}catch(e){}};
 $('sg1').addEventListener('click',e=>shareGame(e.currentTarget));$('sg2').addEventListener('click',e=>shareGame(e.currentTarget));$('lb2').addEventListener('click',()=>openLb('share'));$('lbx').addEventListener('click',()=>show(back));$('tAll').addEventListener('click',()=>{lbSolo=false;openLb()});$('tSolo').addEventListener('click',()=>{lbSolo=true;openLb()});
-$('lgd').innerHTML=[['solo',L('sans aide','no help'),L('aucun outil','no tools')],['mid',L('1 à 3 outils','1 to 3 tools'),''],['sol',L('avec la solution','with the solution'),L('les 4 outils','all 4 tools')],['auto',L('pilote auto','autopilot'),L('l’agent a joué','the agent played')]].map(([k,t,d])=>`<span><i class="tg ${k}">${t}</i>${d}</span>`).join('');
+$('lgd').innerHTML=[['solo',L('sans aide','no help'),L('aucun outil','no tools')],['mid',L('1 à 3 outils','1 to 3 tools'),''],['sol',L('avec la solution','with the solution'),L('les 4 outils','all 4 tools')],['auto',L('pilote auto','autopilot'),L('l’agent a joué','the agent played')],['bd',`🏅 n/${BADGES.length}`,L('succès débloqués','achievements unlocked')]].map(([k,t,d])=>`<span><i class="tg ${k}">${t}</i>${d}</span>`).join('');
 const fillNm=()=>document.querySelectorAll('.nm').forEach(e=>e.textContent=NAME());fillNm();
 $('hfr').setAttribute('aria-pressed',!EN);$('hen').setAttribute('aria-pressed',EN);$('hname').value=PSEUDO;
 $('hfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('hen').addEventListener('click',()=>{if(!EN)setLang('en')});
