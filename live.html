@@ -111,6 +111,9 @@ button.rev{background:linear-gradient(90deg,#ff8205,#ffc542);color:#111;border:0
 .feed li:last-child{border:0}
 .feed .t{color:var(--mut);font:500 13px 'JetBrains Mono',monospace}
 .feed b{font-family:'JetBrains Mono',monospace}
+.fbcard{background:linear-gradient(160deg,#2a160a,#141826 60%);border-color:#ff820566}.fbcard.ping{animation:fbping 1.2s ease-out}@keyframes fbping{0%{box-shadow:0 0 0 0 #ff8205cc}100%{box-shadow:0 0 0 22px #ff820500}}
+.fbbig{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}.fbbig b{font:800 46px/1 'JetBrains Mono',monospace;color:#ffb347}.fbbig span{color:var(--mut);font-size:14px}
+.fbcta{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#ff82051a;border:1px dashed #ff820566;font-size:14px;font-weight:600;color:#ffd9a8;animation:ctap 2s ease-in-out infinite}@keyframes ctap{50%{background:#ff820533}}
 .fbr{margin:8px 0 12px}.fbr p{margin:0 0 3px;font-size:14px;color:#d9dde8}.fbr .fl{display:flex;align-items:center;gap:8px}.fbr .fl b{font:800 20px 'JetBrains Mono',monospace;color:var(--gold)}.fbr .fl small{color:var(--mut);font-size:12px}
 .fstars{position:relative;display:inline-block;font-size:20px;letter-spacing:2px}.fstars i{font-style:normal;filter:grayscale(1) opacity(.3)}.fstars em{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;font-style:normal}
 .foot{color:var(--mut);font-size:13px}
@@ -169,9 +172,11 @@ button.rev{background:linear-gradient(90deg,#ff8205,#ffc542);color:#111;border:0
     <p><a class="qlink" href="./" target="_blank" rel="noopener">martmartin1103-cyber.github.io/<br>Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution</a></p>
     <a class="play" href="./" target="_blank" rel="noopener" data-en="▶ Play now">▶ Jouer maintenant</a>
   </div>
-  <div class="card">
-    <h2 data-en="Player feedback">Avis des joueurs</h2>
+  <div class="card fbcard" id="fbcard">
+    <h2 data-en="Player feedback · live">Avis des joueurs · en direct</h2>
+    <div class="fbbig"><b id="fbPct">–</b><span id="fbSub" data-en="satisfied players">joueurs satisfaits</span></div>
     <div id="fbx"></div>
+    <p class="fbcta" data-en="🔥 Rate the game in 3 taps at the end of your game: it shows up here live!">🔥 Note le jeu en 3 touches à la fin de ta partie : ton avis s’affiche ici en direct !</p>
   </div>
   <div class="card">
     <h2 data-en="Latest scores">Derniers scores</h2>
@@ -233,7 +238,7 @@ function toast(html,cls=''){const T=$('toasts'),t=document.createElement('div');
 function countTo(el,v){const from=+el.dataset.v||0;el.dataset.v=v;if(from===v){el.textContent=fmt(v);return}const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-q,3);el.textContent=fmt(Math.round(from+(v-from)*e));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f);if(from){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
 (()=>{const c=$('bgfx'),x=c.getContext('2d');let P=[];const rs=()=>{c.width=innerWidth;c.height=innerHeight;P=[...Array(70)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:.6+Math.random()*2.2,v:.15+Math.random()*.45,p:Math.random()*6,h:Math.random()<.5?'255,130,5':'255,197,66'}))};rs();addEventListener('resize',rs);
   const f=t=>{x.clearRect(0,0,c.width,c.height);for(const o of P){o.y-=o.v;o.x+=Math.sin(t/2000+o.p)*.3;if(o.y<-5){o.y=c.height+5;o.x=Math.random()*c.width}x.fillStyle=`rgba(${o.h},${.15+.25*Math.sin(t/700+o.p*3)**2})`;x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill()}requestAnimationFrame(f)};requestAnimationFrame(f)})();
-let prevRec=null,prevRank=null,prevNv=null,prevNow=null,prevLead=null,prevPlayers=null;
+let prevFb=null,prevRec=null,prevRank=null,prevNv=null,prevNow=null,prevLead=null,prevPlayers=null;
 async function reveal(){if(!LAST)await tick();const {rows,agg,pg={},pv={},pnm=x=>x}=LAST||{rows:[],agg:{}};rvTimers.forEach(clearTimeout);rvTimers=[];$('rv').hidden=false;$('conf').innerHTML='';$('rvteam').className='rvteam';$('rvteam').innerHTML='';
  const top=rows.slice(0,3),med=['🥇','🥈','🥉'];
  $('rvpod').innerHTML=[1,0,2].map(i=>{const r=top[i];if(!r)return'<div></div>';const ini=r.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();return`<div class="rp p${i+1}" id="rp${i}"><div class="av">${esc(ini)}</div><div class="n">${esc(r.name)}</div><div class="t">${TEAMS[r.tm]?ico(r.tm)+TEAMS[r.tm][0]:''}</div><div class="st">${med[i]}<small>${fmt(r.score)}</small></div></div>`}).join('');
@@ -301,7 +306,8 @@ async function tick(){
     prevRank=curRank;prevRec=rows[0]?rows[0].score:0;if(agg[ld]&&agg[ld].p>0)prevLead=ld;
     $('feed').innerHTML=sc.slice(0,8).map(r=>`<li><span>${tmTag(r.team)}${esc(r.name)} ${r.auto?'🤖':r.win?'💪':'💀'}</span><span><b>${fmt(r.score)}</b> <span class="t">${ago(r.created_at)}</span></span></li>`).join('')||`<li class="t">—</li>`;
     const sat=fbk.length?Math.round(fbk.filter(x=>x.v>=4).length/fbk.length*100):null,avg=fbk.length?fbk.reduce((a,x)=>a+x.v,0)/fbk.length:0;
-    $('kSat').textContent=sat===null?'–':sat+' %';$('kSatN').textContent=fbk.length?L(`satisfaits (4-5 🔥) · ${avg.toFixed(1).replace('.',',')}/5`,`satisfied (4-5 🔥) · ${avg.toFixed(1)}/5`):L('joueurs satisfaits','satisfied players');
+    $('kSat').textContent=sat===null?'–':sat+' %';$('fbPct').textContent=sat===null?'–':sat+' %';$('fbSub').textContent=fbk.length?L(`satisfaits · ${fbk.length} notes`,`satisfied · ${fbk.length} ratings`):L('Aucun avis pour l’instant : sois le premier !','No feedback yet: be the first!');
+    if(prevFb!==null&&fbk.length>prevFb){const c=$('fbcard');c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping');burstAt($('fbPct'),12,.6,['🔥','✨']);toast(L('🔥 Nouvel avis joueur !','🔥 New player feedback!'))}prevFb=fbk.length;$('kSatN').textContent=fbk.length?L(`satisfaits (4-5 🔥) · ${avg.toFixed(1).replace('.',',')}/5`,`satisfied (4-5 🔥) · ${avg.toFixed(1)}/5`):L('joueurs satisfaits','satisfied players');
     if(prevNv!==null&&nv>prevNv){const nvv=vts.length;burstAt($('pvote'),14,.6,['🗳️','✨','💜']);if(pvote[0])toast(`🗳️ ${L('Nouveau vote ! En tête','New vote! Leading')} : <b>${esc(pnm(pvote[0]))}</b>`,'vote')}prevNv=nv;
     LAST={rows,agg,pg,pv,pnm};
     const FQ=[['fun',L('Le jeu leur a plu','They enjoyed the game')],['clear',L('Ont compris Six hours ahead','Understood Six hours ahead')],['reco',L('Le conseilleraient','Would recommend it')]];

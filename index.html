@@ -122,7 +122,7 @@ blockquote{margin:16px 0 0;padding:0;font:700 17px/1.4 Sora,sans-serif;text-wrap
 .bigcta small{font:600 13px Sora,sans-serif;opacity:.85}
 .links.sec{margin-top:4px}.links.sec a,.links.sec button{font-size:13px;color:var(--mut)}
 .fb{background:linear-gradient(135deg,#2a160a,#1a1410);border:1px solid #ff820566;border-radius:14px;padding:10px 12px;margin:0 0 8px;text-align:center;animation:wpop .5s cubic-bezier(.2,1.5,.4,1) both}
-.fbq{margin:0 0 6px;font-weight:700;font-size:15px}.fbq small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.fbq{margin:0 0 6px;font-weight:700;font-size:15px}.fb:not(.done){animation:wpop .5s cubic-bezier(.2,1.5,.4,1) both,fbg 1.4s ease-in-out infinite alternate}@keyframes fbg{to{box-shadow:0 0 26px #ff820577;border-color:#ff8205}}.fbdots{display:flex;justify-content:center;gap:6px;margin:6px 0 0}.fbdots i{width:7px;height:7px;border-radius:50%;background:#ffffff26}.fbdots i.on{background:var(--o2)}.fbthx{color:#7fd88f!important;font-weight:700}.fbq small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
 .fbf{display:flex;justify-content:center;gap:6px}.fbf button{font-size:30px;line-height:1;background:none;border:0;padding:4px;cursor:pointer;filter:grayscale(1) opacity(.35);transition:filter .15s,transform .15s}
 .fbf button.on{filter:none;transform:scale(1.15)}.fbf.lock button.on{animation:fbp .5s both}@keyframes fbp{50%{transform:scale(1.45) rotate(-8deg)}}
 .fbs{margin:4px 0 0;font-size:12px;color:var(--mut);min-height:1.2em}.fb.done{border-color:#4fbf6a88}
@@ -591,8 +591,8 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
  <div class="card rkcard">
   <p class="kick" data-en="Your ranking">Ton classement</p>
   <div class="rhead"><div class="rpos" id="rpos">…</div><div class="rwho"><b id="rname"></b><span id="rsc"></span><small id="rof"></small></div></div>
-  <div class="vote" id="vote" hidden><p class="vq" data-en="🗳️ Vote for your favourite hackathon project">🗳️ Vote pour ton projet préféré du hackathon</p><div class="vrow"><select id="vsel" aria-label="Projet"></select><button class="btn" id="vgo" data-en="Vote">Voter</button></div><p class="vs" id="vs"></p></div>
   <div class="fb" id="fb" hidden><p class="fbq" id="fbq"></p><div class="fbf" id="fbf" role="radiogroup"></div><p class="fbs" id="fbs"></p></div>
+  <div class="vote" id="vote" hidden><p class="vq" data-en="🗳️ Vote for your favourite hackathon project">🗳️ Vote pour ton projet préféré du hackathon</p><div class="vrow"><select id="vsel" aria-label="Projet"></select><button class="btn" id="vgo" data-en="Vote">Voter</button></div><p class="vs" id="vs"></p></div>
   <p class="rlvl" id="rlvl"></p>
   <p class="rnext" id="rnext"></p>
   <ol class="lbl rlist" id="rlist"></ol>
@@ -935,15 +935,15 @@ const FBQ=[['fun',L('Le jeu t’a plu ?','Did you enjoy the game?')],['clear',L(
 const FBL=[L('Pas du tout','Not at all'),L('Bof','Meh'),L('Moyen','OK'),L('Bien','Good'),L('Carrément !','Totally!')];
 let fbDone={};try{fbDone=JSON.parse(localStorage.getItem('astreinte-fb')||'{}')}catch(e){}
 function fbShow(){const q=FBQ.find(x=>!fbDone[x[0]]);if(!q){$('fb').hidden=true;return}$('fb').hidden=false;$('fb').classList.remove('done');
- const i=FBQ.indexOf(q);$('fbq').innerHTML=`<small>${L('Ton avis','Your feedback')} · ${i+1}/${FBQ.length}</small>${q[1]}`;$('fbs').textContent=L('Touche une flamme','Tap a flame');
- $('fbf').innerHTML=[1,2,3,4,5].map(n=>`<button role="radio" aria-checked="false" aria-label="${n}/5 · ${FBL[n-1]}" data-v="${n}">🔥</button>`).join('');$('fbf').dataset.q=q[0]}
+ const i=FBQ.indexOf(q);$('fbq').innerHTML=`<small>${L('⏱️ 3 touches · ton avis s’affiche en direct devant le jury','⏱️ 3 taps · your feedback shows live to the jury')}</small>${q[1]}`;$('fbs').className='fbs';$('fbs').textContent=L('Touche une flamme','Tap a flame');
+ $('fbf').innerHTML=[1,2,3,4,5].map(n=>`<button role="radio" aria-checked="false" aria-label="${n}/5 · ${FBL[n-1]}" data-v="${n}">🔥</button>`).join('');$('fbf').dataset.q=q[0];let d=$('fbdots');if(!d){d=document.createElement('div');d.id='fbdots';d.className='fbdots';$('fb').appendChild(d)}d.innerHTML=FBQ.map((x,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}
 $('fbf').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(!b||$('fbf').classList.contains('lock'))return;const v=+b.dataset.v;[...$('fbf').children].forEach((x,i)=>x.classList.toggle('on',i<v));$('fbs').textContent=FBL[v-1]});
 $('fbf').addEventListener('pointerleave',()=>{if($('fbf').classList.contains('lock')||$('fb').classList.contains('done'))return;[...$('fbf').children].forEach(x=>x.classList.remove('on'));$('fbs').textContent=L('Touche une flamme','Tap a flame')});
 $('fbf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('fbf').classList.contains('lock'))return;const v=+b.dataset.v,q=$('fbf').dataset.q;
  $('fbf').classList.add('lock');[...$('fbf').children].forEach((x,i)=>{x.classList.toggle('on',i<v);x.setAttribute('aria-checked',i===v-1);if(i<v)x.style.animationDelay=i*.06+'s'});$('fbs').textContent=FBL[v-1];A.ding(.9+v*.08);buzz(HP.tap);pop(b,4+v*3,['🔥','✨'],.5+v*.15);
- fbDone[q]=v;try{localStorage.setItem('astreinte-fb',JSON.stringify(fbDone))}catch(e){}
+ fbDone[q]=v;try{localStorage.setItem('astreinte-fb',JSON.stringify(fbDone))}catch(e){}setTimeout(()=>{$('fbs').className='fbs fbthx';$('fbs').textContent=L('🙏 Merci, ton avis compte pour l’équipe !','🙏 Thanks, your feedback helps the team!')},250);
  sbf('/feedback',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,team:TEAM_||null,lang:LANG,q,v})}).catch(()=>{});
- setTimeout(()=>{$('fbf').classList.remove('lock');if(FBQ.every(x=>fbDone[x[0]])){$('fb').classList.add('done');$('fbq').innerHTML=L('Merci pour ton avis ! 🔥','Thanks for your feedback! 🔥');$('fbf').innerHTML='';$('fbs').textContent='';setTimeout(()=>{$('fb').hidden=true},1800)}else fbShow()},700)});
+ setTimeout(()=>{$('fbf').classList.remove('lock');if(FBQ.every(x=>fbDone[x[0]])){$('fb').classList.add('done');$('fbq').innerHTML=L('Merci ! 🔥 Ton avis apparaît en direct sur l’écran du jury.','Thanks! 🔥 Your feedback now shows live on the jury screen.');$('fbf').innerHTML='';$('fbs').textContent='';const d=$('fbdots');if(d)d.remove();pop($('fb'),30);A.combo(4);setTimeout(()=>{$('fb').hidden=true},2600)}else fbShow()},1100)});
 function openRank(from){rkFrom=from;show('rankv');A.click();$('rname').textContent=NAME();$('rpos').textContent='…';$('rpos').className='rpos';$('rof').textContent=L('Calcul de ta position…','Working out your position…');$('rlvl').innerHTML='';$('rnext').innerHTML='';$('rlist').innerHTML='';$('rmsg').textContent='';
  $('ragt').textContent=L('🔁 Rejouer','🔁 Play again')+(bonusLife?' · +1 ☕':'');$('ragsub').textContent=L('Nouvelle nuit, nouvelle roue bonus','New night, new bonus wheel');$('rankv').querySelector('.card').classList.remove('spot');clearTimeout(spotT);fbShow();fillVote();$('rli').href=$('li').href;
  const to=S.score,t0=performance.now();const cu=n=>{const q=Math.min(1,(n-t0)/900);$('rsc').textContent=fmt(from+(to-from)*(1-Math.pow(1-q,3)))+' pts';if(q<1&&!$('rankv').hidden)requestAnimationFrame(cu);else $('rsc').textContent=fmt(to)+' pts'};requestAnimationFrame(cu)}
