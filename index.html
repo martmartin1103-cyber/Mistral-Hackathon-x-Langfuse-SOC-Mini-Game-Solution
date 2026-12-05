@@ -138,7 +138,13 @@ blockquote{margin:16px 0 0;padding:0;font:700 17px/1.4 Sora,sans-serif;text-wrap
 .wconf i{position:absolute;width:8px;height:12px;border-radius:2px;animation:wcf 1.4s cubic-bezier(.2,.8,.4,1) forwards}
 @keyframes wcf{0%{transform:translate(0,0) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 340px)) rotate(var(--r));opacity:0}}
 #fs.bumpx{animation:hpb .35s 3}
-.lotto{background:#1b1405;border:1px dashed #ffc54266;border-radius:12px;padding:8px 12px;margin:8px 0;text-align:center}.hhi{min-height:1.4em;margin:8px 0 0;font-size:15px}.hhi b{color:var(--o3)}.hdice{display:block;margin:12px auto 0;font-size:13px;color:var(--mut)}
+.lotto{background:#1b1405;border:1px dashed #ffc54266;border-radius:12px;padding:8px 12px;margin:8px 0;text-align:center}.tpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}.tpick button{display:flex;align-items:center;gap:8px;background:#1b1b1b;border:2px solid #3a3a3a;border-radius:14px;color:#fff;font:700 14px Sora,sans-serif;padding:10px;cursor:pointer;text-align:left}
+.tpick button svg{width:26px;height:26px;flex:none}.tpick button[aria-pressed=true]{border-color:var(--o2);background:#2a1a12;box-shadow:0 0 0 3px #ff820533}
+.tpick.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.eg{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#a78bfa;color:#1a1033;font:800 15px Sora,sans-serif;flex:none}
+.tsub{font-size:12px;color:var(--mut);margin:2px 0 0}
+.tm{display:inline-grid;place-items:center;width:18px;height:18px;margin:0 6px 0 0!important;vertical-align:-3px}.tm svg{width:18px;height:18px}.tm .eg{width:18px;height:18px;font-size:11px}
+.hhi{min-height:1.4em;margin:8px 0 0;font-size:15px}.hhi b{color:var(--o3)}.hdice{display:block;margin:12px auto 0;font-size:13px;color:var(--mut)}
 .lotto .lk2{margin:0;font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .lwin{margin:4px auto;width:150px;height:48px;border-radius:10px;background:#000;border:2px solid #ffc542;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .lreel{font:800 28px/1 'JetBrains Mono',monospace;color:#ffd75e}.lreel.stop{animation:hpb .4s 3}
@@ -409,11 +415,14 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <label for="hname" data-en="Your first and last name">Ton prénom et nom</label>
   <div class="nrow"><input id="hname" maxlength="28" autocomplete="name" autocapitalize="words" enterkeyhint="go" placeholder="Prénom Nom"></div>
   <p class="hhi" id="hhi" aria-live="polite"></p>
+  <label data-en="Your team">Ton équipe</label>
+  <div class="tpick" id="tpick"><button data-t="mistral"><svg><use href="#i-mi"/></svg>Mistral AI</button><button data-t="clickhouse"><svg><use href="#i-ch"/></svg>ClickHouse</button><button data-t="langfuse"><svg><use href="#i-lf"/></svg>Langfuse</button><button data-t="eugenia"><span class="eg">E</span>Eugenia School</button></div>
+  <p class="tsub" data-en="Your points count for your team in the live team challenge.">Tes points comptent pour ton équipe dans le défi en direct.</p>
   <div class="chips2" id="hchips" hidden></div>
   <button class="eli5b" id="eb0" data-en="🤔 Not a techie? Simple explanation">🤔 Pas du métier ? Explication simple</button>
   <p class="hmsg" id="hmsg"></p>
   <button class="btn" id="hgo" data-en="Start my shift →">Prendre mon poste →</button>
-  <button class="lk hdice" id="hdice" data-en="Rather stay anonymous? 🎲 random nickname">Plutôt rester anonyme ? 🎲 pseudo au hasard</button>
+  <button class="lk hdice" id="hdice" data-en="Rather stay anonymous? Use a nickname">Plutôt rester anonyme ? Prendre un pseudo</button>
  </div>
 </div>
 
@@ -625,7 +634,7 @@ const DIFF=EN?[['Extreme','Without the solution, it’s nearly impossible.'],['V
 const SB='https://mfdgcswsfiogkskvoetw.supabase.co/rest/v1',SBK='sb_publishable_jwt0OnZBgAhHNXAixt4TYA_z8QTy4Ga',PRX=/^[A-Za-z0-9À-ÖØ-öø-ÿ _.'’\-]{2,28}$/;
 let PSEUDO='';try{PSEUDO=localStorage.getItem('astreinte-pseudo')||''}catch(e){}
 const FUNNY=['Mistral Gagnant','Mistral4Dog','Mistralala','Mistral Tempête','Mistral Pagnol','Petit Mistral','Click Norris','ClickHouse MD','Click Jagger','ClickHouse Party','Klick Klack','Lang Fusée','Langfuse Tonique','Fuse Lee','Langfuse Lumière','Timestral Wars','Time Lapin','Tic Timestral','Six Heures Pile','Kitty Klaus','Little Canary','Croco Dile','Brute Farce','Baron Sardine','Root Canard','Sudo Nym','SSHérif','Ping Pong Bot','Fail2Banane','Rate Limiteuse','Captain Crash','Ctrl Alt Délice','Café Crème Bot','Dr Firewall','Nuit Blanche','Agent Zéro Café','Kernel Panique','Botox Botnet','Patch Adams','Log Ness','Hacker Vinci','Monsieur Patate','Cyber Tartine','Ninja Pyjama','Pizza Proxy'];
-const funny=()=>{const b=pick(FUNNY);return b.length<=13?b+' '+Math.floor(rnd(10,100)):b};
+const funny=()=>L('Analyste ','Analyst ')+Math.floor(rnd(100,1000));
 const NAME=()=>PSEUDO||L('stagiaire','intern'),nmz=t=>String(t).replace(/\{n\}/g,NAME());let TOP=[];
 const MARTIN_LI='https://www.linkedin.com/in/martin-alquier';
 const RANKS=EN?[['Junior intern',0],['SOC analyst L1',8],['SOC analyst L2',20],['Senior analyst',34],['SecOps expert',50]]:[['Stagiaire junior',0],['Analyste SOC N1',8],['Analyste SOC N2',20],['Analyste senior',34],['Expert SecOps',50]];
@@ -875,9 +884,9 @@ let rkFrom=0,spotT=0;
 function openRank(from){rkFrom=from;show('rankv');A.click();$('rname').textContent=NAME();$('rpos').textContent='…';$('rpos').className='rpos';$('rof').textContent=L('Calcul de ta position…','Working out your position…');$('rlvl').innerHTML='';$('rnext').innerHTML='';$('rlist').innerHTML='';$('rmsg').textContent='';
  $('ragt').textContent=L('🔁 Rejouer','🔁 Play again')+(bonusLife?' · +1 ☕':'');$('ragsub').textContent=L('Nouvelle nuit, nouvelle roue bonus','New night, new bonus wheel');$('rankv').querySelector('.card').classList.remove('spot');clearTimeout(spotT);$('rli').href=$('li').href;
  const to=S.score,t0=performance.now();const cu=n=>{const q=Math.min(1,(n-t0)/900);$('rsc').textContent=fmt(from+(to-from)*(1-Math.pow(1-q,3)))+' pts';if(q<1&&!$('rankv').hidden)requestAnimationFrame(cu);else $('rsc').textContent=fmt(to)+' pts'};requestAnimationFrame(cu)}
-async function fillRank(){let rows=[],err=0;try{const r=await sbf('/leaderboard?select=name,score,mode,win,auto,badges,nb&order=score.desc,nb.desc,created_at.asc&limit=1000');if(!r.ok)throw 0;rows=await r.json()}catch(e){err=1}
+async function fillRank(){let rows=[],err=0;try{const r=await sbf('/leaderboard?select=name,score,mode,win,auto,badges,nb,team&order=score.desc,nb.desc,created_at.asc&limit=1000');if(!r.ok)throw 0;rows=await r.json()}catch(e){err=1}
  const key=(PSEUDO||'').toLowerCase();let me=rows.find(r=>r.name.toLowerCase()===key);
- if(!me&&S.score>0){me={name:PSEUDO||NAME(),score:S.score,mode:nOn(),auto:false,nb:0};rows.push(me)}
+ if(!me&&S.score>0){me={name:PSEUDO||NAME(),team:TEAM_,score:S.score,mode:nOn(),auto:false,nb:0};rows.push(me)}
  rows.sort((a,b)=>b.score-a.score);
  const all=[...rows,...BENCH].sort((a,b)=>b.score-a.score||(a.bench?1:0)-(b.bench?1:0));
  const myBest=me?me.score:S.score,rank=me?rows.filter(r=>r.score>me.score).length+1:0;
@@ -891,7 +900,7 @@ async function fillRank(){let rows=[],err=0;try{const r=await sbf('/leaderboard?
  let h='',prev=-1,rr=0;const rkOf=r=>rows.filter(x=>x.score>r.score).length+1;
  [...show_].sort((a,b)=>a-b).forEach(k=>{const r=all[k];if(prev>=0&&k>prev+1)h+=`<li class="gap"><b>⋮</b><span></span><b></b></li>`;prev=k;
   if(r.bench)h+=`<li class="bench${r.agent?' agent':''}"><b>${r.agent?'🤖':'🎓'}</b><span>${esc(r.name)}<i class="tg mid">${esc(r.role)}</i></span><b>${fmt(r.score)}</b></li>`;
-  else h+=`<li class="${r===me?'me':''}"><b>${rkOf(r)}</b><span>${esc(r.name)}${r===me?L(' (toi)',' (you)'):''}<i class="tg ${tagK(r)}">${esc(tagTxt(r))}</i>${r.nb?`<i class="tg bd">🏅 ${r.nb}/${BADGES.length}</i>`:''}</span><b>${fmt(r.score)}</b></li>`});
+  else h+=`<li class="${r===me?'me':''}"><b>${rkOf(r)}</b><span>${teamTag(r.team||(r===me?TEAM_:''))}${esc(r.name)}${r===me?L(' (toi)',' (you)'):''}<i class="tg ${tagK(r)}">${esc(tagTxt(r))}</i>${r.nb?`<i class="tg bd">🏅 ${r.nb}/${BADGES.length}</i>`:''}</span><b>${fmt(r.score)}</b></li>`});
  $('ragsub').textContent=mi===0?L('Défends ta 1re place','Defend your #1 spot'):above?L(`Objectif : dépasser ${above.name} (+${fmt(above.score-myBest+5)} pts)`,`Goal: pass ${above.name} (+${fmt(above.score-myBest+5)} pts)`):L('Marque des points pour entrer au classement','Score points to enter the leaderboard');
  spotT=setTimeout(()=>{if(!$('rankv').hidden)$('rankv').querySelector('.card').classList.add('spot')},2600);
  $('rlist').innerHTML=h;if(err)$('rmsg').textContent=L('Classement en ligne indisponible ici : repères seulement.','Online leaderboard unavailable here: benchmarks only.');
@@ -950,7 +959,7 @@ function techEnd(){clearTimeout(tAuto);$('tcard').classList.add('out');setTimeou
 $('ttok').addEventListener('pointerdown',e=>{e.preventDefault();techCut()});$('ttok').addEventListener('click',techCut);
 $('tgo').addEventListener('click',()=>{clearTimeout(tAuto);A.click();techStep()});
 let bonusLife=0;
-function start(lv){lv=typeof lv==='number'?lv:0;if(!$('wheel').hidden&&wState<3){clearTimeout(wAuto);if(wState===2){wheelClose()}else{wState=3;$('wheel').hidden=true;lbSubmit()}}const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG})}).catch(()=>{})}catch(e){}
+function start(lv){lv=typeof lv==='number'?lv:0;if(!$('wheel').hidden&&wState<3){clearTimeout(wAuto);if(wState===2){wheelClose()}else{wState=3;$('wheel').hidden=true;lbSubmit()}}const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG,team:TEAM_||null})}).catch(()=>{})}catch(e){}
  A.unlock();A.click();objs=[];bits=[];parts=[];txts=[];bans=[];rings=[];streaks=[];paused=false;
  const tut=lv===0&&!tutDone?[[.15,'th',L('Coupe : ça va grossir !','Slash: it will grow!'),.5],[1.1,'no',L('Bruit : laisse passer','Noise: let it go'),.32],[2.1,'lg',L('Humain : ne touche pas','Human: don’t touch'),.68]]:[];if(tut.length)tutDone=true;
  bonusLife=0;const T00={...T};S={T00,n0:nOn(),bl,runB:new Set(),on:true,lvl:lv,startLvl:lv,phase:'play',lt:0,bt:0,ct:0,next:1,tut,score:0,lives:(T.lf?4:3)+bonusLife,maxL:(T.lf?4:3)+bonusLife,xp:0,hit:0,total:0,fa:0,legit:0,slow:0,xray:0,ap:0,flash:0,first:lv===0,stroke:0,maxCombo:0,approved:0,dead:-1,tail:0,plan:[],tk:-1,cause:'',streak:0,mult:1,disp:0,auto:false,autoCd:0,autoN:0,autoT:0,el:0,log:[],tl:[],bossHits:0,n:0,hFa:0,hHu:0,lbRank:'',newB:[],lvErr:0,best:best(),rec:0,wflash:0};
@@ -962,15 +971,15 @@ function postText(){const play=GAME+(EN?'?lang=en':''),win=S.cause==='win',rk=S.
 const setLi=()=>$('li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(postText());
 const sbf=(q,o={})=>fetch(SB+q,{...o,headers:{apikey:SBK,'Content-Type':'application/json',...(o.headers||{})}});
 let lbSent=false;
-async function lbTop(n,solo){const r=await sbf(`/leaderboard?select=name,score,mode,win,auto,badges,nb${solo?'&auto=eq.false':''}&order=score.desc,nb.desc,created_at.asc&limit=${n}`);if(!r.ok)throw new Error(r.status);return r.json()}
+async function lbTop(n,solo){const r=await sbf(`/leaderboard?select=name,score,mode,win,auto,badges,nb,team${solo?'&auto=eq.false':''}&order=score.desc,nb.desc,created_at.asc&limit=${n}`);if(!r.ok)throw new Error(r.status);return r.json()}
 const lbRows=rows=>rows.length?rows.map(lbRow).join(''):`<li><b></b><span>${L('Personne encore. Sois le premier !','Nobody yet. Be the first!')}</span><b></b></li>`;
 const lbHtml=(rows,me)=>lbRows(rows)+(me&&me.rank&&!rows.some(r=>r.name.toLowerCase()===PSEUDO.toLowerCase())?`<li class="gap"><b>⋮</b><span></span><b></b></li>`+lbRow(me,me.rank-1):'');
-async function lbMe(){if(!PSEUDO)return null;const r=await sbf(`/leaderboard?select=name,score,mode,win,auto,badges,nb&name=ilike.${encodeURIComponent(PSEUDO)}`);if(!r.ok)throw new Error(r.status);return (await r.json())[0]||null}
+async function lbMe(){if(!PSEUDO)return null;const r=await sbf(`/leaderboard?select=name,score,mode,win,auto,badges,nb,team&name=ilike.${encodeURIComponent(PSEUDO)}`);if(!r.ok)throw new Error(r.status);return (await r.json())[0]||null}
 async function lbAll(solo){const r=await sbf(`/leaderboard?select=score${solo?'&auto=eq.false':''}&limit=5000`);if(!r.ok)throw new Error(r.status);return (await r.json()).map(x=>x.score)}
 async function lbAbove(v){const r=await sbf(`/leaderboard?select=score&score=gt.${Math.round(v)}&limit=5000`);if(!r.ok)throw new Error(r.status);return (await r.json()).length}
 const tagK=r=>r.auto?'auto':r.mode===4?'sol':r.mode===0?'solo':'mid',tagTxt=r=>({auto:L('pilote auto','autopilot'),sol:L('avec la solution','with the solution'),solo:L('sans aide','no help'),mid:L(`${r.mode}/4 outils`,`${r.mode}/4 tools`)})[tagK(r)];
 const ordn=n=>EN?n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th'):(n===1?'1er':n+'ᵉ');
-const lbRow=(r,i)=>`<li class="${PSEUDO&&r.name.toLowerCase()===PSEUDO.toLowerCase()?'me':''}"><b>${i+1}</b><span>${esc(r.name)}<i class="tg ${tagK(r)}">${esc(tagTxt(r))}</i>${r.nb?`<i class="tg bd" title="${esc(bdNames(r.badges))}">🏅 ${r.nb}/${BADGES.length}</i>`:''}</span><b>${fmt(r.score)}</b></li>`;
+const lbRow=(r,i)=>`<li class="${PSEUDO&&r.name.toLowerCase()===PSEUDO.toLowerCase()?'me':''}"><b>${i+1}</b><span>${teamTag(r.team)}${esc(r.name)}<i class="tg ${tagK(r)}">${esc(tagTxt(r))}</i>${r.nb?`<i class="tg bd" title="${esc(bdNames(r.badges))}">🏅 ${r.nb}/${BADGES.length}</i>`:''}</span><b>${fmt(r.score)}</b></li>`;
 const LBERR=()=>L('Classement indisponible ici. Ouvre la version GitHub du jeu pour y entrer.','Leaderboard unavailable here. Open the GitHub version of the game to enter it.');
 async function lbRefresh(){try{const [rows,me,all]=await Promise.all([lbTop(5),lbMe(),lbAll()]);
  if(me){me.rank=all.filter(v=>v>me.score).length+1;S.lbRank='#'+me.rank;$('lbrank').textContent=L(`${ordn(me.rank)} sur ${all.length}`,`${ordn(me.rank)} of ${all.length}`);setLi();
@@ -979,7 +988,7 @@ async function lbRefresh(){try{const [rows,me,all]=await Promise.all([lbTop(5),l
 async function lbSubmit(){if(!PSEUDO){$('lbmsg').innerHTML=L('<button class="lk" id="lbpick">Choisis un pseudo</button> pour entrer au classement.','<button class="lk" id="lbpick">Pick a nickname</button> to enter the leaderboard.');$('lbpick').onclick=()=>show('hello');return lbRefresh()}
  if(S.score<=0){$('lbmsg').textContent=L('0 pt cette fois : marque des points pour entrer au classement.','0 pts this time: score some points to enter the leaderboard.');return lbRefresh()}
  $('lbmsg').textContent=L('Envoi de ton score…','Sending your score…');
- try{const r=await sbf('/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO,score:Math.min(15000,Math.round(S.score)),mode:nOn(),win:S.cause==='win',auto:S.real?S.real.auto:!!S.autoN,lang:LANG,badges:[...BAD].filter(id=>BADGES.some(b=>b[0]===id))})});
+ try{const r=await sbf('/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO,score:Math.min(15000,Math.round(S.score)),mode:nOn(),win:S.cause==='win',auto:S.real?S.real.auto:!!S.autoN,lang:LANG,team:TEAM_||null,badges:[...BAD].filter(id=>BADGES.some(b=>b[0]===id))})});
   if(!r.ok)throw new Error(r.status);lbSent=true;await lbRefresh();loadTop3()}
  catch(e){$('lbmsg').textContent=e instanceof TypeError?LBERR():L('Score non envoyé (deux parties trop rapprochées ?). Il comptera à la prochaine.','Score not sent (two games too close together?). The next one will count.');lbRefresh()}}
 let lbSolo=false;function podium(){const real=(TOP||[]).slice(0,3).map(r=>({name:r.name,score:r.score,nb:r.nb}));const fill=BENCH.filter(b=>!b.agent).slice().reverse().map(b=>({name:b.name,score:b.score,bench:1,role:b.role}));
@@ -1098,10 +1107,15 @@ $('lgd').innerHTML=[['solo',L('sans aide','no help'),L('aucun outil','no tools')
 const fillNm=()=>document.querySelectorAll('.nm').forEach(e=>e.textContent=NAME());fillNm();
 $('hfr').setAttribute('aria-pressed',!EN);$('hen').setAttribute('aria-pressed',EN);$('hname').value=PSEUDO;
 $('hfr').addEventListener('click',()=>{if(EN)setLang('fr')});$('hen').addEventListener('click',()=>{if(!EN)setLang('en')});
-const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');if(!PRX.test(n)){$('hmsg').textContent=L('Entre ton prénom et ton nom (2 à 28 caractères).','Enter your first and last name (2 to 28 characters).');$('hname').focus();return}
- PSEUDO=n;try{sessionStorage.setItem('astreinte-seen','1');localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);fillNm();loadTop3();show('start');go(0)};
+const hgo=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');if(!TEAM_){$('hmsg').textContent=L('Choisis ton équipe.','Pick your team.');$('tpick').classList.remove('shake');void $('tpick').offsetWidth;$('tpick').classList.add('shake');return}if(!PRX.test(n)){$('hmsg').textContent=L('Entre ton prénom et ton nom (2 à 28 caractères).','Enter your first and last name (2 to 28 characters).');$('hname').focus();return}
+ PSEUDO=n;try{localStorage.setItem('astreinte-team',TEAM_);sessionStorage.setItem('astreinte-seen','1');localStorage.setItem('astreinte-pseudo',n);localStorage.setItem('astreinte-lang',LANG)}catch(e){}A.unlock();A.combo(3);fillNm();loadTop3();show('start');go(0)};
 const chips=()=>{$('hchips').innerHTML=Array.from({length:3},()=>funny()).map(n=>`<button type="button">${esc(n)}</button>`).join('')};
 $('hchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('hname').value=b.textContent;$('hmsg').textContent='';A.unlock();A.ding(1.2);buzz(HP.tap)});
+let TEAM_='';try{TEAM_=localStorage.getItem('astreinte-team')||''}catch(e){}
+const TEAMS={mistral:['Mistral AI','#FA500F','i-mi'],clickhouse:['ClickHouse','#FAFF69','i-ch'],langfuse:['Langfuse','#EDEDED','i-lf'],eugenia:['Eugenia School','#a78bfa','']};
+const teamTag=t=>TEAMS[t]?`<i class="tm" style="--c:${TEAMS[t][1]}" title="${TEAMS[t][0]}">${TEAMS[t][2]?`<svg><use href="#${TEAMS[t][2]}"/></svg>`:'<span class="eg">E</span>'}</i>`:'';
+const tpk=()=>document.querySelectorAll('#tpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===TEAM_));tpk();
+$('tpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TEAM_=b.dataset.t;tpk();$('hmsg').textContent='';A.unlock();A.ding(1.1);buzz(HP.tap)});
 const hhi=()=>{const n=$('hname').value.trim().replace(/\s+/g,' ');$('hhi').innerHTML=n.length>=2?(PSEUDO&&n===PSEUDO?L(`Re-bonjour <b>${esc(n)}</b> 👋 C’est bien toi ? Sinon, tape ton nom.`,`Welcome back <b>${esc(n)}</b> 👋 Is that you? If not, type your name.`):L(`Bonjour <b>${esc(n)}</b> 👋 prêt·e pour ta nuit d’astreinte ?`,`Hi <b>${esc(n)}</b> 👋 ready for your night shift?`)):'';try{sessionStorage.setItem('astreinte-draft',$('hname').value)}catch(e){}};
 $('hname').addEventListener('input',()=>{$('hmsg').textContent='';hhi()});
 $('hdice').addEventListener('click',()=>{$('hname').value=funny();$('hmsg').textContent='';A.unlock();A.ding(1+Math.random()*.4);buzz(HP.tap);hhi()});$('hname').placeholder=L('Prénom Nom','First Last');

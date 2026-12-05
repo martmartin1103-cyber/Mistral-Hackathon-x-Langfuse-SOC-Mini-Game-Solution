@@ -10,7 +10,7 @@
 :root{--bg:#0b0d14;--card:#141826;--line:#252b3d;--ink:#f3f1ea;--mut:#9aa0b4;--org:#ff7a1a;--red:#ff5a3c;--grn:#4fbf6a;--gold:#ffc542}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Sora,system-ui,sans-serif;min-height:100vh}
-main{max-width:1500px;margin:0 auto;padding:28px 36px 40px;display:grid;gap:22px;grid-template-columns:1fr 360px;grid-template-areas:"head head" "kpi kpi" "board side"}
+main{max-width:1500px;margin:0 auto;padding:28px 36px 40px;display:grid;gap:22px;grid-template-columns:1fr 360px;grid-template-areas:"head head" "part part" "kpi kpi" "teams teams" "board side"}
 header{grid-area:head;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.01em}
 h1 span{color:var(--org)}
@@ -30,17 +30,35 @@ button.on{background:var(--org);border-color:var(--org);color:#111}
 .board{grid-area:board;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
 .board h2,.side h2{margin:0 0 12px;font-size:16px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 ol{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:56px 1fr auto auto auto;align-items:center;gap:14px;padding:11px 12px;border-radius:12px;font-size:24px;transition:transform .4s}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) 165px 215px 110px;align-items:center;gap:14px;padding:11px 12px;border-radius:12px;font-size:24px;transition:transform .4s}
 .row:nth-child(odd){background:#ffffff06}
 .row .rk{font:800 24px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
 .row:nth-child(1) .rk{color:var(--gold)}.row:nth-child(2) .rk{color:#d9dde8}.row:nth-child(3) .rk{color:#d4905a}
 .row .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .sc{font:800 28px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.row.hdr{font:700 12px Sora,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:4px 12px 8px;background:none!important}.row.hdr span:first-child{text-align:center}
+.row .tagc{display:flex}.row .sc{text-align:right;font:800 28px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
 .tag{font:600 13px Sora,sans-serif;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
-.bd{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:330px}.bd i{font:600 12px Sora,sans-serif;font-style:normal;background:#2b2410;color:#ffd75e;border-radius:6px;padding:2px 7px;white-space:nowrap}.bd i.n{background:none;color:var(--gold);font:800 16px 'JetBrains Mono',monospace}
+.bd{display:flex;gap:3px;flex-wrap:wrap}.bd i{font-size:11px!important;padding:1px 5px!important}.bd i{font:600 12px Sora,sans-serif;font-style:normal;background:#2b2410;color:#ffd75e;border-radius:6px;padding:2px 7px;white-space:nowrap}.bd i.n{background:none;color:var(--gold);font:800 16px 'JetBrains Mono',monospace}
 .tag.mid{color:#cfcfcf}.tag.solo{color:var(--gold);border-color:#ffc54266}.tag.auto{color:var(--grn);border-color:#4fbf6a66}.tag.sol{color:var(--org);border-color:#ff7a1a66}
 .row.new{animation:flash 2.4s ease-out}
 @keyframes flash{0%{background:#ff7a1a55;transform:scale(1.02)}100%{background:transparent;transform:none}}
+.partners{grid-area:part;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,#141826,#1a1626);border:1px solid var(--line);border-radius:16px;padding:12px 18px}
+.plab{color:var(--mut);font-size:14px;font-weight:600;margin-right:6px}
+.plogo{display:flex;align-items:center;gap:9px;font:800 19px Sora,sans-serif;color:#fff;padding:6px 14px 6px 8px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff14;box-shadow:inset 0 -3px 0 var(--c)}
+.plogo svg{width:30px;height:30px}
+.eg{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#a78bfa;color:#1a1033;font:800 17px Sora,sans-serif;flex:none}
+.teams{grid-area:teams;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.teams h2{margin:0 0 12px;font-size:16px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tcard{position:relative;border-radius:14px;padding:12px 14px;background:#0f121c;border:1px solid var(--line);overflow:hidden}
+.tcard.lead{border-color:var(--gold);box-shadow:0 0 24px #ffc54233}
+.tcard .tn{display:flex;align-items:center;gap:8px;font:800 17px Sora,sans-serif}.tcard .tn svg{width:26px;height:26px}.tcard .tn .eg{width:26px;height:26px;font-size:14px}
+.tcard .tp{font:800 36px/1.1 'JetBrains Mono',monospace;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tcard .ts{color:var(--mut);font-size:13px}
+.tbar{height:8px;border-radius:4px;background:#ffffff10;margin-top:10px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--c);border-radius:4px;transition:width .8s}
+.crown{position:absolute;top:8px;right:12px;font-size:22px}
+.tm{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;vertical-align:-4px}.tm svg{width:24px;height:24px}.tm .eg{width:24px;height:24px;font-size:13px}
+@media (max-width:980px){.tgrid{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:40px minmax(0,1fr) auto 80px}.row .bd,.row.hdr span:nth-child(4){display:none}}
 .empty{color:var(--mut);padding:30px 10px;font-size:20px;text-align:center}
 .side{grid-area:side;display:flex;flex-direction:column;gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
@@ -52,10 +70,20 @@ ol{list-style:none;margin:0;padding:0}
 .feed .t{color:var(--mut);font:500 13px 'JetBrains Mono',monospace}
 .feed b{font-family:'JetBrains Mono',monospace}
 .foot{color:var(--mut);font-size:13px}
-@media (max-width:980px){main{grid-template-columns:1fr;grid-template-areas:"head" "kpi" "board" "side";padding:18px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:38px}.row{font-size:18px}.row .sc{font-size:20px}}
+@media (max-width:980px){main{grid-template-columns:1fr;grid-template-areas:"head" "part" "kpi" "teams" "board" "side";padding:18px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:38px}.row{font-size:18px}.row .sc{font-size:20px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8205"/><stop offset="1" stop-color="#E10500"/></linearGradient>
+<symbol id="cup" viewBox="0 0 26 26"><path d="M4 9h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z" fill="#FF8205"/><path d="M18 11h2a3 3 0 0 1 0 6h-2" fill="none" stroke="#FF8205" stroke-width="2"/><path d="M8 3c-1 2 1 3 0 5M12 2c-1 2 1 3 0 5" stroke="#FFD800" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-ts" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFD800"/><circle cx="20" cy="20" r="12" fill="none" stroke="#1a1a1a" stroke-width="2.5"/><path d="M20 12v8l6 4" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-ch" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FAFF69"/><g fill="#1a1a1a"><rect x="10" y="22" width="3.5" height="8" rx="1"/><rect x="15.5" y="17" width="3.5" height="13" rx="1"/><rect x="21" y="12" width="3.5" height="18" rx="1"/><rect x="26.5" y="19" width="3.5" height="11" rx="1"/></g></symbol>
+<symbol id="i-mi" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="url(#gO)"/><path d="M9 15h15a4 4 0 1 0-4-4M9 21h21a4 4 0 1 1-4 4M9 27h10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-lf" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#EDEDED"/><path d="M10 26l7-10 7 7 6-10" stroke="#1a1a1a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><g fill="#FA500F"><circle cx="10" cy="26" r="2.6"/><circle cx="17" cy="16" r="2.6"/><circle cx="24" cy="23" r="2.6"/><circle cx="30" cy="13" r="2.6"/></g></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></symbol>
+</defs></svg>
 <main>
 <header>
   <h1>🌙 Astreinte de nuit <span>· Live</span></h1>
@@ -66,14 +94,22 @@ ol{list-style:none;margin:0;padding:0}
     <button id="bLang">EN</button>
   </div>
 </header>
+<section class="partners"><span class="plab" data-en="Hackathon Ahead of Time · with">Hackathon Ahead of Time · avec</span>
+  <div class="plogo" style="--c:#FA500F"><svg><use href="#i-mi"/></svg>Mistral AI</div>
+  <div class="plogo" style="--c:#FAFF69"><svg><use href="#i-ch"/></svg>ClickHouse</div>
+  <div class="plogo" style="--c:#EDEDED"><svg><use href="#i-lf"/></svg>Langfuse</div>
+  <div class="plogo" style="--c:#a78bfa"><span class="eg">E</span>Eugenia School</div>
+</section>
 <section class="kpis">
   <div class="kpi hot"><b id="kNow">–</b><span data-en="playing right now">en train de jouer</span></div>
   <div class="kpi"><b id="kPl">–</b><span data-en="players">joueurs</span></div>
   <div class="kpi"><b id="kGm">–</b><span data-en="games played">parties jouées</span></div>
   <div class="kpi"><b id="kRec">–</b><span id="kRecN" data-en="record">record</span></div>
 </section>
+<section class="teams"><h2 data-en="Team challenge · total points">Défi des équipes · points cumulés</h2><div class="tgrid" id="tgrid"></div></section>
 <section class="board">
   <h2 id="bt" data-en="Live leaderboard · top 10">Classement en direct · top 10</h2>
+  <div class="row hdr"><span data-en="Rank">Rang</span><span data-en="Player">Joueur</span><span data-en="Mode">Mode</span><span data-en="Achievements">Succès</span><span style="text-align:right">Score</span></div>
   <ol id="top"></ol>
 </section>
 <aside class="side">
@@ -110,6 +146,9 @@ const fmt=n=>Number(n).toLocaleString(LANG).replace(/ /g,' ');
 const tag=r=>r.auto?['auto',L('🤖 pilote auto','🤖 autopilot')]:r.mode===4?['sol',L('avec la solution','with the solution')]:r.mode===0?['solo',L('💪 sans aide','💪 no help')]:['mid',L(`${r.mode}/4 outils`,`${r.mode}/4 tools`)];
 const BN=EN?{combo4:'×4',clean:'0 error',boss:'Boss',win:'★',nohuman:'0 human',solo:'Solo',speed:'2,000',extreme:'Extreme'}:{combo4:'×4',clean:'0 faute',boss:'Boss',win:'★',nohuman:'0 humain',solo:'Solo',speed:'2 000',extreme:'Extrême'};
 const NB=Object.keys(BN).length;
+const TEAMS={mistral:['Mistral AI','#FA500F','i-mi'],clickhouse:['ClickHouse','#FAFF69','i-ch'],langfuse:['Langfuse','#EDEDED','i-lf'],eugenia:['Eugenia School','#a78bfa','']};
+const ico=t=>TEAMS[t][2]?`<svg><use href="#${TEAMS[t][2]}"/></svg>`:'<span class="eg">E</span>';
+const tmTag=t=>TEAMS[t]?`<i class="tm" title="${TEAMS[t][0]}">${ico(t)}</i>`:'';
 const ago=t=>{const s=Math.max(0,(Date.now()-new Date(t))/1000|0);return s<60?s+' s':s<3600?(s/60|0)+' min':(s/3600|0)+' h'};
 let seen=null,fails=0;
 async function tick(){
@@ -117,14 +156,18 @@ async function tick(){
   const live=new Date(Date.now()-90e3).toISOString();
   try{
     const [sc,st,act]=await Promise.all([
-      sbf('/scores?select=name,score,mode,win,auto,badges,created_at&order=created_at.desc&limit=2000'+f),
+      sbf('/scores?select=name,score,mode,win,auto,badges,team,created_at&order=created_at.desc&limit=2000'+f),
       sbf('/starts?select=name&limit=5000'+(since?'&created_at=gte.'+encodeURIComponent(since):'')),
       sbf('/starts?select=name,created_at&created_at=gte.'+encodeURIComponent(live)+'&limit=500')]);
     fails=0;$('live').classList.remove('off');
     const best=new Map();
     const bset=new Map();
     for(const r of sc){const k=r.name.toLowerCase();const b=best.get(k);if(!b||r.score>b.score||(r.score===b.score&&r.created_at<b.created_at))best.set(k,r);const u=bset.get(k)||new Set();(r.badges||[]).forEach(x=>BN[x]&&u.add(x));bset.set(k,u)}
-    for(const [k,r] of best)r.bd=[...(bset.get(k)||[])];
+    const tset=new Map();for(const r of sc){const k=r.name.toLowerCase();if(r.team&&!tset.has(k))tset.set(k,r.team)}
+    for(const [k,r] of best){r.bd=[...(bset.get(k)||[])];r.tm=tset.get(k)||''}
+    const agg={};Object.keys(TEAMS).forEach(t=>agg[t]={p:0,n:0,b:null});for(const r of best.values())if(agg[r.tm]){const a=agg[r.tm];a.p+=r.score;a.n++;if(!a.b||r.score>a.b.score)a.b=r}
+    const mx=Math.max(1,...Object.values(agg).map(a=>a.p)),ld=Object.keys(agg).sort((a,b)=>agg[b].p-agg[a].p)[0];
+    $('tgrid').innerHTML=Object.keys(TEAMS).sort((a,b)=>agg[b].p-agg[a].p).map(t=>{const a=agg[t],lead=a.p>0&&t===ld;return`<div class="tcard${lead?' lead':''}" style="--c:${TEAMS[t][1]}">${lead?'<span class="crown">👑</span>':''}<div class="tn">${ico(t)}${TEAMS[t][0]}</div><div class="tp">${fmt(a.p)}</div><div class="ts">${a.n} ${L('joueur','player')}${a.n>1?'s':''}${a.b?' · '+L('meilleur : ','best: ')+esc(a.b.name):''}</div><div class="tbar"><i style="width:${a.p/mx*100}%"></i></div></div>`}).join('');
     const rows=[...best.values()].sort((a,b)=>b.score-a.score||b.bd.length-a.bd.length||(a.created_at<b.created_at?-1:1));
     const nowSet=new Set(act.map(a=>(a.name||'?'+a.created_at).toLowerCase()));
     $('kNow').textContent=nowSet.size;
@@ -136,9 +179,9 @@ async function tick(){
     const newIds=new Set(),cur=new Set(sc.map(r=>r.name+'|'+r.created_at));
     if(seen)for(const k of cur)if(!seen.has(k))newIds.add(k);
     seen=cur;
-    $('top').innerHTML=rows.slice(0,10).map((r,i)=>{const[t,tx]=tag(r);return`<li class="row${newIds.has(r.name+'|'+r.created_at)?' new':''}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="tag ${t}">${tx}</span><span class="bd">${r.bd.length?`<i class="n">🏅 ${r.bd.length}/${NB}</i>`+Object.keys(BN).filter(x=>r.bd.includes(x)).map(x=>`<i>${esc(BN[x])}</i>`).join(''):''}</span><span class="sc">${fmt(r.score)}</span></li>`}).join('')
+    $('top').innerHTML=rows.slice(0,10).map((r,i)=>{const[t,tx]=tag(r);return`<li class="row${newIds.has(r.name+'|'+r.created_at)?' new':''}"><span class="rk">${i+1}</span><span class="nm">${tmTag(r.tm)}${esc(r.name)}</span><span class="tagc"><span class="tag ${t}">${tx}</span></span><span class="bd">${r.bd.length?`<i class="n">🏅 ${r.bd.length}/${NB}</i>`+Object.keys(BN).filter(x=>r.bd.includes(x)).map(x=>`<i>${esc(BN[x])}</i>`).join(''):''}</span><span class="sc">${fmt(r.score)}</span></li>`}).join('')
       ||`<li class="empty">${since?L('Session jury lancée : à vous de jouer ! 📱','Jury session started: your turn to play! 📱'):L('Aucun score pour l’instant','No scores yet')}</li>`;
-    $('feed').innerHTML=sc.slice(0,8).map(r=>`<li><span>${esc(r.name)} ${r.auto?'🤖':r.win?'💪':'💀'}</span><span><b>${fmt(r.score)}</b> <span class="t">${ago(r.created_at)}</span></span></li>`).join('')||`<li class="t">—</li>`;
+    $('feed').innerHTML=sc.slice(0,8).map(r=>`<li><span>${tmTag(r.team)}${esc(r.name)} ${r.auto?'🤖':r.win?'💪':'💀'}</span><span><b>${fmt(r.score)}</b> <span class="t">${ago(r.created_at)}</span></span></li>`).join('')||`<li class="t">—</li>`;
     $('foot').textContent=L('Mis à jour à ','Updated at ')+new Date().toLocaleTimeString(LANG);
   }catch(e){if(++fails>2)$('live').classList.add('off');$('foot').textContent=L('Connexion perdue, nouvel essai…','Connection lost, retrying…')}
 }
