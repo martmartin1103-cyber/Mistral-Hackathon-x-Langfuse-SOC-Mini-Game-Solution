@@ -114,7 +114,12 @@ blockquote{margin:16px 0 0;padding:0;font:700 17px/1.4 Sora,sans-serif;text-wrap
 .btn.bigcta{width:100%;min-height:74px;font-size:22px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:wpulse 1.3s ease-in-out infinite}
 .bigcta small{font:600 13px Sora,sans-serif;opacity:.85}
 .links.sec{margin-top:4px}.links.sec a,.links.sec button{font-size:13px;color:var(--mut)}
-.rkcard>*{transition:opacity .4s}.rkcard.spot>*:not(.ctaw){opacity:.28}.rkcard.spot .ctaw{transform:scale(1.04)}.rkcard.spot .bigcta{box-shadow:0 0 0 6px #ffc54266,0 0 40px #ff8205aa}
+.fb{background:linear-gradient(135deg,#2a160a,#1a1410);border:1px solid #ff820566;border-radius:14px;padding:10px 12px;margin:0 0 8px;text-align:center;animation:wpop .5s cubic-bezier(.2,1.5,.4,1) both}
+.fbq{margin:0 0 6px;font-weight:700;font-size:15px}.fbq small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.fbf{display:flex;justify-content:center;gap:6px}.fbf button{font-size:30px;line-height:1;background:none;border:0;padding:4px;cursor:pointer;filter:grayscale(1) opacity(.35);transition:filter .15s,transform .15s}
+.fbf button.on{filter:none;transform:scale(1.15)}.fbf.lock button.on{animation:fbp .5s both}@keyframes fbp{50%{transform:scale(1.45) rotate(-8deg)}}
+.fbs{margin:4px 0 0;font-size:12px;color:var(--mut);min-height:1.2em}.fb.done{border-color:#4fbf6a88}
+.rkcard>*{transition:opacity .4s}.rkcard.spot>*:not(.ctaw):not(.fb){opacity:.28}.rkcard.spot .ctaw{transform:scale(1.04)}.rkcard.spot .bigcta{box-shadow:0 0 0 6px #ffc54266,0 0 40px #ff8205aa}
 #wheel{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#3a220899,#000000e0 70%);backdrop-filter:blur(3px);padding:16px}
 #wheel[hidden]{display:none}
 .wcard{position:relative;width:min(360px,94vw);text-align:center;background:linear-gradient(#24170b,#120c06);border:2px solid #ffc542;border-radius:24px;padding:18px 16px 16px;box-shadow:0 0 0 6px #ffc54222,0 20px 60px #000;animation:wpop .55s cubic-bezier(.2,1.6,.4,1) both}
@@ -559,6 +564,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
  <div class="card rkcard">
   <p class="kick" data-en="Your ranking">Ton classement</p>
   <div class="rhead"><div class="rpos" id="rpos">…</div><div class="rwho"><b id="rname"></b><span id="rsc"></span><small id="rof"></small></div></div>
+  <div class="fb" id="fb" hidden><p class="fbq" id="fbq"></p><div class="fbf" id="fbf" role="radiogroup"></div><p class="fbs" id="fbs"></p></div>
   <p class="rlvl" id="rlvl"></p>
   <p class="rnext" id="rnext"></p>
   <ol class="lbl rlist" id="rlist"></ol>
@@ -881,8 +887,21 @@ function best(){try{return+localStorage.getItem('astreinte-best')||0}catch(e){re
 function show(id){$('vil').hidden=true;$('hero').hidden=true;['hello','start','end','credits','pause','dash','share','lbov','rankv','eli5'].forEach(k=>$(k).hidden=k!==id)}
 const BENCH=[['Pierre',250,L('stagiaire','intern')],['Paul',600,L('stagiaire','intern')],['Jacques',1200,L('analyste SOC N1','SOC analyst L1')],['Inès',2000,L('analyste SOC N2','SOC analyst L2')],['Karim',3000,L('analyste senior','senior analyst')],['Sofia',4200,L('experte SOC','SOC expert')],['Sixtine',4800,L('l’agent, pilote auto','the agent, autopilot'),1]].map(([name,score,role,agent])=>({name,score,role,agent,bench:1}));
 let rkFrom=0,spotT=0;
+const FBQ=[['fun',L('Le jeu t’a plu ?','Did you enjoy the game?')],['clear',L('Tu as compris à quoi sert Six hours ahead ?','Did you get what Six hours ahead does?')],['reco',L('Tu le conseillerais à un ami ?','Would you recommend it to a friend?')]];
+const FBL=[L('Pas du tout','Not at all'),L('Bof','Meh'),L('Moyen','OK'),L('Bien','Good'),L('Carrément !','Totally!')];
+let fbDone={};try{fbDone=JSON.parse(localStorage.getItem('astreinte-fb')||'{}')}catch(e){}
+function fbShow(){const q=FBQ.find(x=>!fbDone[x[0]]);if(!q){$('fb').hidden=true;return}$('fb').hidden=false;$('fb').classList.remove('done');
+ const i=FBQ.indexOf(q);$('fbq').innerHTML=`<small>${L('Ton avis','Your feedback')} · ${i+1}/${FBQ.length}</small>${q[1]}`;$('fbs').textContent=L('Touche une flamme','Tap a flame');
+ $('fbf').innerHTML=[1,2,3,4,5].map(n=>`<button role="radio" aria-checked="false" aria-label="${n}/5 · ${FBL[n-1]}" data-v="${n}">🔥</button>`).join('');$('fbf').dataset.q=q[0]}
+$('fbf').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(!b||$('fbf').classList.contains('lock'))return;const v=+b.dataset.v;[...$('fbf').children].forEach((x,i)=>x.classList.toggle('on',i<v));$('fbs').textContent=FBL[v-1]});
+$('fbf').addEventListener('pointerleave',()=>{if($('fbf').classList.contains('lock')||$('fb').classList.contains('done'))return;[...$('fbf').children].forEach(x=>x.classList.remove('on'));$('fbs').textContent=L('Touche une flamme','Tap a flame')});
+$('fbf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('fbf').classList.contains('lock'))return;const v=+b.dataset.v,q=$('fbf').dataset.q;
+ $('fbf').classList.add('lock');[...$('fbf').children].forEach((x,i)=>{x.classList.toggle('on',i<v);x.setAttribute('aria-checked',i===v-1);if(i<v)x.style.animationDelay=i*.06+'s'});$('fbs').textContent=FBL[v-1];A.ding(.9+v*.08);buzz(HP.tap);
+ fbDone[q]=v;try{localStorage.setItem('astreinte-fb',JSON.stringify(fbDone))}catch(e){}
+ sbf('/feedback',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,team:TEAM_||null,lang:LANG,q,v})}).catch(()=>{});
+ setTimeout(()=>{$('fbf').classList.remove('lock');if(FBQ.every(x=>fbDone[x[0]])){$('fb').classList.add('done');$('fbq').innerHTML=L('Merci pour ton avis ! 🔥','Thanks for your feedback! 🔥');$('fbf').innerHTML='';$('fbs').textContent='';setTimeout(()=>{$('fb').hidden=true},1800)}else fbShow()},700)});
 function openRank(from){rkFrom=from;show('rankv');A.click();$('rname').textContent=NAME();$('rpos').textContent='…';$('rpos').className='rpos';$('rof').textContent=L('Calcul de ta position…','Working out your position…');$('rlvl').innerHTML='';$('rnext').innerHTML='';$('rlist').innerHTML='';$('rmsg').textContent='';
- $('ragt').textContent=L('🔁 Rejouer','🔁 Play again')+(bonusLife?' · +1 ☕':'');$('ragsub').textContent=L('Nouvelle nuit, nouvelle roue bonus','New night, new bonus wheel');$('rankv').querySelector('.card').classList.remove('spot');clearTimeout(spotT);$('rli').href=$('li').href;
+ $('ragt').textContent=L('🔁 Rejouer','🔁 Play again')+(bonusLife?' · +1 ☕':'');$('ragsub').textContent=L('Nouvelle nuit, nouvelle roue bonus','New night, new bonus wheel');$('rankv').querySelector('.card').classList.remove('spot');clearTimeout(spotT);fbShow();$('rli').href=$('li').href;
  const to=S.score,t0=performance.now();const cu=n=>{const q=Math.min(1,(n-t0)/900);$('rsc').textContent=fmt(from+(to-from)*(1-Math.pow(1-q,3)))+' pts';if(q<1&&!$('rankv').hidden)requestAnimationFrame(cu);else $('rsc').textContent=fmt(to)+' pts'};requestAnimationFrame(cu)}
 async function fillRank(){let rows=[],err=0;try{const r=await sbf('/leaderboard?select=name,score,mode,win,auto,badges,nb,team&order=score.desc,nb.desc,created_at.asc&limit=1000');if(!r.ok)throw 0;rows=await r.json()}catch(e){err=1}
  const key=(PSEUDO||'').toLowerCase();let me=rows.find(r=>r.name.toLowerCase()===key);

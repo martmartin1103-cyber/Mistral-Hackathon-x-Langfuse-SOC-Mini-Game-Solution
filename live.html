@@ -69,6 +69,8 @@ ol{list-style:none;margin:0;padding:0}
 .feed li:last-child{border:0}
 .feed .t{color:var(--mut);font:500 13px 'JetBrains Mono',monospace}
 .feed b{font-family:'JetBrains Mono',monospace}
+.fbr{margin:8px 0 12px}.fbr p{margin:0 0 3px;font-size:14px;color:#d9dde8}.fbr .fl{display:flex;align-items:center;gap:8px}.fbr .fl b{font:800 20px 'JetBrains Mono',monospace;color:var(--gold)}.fbr .fl small{color:var(--mut);font-size:12px}
+.fstars{position:relative;display:inline-block;font-size:20px;letter-spacing:2px}.fstars i{font-style:normal;filter:grayscale(1) opacity(.3)}.fstars em{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;font-style:normal}
 .foot{color:var(--mut);font-size:13px}
 @media (max-width:980px){main{grid-template-columns:1fr;grid-template-areas:"head" "part" "kpi" "teams" "board" "side";padding:18px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:38px}.row{font-size:18px}.row .sc{font-size:20px}}
 </style>
@@ -119,6 +121,10 @@ ol{list-style:none;margin:0;padding:0}
     <p>martmartin1103-cyber.github.io/<br>Mistral-Hackathon-x-Langfuse-SOC-Mini-Game-Solution</p>
   </div>
   <div class="card">
+    <h2 data-en="Player feedback">Avis des joueurs</h2>
+    <div id="fbx"></div>
+  </div>
+  <div class="card">
     <h2 data-en="Latest scores">Derniers scores</h2>
     <ul class="feed" id="feed" style="list-style:none;margin:0;padding:0"></ul>
   </div>
@@ -155,10 +161,11 @@ async function tick(){
   const f=since?'&created_at=gte.'+encodeURIComponent(since):'';
   const live=new Date(Date.now()-90e3).toISOString();
   try{
-    const [sc,st,act]=await Promise.all([
+    const [sc,st,act,fbk]=await Promise.all([
       sbf('/scores?select=name,score,mode,win,auto,badges,team,created_at&order=created_at.desc&limit=2000'+f),
       sbf('/starts?select=name&limit=5000'+(since?'&created_at=gte.'+encodeURIComponent(since):'')),
-      sbf('/starts?select=name,created_at&created_at=gte.'+encodeURIComponent(live)+'&limit=500')]);
+      sbf('/starts?select=name,created_at&created_at=gte.'+encodeURIComponent(live)+'&limit=500'),
+      sbf('/feedback?select=q,v&limit=10000'+f).catch(()=>[])]);
     fails=0;$('live').classList.remove('off');
     const best=new Map();
     const bset=new Map();
@@ -182,6 +189,8 @@ async function tick(){
     $('top').innerHTML=rows.slice(0,10).map((r,i)=>{const[t,tx]=tag(r);return`<li class="row${newIds.has(r.name+'|'+r.created_at)?' new':''}"><span class="rk">${i+1}</span><span class="nm">${tmTag(r.tm)}${esc(r.name)}</span><span class="tagc"><span class="tag ${t}">${tx}</span></span><span class="bd">${r.bd.length?`<i class="n">🏅 ${r.bd.length}/${NB}</i>`+Object.keys(BN).filter(x=>r.bd.includes(x)).map(x=>`<i>${esc(BN[x])}</i>`).join(''):''}</span><span class="sc">${fmt(r.score)}</span></li>`}).join('')
       ||`<li class="empty">${since?L('Session jury lancée : à vous de jouer ! 📱','Jury session started: your turn to play! 📱'):L('Aucun score pour l’instant','No scores yet')}</li>`;
     $('feed').innerHTML=sc.slice(0,8).map(r=>`<li><span>${tmTag(r.team)}${esc(r.name)} ${r.auto?'🤖':r.win?'💪':'💀'}</span><span><b>${fmt(r.score)}</b> <span class="t">${ago(r.created_at)}</span></span></li>`).join('')||`<li class="t">—</li>`;
+    const FQ=[['fun',L('Le jeu leur a plu','They enjoyed the game')],['clear',L('Ont compris Six hours ahead','Understood Six hours ahead')],['reco',L('Le conseilleraient','Would recommend it')]];
+    $('fbx').innerHTML=FQ.map(([q,t])=>{const a=fbk.filter(x=>x.q===q),m=a.length?a.reduce((s,x)=>s+x.v,0)/a.length:0;return`<div class="fbr"><p>${t}</p><div class="fl"><span class="fstars"><i>🔥🔥🔥🔥🔥</i><em style="width:${m/5*100}%">🔥🔥🔥🔥🔥</em></span><b>${a.length?m.toFixed(1).replace('.',EN?'.':','):'–'}</b><small>/5 · ${a.length} ${L('avis','votes')}</small></div></div>`}).join('');
     $('foot').textContent=L('Mis à jour à ','Updated at ')+new Date().toLocaleTimeString(LANG);
   }catch(e){if(++fails>2)$('live').classList.add('off');$('foot').textContent=L('Connexion perdue, nouvel essai…','Connection lost, retrying…')}
 }
