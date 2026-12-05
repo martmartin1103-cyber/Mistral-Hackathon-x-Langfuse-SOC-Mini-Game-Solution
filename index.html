@@ -93,6 +93,13 @@ blockquote{margin:16px 0 0;padding:0;font:700 17px/1.4 Sora,sans-serif;text-wrap
 .gains div{text-align:center;background:#151515;border-radius:12px;padding:10px 4px}
 .gains b{display:block;font:800 22px/1.1 Sora,sans-serif;color:var(--o3);white-space:nowrap}.gains span{font-size:13px;color:var(--mut);line-height:1.25;display:block;margin-top:3px}
 .rules img{width:52px;height:46px;object-fit:contain;image-rendering:pixelated}
+#rvl{position:fixed;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2a160acc,#000000f0 70%);padding:16px}#rvl[hidden]{display:none}
+.rvc{position:relative;width:min(360px,94vw);text-align:center;padding:22px 16px}
+.rvc.in{animation:wpop .5s cubic-bezier(.2,1.6,.4,1) both}.rvc.out{animation:wout .25s ease-in forwards}
+.rvn{font:800 96px/1 'JetBrains Mono',monospace;color:#555;margin:10px 0;filter:blur(1.5px);transition:color .3s,filter .3s}
+.rvc.done .rvn{color:#ffd75e;filter:none;text-shadow:0 0 40px #ffc542aa;animation:rvp .6s cubic-bezier(.2,1.8,.4,1)}@keyframes rvp{0%{transform:scale(2.2);opacity:0}100%{transform:none;opacity:1}}
+.rvs,.rvt{margin:6px 0;font-size:17px;line-height:1.4;opacity:0}.rvs b,.rvt b{color:var(--o3)}.rvc.done .rvs{animation:fin .4s .35s forwards}.rvc.done .rvt{animation:fin .4s .8s forwards}@keyframes fin{to{opacity:1}}
+.rvc .wgo{margin-top:16px}
 #tech{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#00000088,#000000e6 70%);padding:16px;animation:tdim .35s ease-out}
 #tech[hidden]{display:none}@keyframes tdim{from{background-color:transparent;opacity:0}}
 .tcard{width:min(370px,94vw);text-align:center;background:linear-gradient(#1d1a14,#0f0d0a);border:2px solid #ffc542;border-radius:24px;padding:18px 16px 16px;box-shadow:0 0 0 6px #ffc54222,0 20px 60px #000}
@@ -379,6 +386,16 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 <div id="ach" aria-live="polite"><div class="ic" id="achi"></div><div><small data-en="Achievement unlocked">Succès débloqué</small><span id="achn"></span></div><em id="achc"></em></div>
 <div class="lvlb" id="lvlb" hidden style="display:none!important"><div class="rt"><b id="rkn">Stagiaire junior</b><span id="rkx">→ Analyste SOC N1</span></div><div class="rbar"><i id="rkf"></i></div></div>
 
+<div id="rvl" hidden role="dialog" aria-modal="true">
+ <div class="rvc" id="rvc">
+  <p class="wk" id="rvk"></p>
+  <div class="rvn" id="rvn">#?</div>
+  <p class="rvs" id="rvs"></p>
+  <p class="rvt" id="rvt"></p>
+  <div class="wconf" id="rvconf"></div>
+  <button class="btn wgo" id="rvgo" hidden></button>
+ </div>
+</div>
 <div id="wheel" hidden role="dialog" aria-modal="true" aria-label="Roue bonus">
  <div class="wcard" id="wcard">
   <p class="wk" data-en="🎁 Bonus draw">🎁 Tirage bonus</p>
@@ -643,7 +660,7 @@ const FUNNY=['Mistral Gagnant','Mistral4Dog','Mistralala','Mistral Tempête','Mi
 {const OLD=/^(ctrl alt d[ée]lice|six heures pile|little ?can+a?ry|test|croco ?dile|root canard|langfuse tonique|kitty klaus)( \d+)?$/i;
  const fun=FUNNY.map(x=>x.toLowerCase());
  if(PSEUDO&&(OLD.test(PSEUDO)||fun.includes(PSEUDO.replace(/ \d{2}$/,'').toLowerCase()))){PSEUDO='';try{localStorage.removeItem('astreinte-pseudo')}catch(e){}}}
-const funny=()=>L('Analyste ','Analyst ')+Math.floor(rnd(100,1000));
+const funny=()=>pick(['Camille','Lucas','Chloé','Hugo','Inès','Nathan','Sarah','Louis','Manon','Adam','Jade','Théo','Lina','Noah','Zoé','Yanis','Clara','Rayan','Alice','Mehdi'])+' '+pick('ABCDEFGHJKLMNPRSTV'.split(''))+'.';
 const NAME=()=>PSEUDO||L('stagiaire','intern'),nmz=t=>String(t).replace(/\{n\}/g,NAME());let TOP=[];
 const MARTIN_LI='https://www.linkedin.com/in/martin-alquier';
 const RANKS=EN?[['Junior intern',0],['SOC analyst L1',8],['SOC analyst L2',20],['Senior analyst',34],['SecOps expert',50]]:[['Stagiaire junior',0],['Analyste SOC N1',8],['Analyste SOC N2',20],['Analyste senior',34],['Expert SecOps',50]];
@@ -889,7 +906,20 @@ function beginBoss(){S.phase='boss';S.bt=BOSS_T;S.tk=-1;S.next=2.5;S.plan=[[1.8,
 function best(){try{return+localStorage.getItem('astreinte-best')||0}catch(e){return 0}}
 function show(id){$('vil').hidden=true;$('hero').hidden=true;['hello','start','end','credits','pause','dash','share','lbov','rankv','eli5'].forEach(k=>$(k).hidden=k!==id)}
 const BENCH=[['Pierre',250,L('stagiaire','intern')],['Paul',600,L('stagiaire','intern')],['Jacques',1200,L('analyste SOC N1','SOC analyst L1')],['Inès',2000,L('analyste SOC N2','SOC analyst L2')],['Karim',3000,L('analyste senior','senior analyst')],['Sofia',4200,L('experte SOC','SOC expert')],['Sixtine',4800,L('l’agent, pilote auto','the agent, autopilot'),1]].map(([name,score,role,agent])=>({name,score,role,agent,bench:1}));
-let rkFrom=0,spotT=0;
+let rkFrom=0,spotT=0,RKV={},rvT=0,rvI=0;
+function revealStart(){RKV={};const c=$('rvc');c.className='rvc in';$('rvl').hidden=false;$('rvk').textContent=L(`${NAME()}, ton classement…`,`${NAME()}, your ranking…`);$('rvs').textContent='';$('rvt').textContent='';$('rvgo').hidden=true;$('rvconf').innerHTML='';
+ const t0=performance.now();let k=0;clearInterval(rvI);
+ rvI=setInterval(()=>{k++;$('rvn').textContent='#'+Math.floor(rnd(1,99));A.tick();if(k%3===0)buzz(HP.tap);
+  if(RKV.ok&&performance.now()-t0>2600){clearInterval(rvI);revealShow()}},90)}
+function revealShow(){const c=$('rvc'),r=RKV;A.fanfare();buzz(HP.level);c.classList.add('done');
+ $('rvn').textContent=r.me?'#'+r.rank:'–';
+ $('rvk').textContent=r.me?(r.rank===1?L(`👑 Bravo ${NAME()} !`,`👑 Well done ${NAME()}!`):L(`Bravo ${NAME()} !`,`Well done ${NAME()}!`)):L(`Courage ${NAME()} !`,`Keep going ${NAME()}!`);
+ $('rvs').innerHTML=r.me?L(`Tu es <b>${r.rank===1?'1er':r.rank+'e'}</b> sur ${r.n} joueurs · <b>${fmt(S.score)} pts</b> cette partie`,`You’re <b>#${r.rank}</b> of ${r.n} players · <b>${fmt(S.score)} pts</b> this game`):L(`${fmt(S.score)} pt cette partie : marque des points pour entrer au classement.`,`${fmt(S.score)} pts this game: score points to enter the leaderboard.`);
+ $('rvt').innerHTML=L(`Ton statut : <b>${r.role}</b>`,`Your status: <b>${r.role}</b>`);
+ if(r.me&&r.rank<=10){let h='';const cols=['#FFD800','#FFAF00','#FF8205','#FA500F','#E10500','#fff','#7fd88f'];for(let i=0;i<46;i++)h+=`<i style="--x:${rnd(-170,170)}px;--y:${rnd(-260,-60)}px;--r:${rnd(-540,540)}deg;background:${pick(cols)};animation-delay:${rnd(0,.15)}s"></i>`;$('rvconf').innerHTML=h}
+ $('rvgo').hidden=false;$('rvgo').className='btn wgo pulse';$('rvgo').textContent=L('Voir le classement →','See the leaderboard →');clearTimeout(rvT);rvT=setTimeout(revealEnd,5000)}
+function revealEnd(){clearTimeout(rvT);clearInterval(rvI);if($('rvl').hidden)return;$('rvc').classList.add('out');setTimeout(()=>{$('rvl').hidden=true},260);A.click()}
+$('rvgo').addEventListener('click',revealEnd);
 const FBQ=[['fun',L('Le jeu t’a plu ?','Did you enjoy the game?')],['clear',L('Tu as compris à quoi sert Six hours ahead ?','Did you get what Six hours ahead does?')],['reco',L('Tu le conseillerais à un ami ?','Would you recommend it to a friend?')]];
 const FBL=[L('Pas du tout','Not at all'),L('Bof','Meh'),L('Moyen','OK'),L('Bien','Good'),L('Carrément !','Totally!')];
 let fbDone={};try{fbDone=JSON.parse(localStorage.getItem('astreinte-fb')||'{}')}catch(e){}
@@ -914,7 +944,7 @@ async function fillRank(){let rows=[],err=0;try{const r=await sbf('/leaderboard?
  const myBest=me?me.score:S.score,rank=me?rows.filter(r=>r.score>me.score).length+1:0;
  if(me){$('rpos').textContent='#'+rank;$('rpos').className='rpos'+(rank===1?' gold':rank<=3?' podium':'');$('rof').textContent=L(`sur ${rows.length} joueur${rows.length>1?'s':''}`,`of ${rows.length} player${rows.length>1?'s':''}`)+(myBest>S.score?L(` · ton record : ${fmt(myBest)} pts`,` · your record: ${fmt(myBest)} pts`):'');if(rank<=3){confetti(W/2,H*.2,50);A.fanfare()}}
  else{$('rpos').textContent='–';$('rof').textContent=L('0 pt : marque des points pour entrer au classement','0 pts: score some points to enter the leaderboard')}
- const passed=BENCH.filter(b=>!b.agent&&b.score<=myBest),lvl=passed[passed.length-1];
+ const passed=BENCH.filter(b=>!b.agent&&b.score<=myBest),lvl=passed[passed.length-1];RKV={rank,n:rows.length,role:lvl?lvl.role:L('stagiaire en formation','intern in training'),best:myBest,me:!!me};
  $('rlvl').innerHTML=lvl?L(`Niveau atteint : <b>${lvl.role}</b>, tu bats ${passed.map(b=>b.name).join(', ').replace(/, ([^,]*)$/,' et $1')} 🎓`,`Level reached: <b>${lvl.role}</b>, you beat ${passed.map(b=>b.name).join(', ').replace(/, ([^,]*)$/,' and $1')} 🎓`):L('Niveau : <b>stagiaire en formation</b>. Pierre, le stagiaire, fait 250 pts…','Level: <b>intern in training</b>. Pierre the intern scores 250 pts…');
  const mi=me?all.indexOf(me):-1,above=mi>0?all[mi-1]:null;
  $('rnext').innerHTML=mi===0?L('👑 <b>Tu es n°1.</b> Tout le monde te court après.','👑 <b>You’re #1.</b> Everyone is chasing you.'):above?L(`🎯 Encore <b>${fmt(above.score-myBest+5)} pts</b> pour dépasser <b>${esc(above.name)}</b>${above.bench?' ('+above.role+')':''}.`,`🎯 <b>${fmt(above.score-myBest+5)} more pts</b> to pass <b>${esc(above.name)}</b>${above.bench?' ('+above.role+')':''}.`):'';
@@ -981,7 +1011,7 @@ function techEnd(){clearTimeout(tAuto);$('tcard').classList.add('out');setTimeou
 $('ttok').addEventListener('pointerdown',e=>{e.preventDefault();techCut()});$('ttok').addEventListener('click',techCut);
 $('tgo').addEventListener('click',()=>{clearTimeout(tAuto);A.click();techStep()});
 let bonusLife=0;
-function start(lv){lv=typeof lv==='number'?lv:0;if(!$('wheel').hidden&&wState<3){clearTimeout(wAuto);if(wState===2){wheelClose()}else{wState=3;$('wheel').hidden=true;lbSubmit()}}const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG,team:TEAM_||null})}).catch(()=>{})}catch(e){}
+function start(lv){lv=typeof lv==='number'?lv:0;clearInterval(rvI);clearTimeout(rvT);$('rvl').hidden=true;if(!$('wheel').hidden&&wState<3){clearTimeout(wAuto);if(wState===2){wheelClose()}else{wState=3;$('wheel').hidden=true;lbSubmit()}}const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG,team:TEAM_||null})}).catch(()=>{})}catch(e){}
  A.unlock();A.click();objs=[];bits=[];parts=[];txts=[];bans=[];rings=[];streaks=[];paused=false;
  const tut=lv===0&&!tutDone?[[.15,'th',L('Coupe : ça va grossir !','Slash: it will grow!'),.5],[1.1,'no',L('Bruit : laisse passer','Noise: let it go'),.32],[2.1,'lg',L('Humain : ne touche pas','Human: don’t touch'),.68]]:[];if(tut.length)tutDone=true;
  bonusLife=0;const T00={...T};S={T00,n0:nOn(),bl,runB:new Set(),on:true,lvl:lv,startLvl:lv,phase:'play',lt:0,bt:0,ct:0,next:1,tut,score:0,lives:(T.lf?4:3)+bonusLife,maxL:(T.lf?4:3)+bonusLife,xp:0,hit:0,total:0,fa:0,legit:0,slow:0,xray:0,ap:0,flash:0,first:lv===0,stroke:0,maxCombo:0,approved:0,dead:-1,tail:0,plan:[],tk:-1,cause:'',streak:0,mult:1,disp:0,auto:false,autoCd:0,autoN:0,autoT:0,el:0,log:[],tl:[],bossHits:0,n:0,hFa:0,hHu:0,lbRank:'',newB:[],lvErr:0,best:best(),rec:0,wflash:0};
@@ -1088,7 +1118,7 @@ function wheelClose(){if(wState!==2)return;wState=3;clearTimeout(wAuto);const w=
   $('lres').innerHTML=L(`🎁 Roue bonus : <b>+${w[2]} pts</b>`,`🎁 Bonus wheel: <b>+${w[2]} pts</b>`);setLi()}
  else if(w[3]){bonusLife=1;$('lres').innerHTML=L('🎁 Roue bonus : <b>+1 café</b> pour ta revanche','🎁 Bonus wheel: <b>+1 coffee</b> for your rematch');$('again').textContent+=' · +1 ☕';$('again').classList.add('glow')}
  else $('lres').textContent=L('🎁 Roue bonus : raté cette fois. Rejoue pour retenter !','🎁 Bonus wheel: no luck this time. Play again to retry!');
- openRank(from0);Promise.resolve(lbSubmit()).catch(()=>{}).finally(()=>fillRank())}
+ openRank(from0);revealStart();Promise.resolve(lbSubmit()).catch(()=>{}).finally(()=>fillRank().finally(()=>{RKV.ok=1}))}
 $('wgo').addEventListener('click',()=>{if(wState===0)wheelSpin();else if(wState===2)wheelClose()});
 function pause(on){if(!S||!S.on||S.offer||S.tech)return;paused=on;$('pause').hidden=!on;if(on)A.slow()}
 $('again').addEventListener('click',()=>start(againLv));
