@@ -251,6 +251,23 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
 .hello input{width:100%;box-sizing:border-box;background:#0f0f0f;border:2px solid #3a3a3a;border-radius:12px;color:#fff;font:700 18px Sora,sans-serif;padding:13px 12px}.hello input:focus{outline:none;border-color:var(--o2)}
 .hmsg{min-height:18px;font-size:13px;color:#ff8a75;margin:6px 0 10px}
 .hi{font-size:14px;color:var(--mut);margin:8px 0 0}.hi b{color:#fff}
+.podium{background:radial-gradient(circle at 50% 0,#3a220855,#151515 70%);border:1px solid #3a2a14;border-radius:16px;padding:12px 10px 8px;margin:8px 0 12px;text-align:center}
+.podium h3{margin:0 0 10px;font:800 17px/1.2 Sora,sans-serif;color:#ffd75e}
+.pods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:end}
+.pod{display:flex;flex-direction:column;align-items:center;min-width:0;animation:podin .6s cubic-bezier(.2,1.4,.4,1) both}.pod.p1{animation-delay:.25s}.pod.p3{animation-delay:.1s}
+@keyframes podin{from{transform:translateY(30px);opacity:0}}
+.pav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 15px Sora,sans-serif;color:#111;background:linear-gradient(#ffd75e,#ff8205);margin-bottom:4px}.p1 .pav{width:50px;height:50px;font-size:18px;box-shadow:0 0 18px #ffc54299}.pav.bench{background:#2a2a2a;color:#fff;font-size:20px}
+.pnm2{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod small{font-size:11px;color:var(--mut);white-space:nowrap}
+.pstep{width:100%;margin-top:5px;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(#ff8205,#a8420a)}
+.p1 .pstep{height:74px;background:linear-gradient(#ffd75e,#e09a12)}.p2 .pstep{height:54px;background:linear-gradient(#e6e9f0,#8c93a3)}.p3 .pstep{height:40px;background:linear-gradient(#e0a070,#8a4f26)}
+.pstep span{font-size:20px;line-height:1}.pstep em{font:800 12px 'JetBrains Mono',monospace;font-style:normal;color:#111}
+.podlb{display:block;margin:6px auto 0;font-size:13px}
+.rkcard{text-align:left}.rhead{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#2a1a12,#1a1410);border:2px solid var(--o2);border-radius:16px;padding:12px 14px;margin:4px 0 10px;animation:wpop .5s cubic-bezier(.2,1.5,.4,1) both}
+.rpos{font:800 44px/1 'JetBrains Mono',monospace;color:var(--o3);min-width:2.4ch;text-align:center}.rpos.gold{color:#ffd75e;text-shadow:0 0 18px #ffc542aa}.rpos.podium{color:#e6e9f0}
+.rwho{display:flex;flex-direction:column;min-width:0}.rwho b{font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rwho span{font:800 22px 'JetBrains Mono',monospace;color:#fff}.rwho small{color:var(--mut);font-size:13px}
+.rlvl,.rnext{margin:4px 0;font-size:15px;line-height:1.35}.rlvl b,.rnext b{color:var(--o3)}
+#rankv{place-items:start center}#rankv .card{margin:auto 0}.rlist{max-height:38vh;overflow:auto;margin-top:10px;position:relative}.lbl li.bench{background:#141414;color:var(--mut);font-style:italic}.lbl li.bench b{color:var(--mut)}.lbl li.agent{background:#13261a}
+.rlg{font-size:12px;color:var(--mut);margin:6px 0 0}
 .top3{background:#151515;border:1px solid #2e2e2e;border-radius:12px;padding:10px 12px;margin:10px 0 0}.top3 h4{margin:0 0 6px;font:700 14px Sora,sans-serif;color:var(--o3)}.top3 .lbl{margin:0}
 .tg{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap;vertical-align:1px}.tg.auto{background:#3a2208;color:#FFAF00}.tg.sol{background:#13261a;color:#7fd88f}.tg.solo{background:#3a1010;color:#ff8a75}.tg.mid{background:#262626;color:#cfcfcf}.tg.bd{background:#2b2410;color:#ffd75e}
 .lbtabs{display:flex;gap:6px;margin:0 0 8px}.lbtabs button{flex:1;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:10px;color:var(--mut);font:700 13px Sora,sans-serif;padding:8px;cursor:pointer}.lbtabs button[aria-pressed=true]{color:#141414;background:var(--o2);border-color:var(--o2)}
@@ -366,6 +383,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
    <p class="kick" data-en="Six hours ahead · the mini-game">Six hours ahead · le mini-jeu</p>
    <h1 data-en="23:00, you’re on call">23:00, tu es d'astreinte</h1>
    <p class="mut" data-en="The SSH server takes thousands of intrusion attempts every night, and your phone rings at every alert.">Le serveur SSH encaisse des milliers d'intrusions chaque nuit, et ton téléphone sonne à chaque alerte.</p>
+   <div class="podium" id="podium"><h3 data-en="🏆 Can you become a SOC expert?">🏆 Arriveras-tu à devenir expert SOC ?</h3><div class="pods" id="pods"></div><button class="lk podlb" id="podlb" data-en="See the full leaderboard →">Voir tout le classement →</button></div>
    <div class="trio">
     <div class="ok"><em data-en="✓ Slash!">✓ Coupe !</em><img id="r-th" alt=""><b data-en="Red bot">Bot rouge</b><span data-en="the attack will grow">l'attaque va grossir</span></div>
     <div class="no"><em data-en="Let go">Laisse</em><img id="r-no" alt=""><b data-en="Grey ghost">Fantôme gris</b><span data-en="noise that fades">du bruit qui retombe</span></div>
@@ -435,7 +453,7 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
    <div><b id="s4">0</b><span data-en="best combo">meilleur combo</span></div>
   </div>
   <div class="badges"><h4 data-en="Achievements &lt;span id=&quot;bcount&quot;&gt;&lt;/span&gt;">Succès <span id="bcount"></span></h4><div class="bgrid" id="bgrid"></div><p class="nextb" id="bnext"></p></div>
-  <div class="links"><button id="dashb" data-en="📊 Your game dashboard">📊 Le dashboard de ta partie</button><button id="more" data-en="More about the project">En savoir plus sur le projet</button></div>
+  <div class="links"><button id="rback" data-en="🏆 My ranking">🏆 Mon classement</button><button id="dashb" data-en="📊 Your game dashboard">📊 Le dashboard de ta partie</button><button id="more" data-en="More about the project">En savoir plus sur le projet</button></div>
  </div>
 </div>
 
@@ -475,6 +493,20 @@ pre.sql{margin:0 0 10px;background:#0e0e0e;border-radius:8px;padding:10px;font:5
   <p id="vrev" hidden></p>
   <p class="best" id="best2"></p>
   <div class="links"><button id="back2" data-en="← My result">← Mon résultat</button></div>
+ </div>
+</div>
+
+<div class="ov" id="rankv" hidden>
+ <div class="card rkcard">
+  <p class="kick" data-en="Your ranking">Ton classement</p>
+  <div class="rhead"><div class="rpos" id="rpos">…</div><div class="rwho"><b id="rname"></b><span id="rsc"></span><small id="rof"></small></div></div>
+  <p class="rlvl" id="rlvl"></p>
+  <p class="rnext" id="rnext"></p>
+  <ol class="lbl rlist" id="rlist"></ol>
+  <p class="lbmsg" id="rmsg"></p>
+  <p class="rlg" data-en="🎓 = benchmark players, one per level, to see where you stand.">🎓 = joueurs repères, un par niveau, pour te situer.</p>
+  <div class="endact"><button class="btn" id="ragain">Revanche</button><a class="btn li" id="rli" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-in"/></svg><span data-en="Share">Partager</span></a></div>
+  <div class="links"><button id="rdet" data-en="📊 My game details">📊 Le détail de ma partie</button><button id="rall" data-en="🏆 Full leaderboard">🏆 Tout le classement</button></div>
  </div>
 </div>
 
@@ -787,7 +819,33 @@ function levelClear(){S.phase='clear';S.ct=1;const bonus=100*(S.lvl+1);S.score+=
 function beginLevel(){const Lv=LV[S.lvl];S.phase='play';S.lvErr=0;setTimeout(()=>say(S.lvl===0&&!nOn()?L('Mode Extrême, sans outils ? Tu me plais, {n}.','Extreme mode, no tools? I like you, {n}.'):VL['l'+S.lvl],'laugh',1),S.lvl===0&&S.tut.length?3400:600);{const d=(S.lvl===0&&S.tut.length?3400:600)+2300;hsay(()=>S.rescued?null:S.lvl===0?(nOn()?HL.l0on:HL.l0off):S.auto?HL.autoKeep:S.lvl===1?HL.auto:HL.auto2,d);if(S.lvl===0&&TOP[0]&&!S.rescued){const t=TOP[0];hsay(t.name.toLowerCase()===PSEUDO.toLowerCase()?L(`{n}, tu es n°1 avec ${fmt(t.score)} pts. Défends ta place !`,`{n}, you’re #1 with ${fmt(t.score)} pts. Defend your spot!`):L(`{n}, le record : ${fmt(t.score)} pts par ${t.name} (${tagTxt(t)}). À toi de le battre !`,`{n}, the record: ${fmt(t.score)} pts by ${t.name} (${tagTxt(t)}). Go beat it!`),d+3900)}}S.lt=0;S.tail=0;S.tk=-1;S.next=S.tut.length?3.1:.6;S.plan=Lv.pl.filter(q=>T[q[1]]);GM=Lv.g*(1+.06*(4-nOn()));G=H*1.15*GM;banner(Lv.n,Lv.sub,'#FF8205');A.combo(S.lvl+2)}
 function beginBoss(){S.phase='boss';S.bt=BOSS_T;S.tk=-1;S.next=2.5;S.plan=[[1.8,'mi'],[5.5,'ts']].filter(q=>T[q[1]]);GM=1.1*(1+.06*(4-nOn()));G=H*1.15*GM;banner(L('BOSS : le botnet','BOSS: the botnet'),L('05:30 · tape-le sans t’arrêter !','05:30 · slash it non-stop!'),'#FF5A3C');A.boom();shake(12);buzz(HP.bossIn);spawn('big');unlock('boss');say(L('Voici mon botnet. Tu ne verras pas 06:00 !','Behold my botnet. You won’t see 06:00!'),'laugh',1);hsay(S.auto?HL.bossAuto:HL.boss,1900)}
 function best(){try{return+localStorage.getItem('astreinte-best')||0}catch(e){return 0}}
-function show(id){$('vil').hidden=true;$('hero').hidden=true;['hello','start','end','credits','pause','dash','share','lbov'].forEach(k=>$(k).hidden=k!==id)}
+function show(id){$('vil').hidden=true;$('hero').hidden=true;['hello','start','end','credits','pause','dash','share','lbov','rankv'].forEach(k=>$(k).hidden=k!==id)}
+const BENCH=[['Pierre',250,L('stagiaire','intern')],['Paul',600,L('stagiaire','intern')],['Jacques',1200,L('analyste SOC N1','SOC analyst L1')],['Inès',2000,L('analyste SOC N2','SOC analyst L2')],['Karim',3000,L('analyste senior','senior analyst')],['Sofia',4200,L('experte SOC','SOC expert')],['Sixtine',4800,L('l’agent, pilote auto','the agent, autopilot'),1]].map(([name,score,role,agent])=>({name,score,role,agent,bench:1}));
+let rkFrom=0;
+function openRank(from){rkFrom=from;show('rankv');A.click();$('rname').textContent=NAME();$('rpos').textContent='…';$('rpos').className='rpos';$('rof').textContent=L('Calcul de ta position…','Working out your position…');$('rlvl').innerHTML='';$('rnext').innerHTML='';$('rlist').innerHTML='';$('rmsg').textContent='';
+ $('ragain').textContent=$('again').textContent;$('ragain').classList.toggle('glow',$('again').classList.contains('glow'));$('rli').href=$('li').href;
+ const to=S.score,t0=performance.now();const cu=n=>{const q=Math.min(1,(n-t0)/900);$('rsc').textContent=fmt(from+(to-from)*(1-Math.pow(1-q,3)))+' pts';if(q<1&&!$('rankv').hidden)requestAnimationFrame(cu);else $('rsc').textContent=fmt(to)+' pts'};requestAnimationFrame(cu)}
+async function fillRank(){let rows=[],err=0;try{const r=await sbf('/leaderboard?select=name,score,mode,win,auto,badges,nb&order=score.desc,nb.desc,created_at.asc&limit=1000');if(!r.ok)throw 0;rows=await r.json()}catch(e){err=1}
+ const key=(PSEUDO||'').toLowerCase();let me=rows.find(r=>r.name.toLowerCase()===key);
+ if(!me&&S.score>0){me={name:PSEUDO||NAME(),score:S.score,mode:nOn(),auto:false,nb:0};rows.push(me)}
+ rows.sort((a,b)=>b.score-a.score);
+ const all=[...rows,...BENCH].sort((a,b)=>b.score-a.score||(a.bench?1:0)-(b.bench?1:0));
+ const myBest=me?me.score:S.score,rank=me?rows.filter(r=>r.score>me.score).length+1:0;
+ if(me){$('rpos').textContent='#'+rank;$('rpos').className='rpos'+(rank===1?' gold':rank<=3?' podium':'');$('rof').textContent=L(`sur ${rows.length} joueur${rows.length>1?'s':''}`,`of ${rows.length} player${rows.length>1?'s':''}`)+(myBest>S.score?L(` · ton record : ${fmt(myBest)} pts`,` · your record: ${fmt(myBest)} pts`):'');if(rank<=3){confetti(W/2,H*.2,50);A.fanfare()}}
+ else{$('rpos').textContent='–';$('rof').textContent=L('0 pt : marque des points pour entrer au classement','0 pts: score some points to enter the leaderboard')}
+ const passed=BENCH.filter(b=>!b.agent&&b.score<=myBest),lvl=passed[passed.length-1];
+ $('rlvl').innerHTML=lvl?L(`Niveau atteint : <b>${lvl.role}</b>, tu bats ${passed.map(b=>b.name).join(', ').replace(/, ([^,]*)$/,' et $1')} 🎓`,`Level reached: <b>${lvl.role}</b>, you beat ${passed.map(b=>b.name).join(', ').replace(/, ([^,]*)$/,' and $1')} 🎓`):L('Niveau : <b>stagiaire en formation</b>. Pierre, le stagiaire, fait 250 pts…','Level: <b>intern in training</b>. Pierre the intern scores 250 pts…');
+ const mi=me?all.indexOf(me):-1,above=mi>0?all[mi-1]:null;
+ $('rnext').innerHTML=mi===0?L('👑 <b>Tu es n°1.</b> Tout le monde te court après.','👑 <b>You’re #1.</b> Everyone is chasing you.'):above?L(`🎯 Encore <b>${fmt(above.score-myBest+5)} pts</b> pour dépasser <b>${esc(above.name)}</b>${above.bench?' ('+above.role+')':''}.`,`🎯 <b>${fmt(above.score-myBest+5)} more pts</b> to pass <b>${esc(above.name)}</b>${above.bench?' ('+above.role+')':''}.`):'';
+ const show_=new Set();all.forEach((r,k)=>{if(r.bench||rows.indexOf(r)<3)show_.add(k)});if(mi>=0)for(let k=mi-3;k<=mi+3;k++)if(k>=0&&k<all.length)show_.add(k);
+ let h='',prev=-1,rr=0;const rkOf=r=>rows.filter(x=>x.score>r.score).length+1;
+ [...show_].sort((a,b)=>a-b).forEach(k=>{const r=all[k];if(prev>=0&&k>prev+1)h+=`<li class="gap"><b>⋮</b><span></span><b></b></li>`;prev=k;
+  if(r.bench)h+=`<li class="bench${r.agent?' agent':''}"><b>${r.agent?'🤖':'🎓'}</b><span>${esc(r.name)}<i class="tg mid">${esc(r.role)}</i></span><b>${fmt(r.score)}</b></li>`;
+  else h+=`<li class="${r===me?'me':''}"><b>${rkOf(r)}</b><span>${esc(r.name)}${r===me?L(' (toi)',' (you)'):''}<i class="tg ${tagK(r)}">${esc(tagTxt(r))}</i>${r.nb?`<i class="tg bd">🏅 ${r.nb}/${BADGES.length}</i>`:''}</span><b>${fmt(r.score)}</b></li>`});
+ $('rlist').innerHTML=h;if(err)$('rmsg').textContent=L('Classement en ligne indisponible ici : repères seulement.','Online leaderboard unavailable here: benchmarks only.');
+ const m=$('rlist').querySelector('.me'),ls=$('rlist');if(m)setTimeout(()=>ls.scrollTo({top:m.offsetTop-ls.clientHeight/2+m.offsetHeight/2,behavior:'smooth'}),400)}
+$('ragain').addEventListener('click',()=>start(againLv));$('rdet').addEventListener('click',()=>{A.click();show('end')});$('rall').addEventListener('click',()=>openLb('rankv'));$('rback').addEventListener('click',()=>{A.click();show('rankv')});
+$('rli').addEventListener('click',()=>{try{navigator.clipboard.writeText(postText())}catch(e){}});
 let bonusLife=0;
 function start(lv){lv=typeof lv==='number'?lv:0;if(!$('wheel').hidden&&wState<3){clearTimeout(wAuto);if(wState===2){wheelClose()}else{wState=3;$('wheel').hidden=true;lbSubmit()}}const bl=bonusLife;if(S&&!S.on&&!S.lot){S.lot=1;lbSubmit()}try{sbf('/starts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO||null,lang:LANG})}).catch(()=>{})}catch(e){}
  A.unlock();A.click();objs=[];bits=[];parts=[];txts=[];bans=[];rings=[];streaks=[];paused=false;
@@ -821,7 +879,11 @@ async function lbSubmit(){if(!PSEUDO){$('lbmsg').innerHTML=L('<button class="lk"
  try{const r=await sbf('/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:PSEUDO,score:Math.min(15000,Math.round(S.score)),mode:nOn(),win:S.cause==='win',auto:S.real?S.real.auto:!!S.autoN,lang:LANG,badges:[...BAD].filter(id=>BADGES.some(b=>b[0]===id))})});
   if(!r.ok)throw new Error(r.status);lbSent=true;await lbRefresh();loadTop3()}
  catch(e){$('lbmsg').textContent=e instanceof TypeError?LBERR():L('Score non envoyé (deux parties trop rapprochées ?). Il comptera à la prochaine.','Score not sent (two games too close together?). The next one will count.');lbRefresh()}}
-let lbSolo=false;async function loadTop3(){try{TOP=await lbTop(3);$('top3l').innerHTML=lbRows(TOP);$('top3').hidden=!TOP.length}catch(e){$('top3').hidden=true}}
+let lbSolo=false;function podium(){const real=(TOP||[]).slice(0,3).map(r=>({name:r.name,score:r.score,nb:r.nb}));const fill=BENCH.filter(b=>!b.agent).slice().reverse().map(b=>({name:b.name,score:b.score,bench:1,role:b.role}));
+ const top=[...real,...fill].slice(0,3).sort((a,b)=>b.score-a.score),ord=[1,0,2],med=['🥇','🥈','🥉'];
+ $('pods').innerHTML=ord.map(i=>{const r=top[i];if(!r)return'';const ini=r.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  return`<div class="pod p${i+1}"><div class="pav${r.bench?' bench':''}">${r.bench?'🎓':esc(ini)}</div><b class="pnm2">${esc(r.name)}</b><small>${r.bench?esc(r.role):fmt(r.score)+' pts'}</small><div class="pstep"><span>${med[i]}</span><em>${i+1}</em></div></div>`}).join('')}
+async function loadTop3(){try{TOP=await lbTop(3)}catch(e){TOP=[]}$('top3').hidden=true;podium()}
 async function openLb(from){if(from)back=from;show('lbov');A.click();$('tAll').setAttribute('aria-pressed',!lbSolo);$('tSolo').setAttribute('aria-pressed',lbSolo);$('lbl2').innerHTML='';$('lbme').hidden=true;$('lbmsg2').textContent=L('Chargement…','Loading…');
  try{const [rows,me,all]=await Promise.all([lbTop(20,lbSolo),lbMe(),lbAll(lbSolo)]);const mine=me&&!(lbSolo&&me.auto)?me:null;if(mine)mine.rank=all.filter(v=>v>mine.score).length+1;
   $('lbl2').innerHTML=lbHtml(rows,mine);$('lbmsg2').textContent=L(`${all.length} joueur${all.length>1?'s':''}`,`${all.length} player${all.length>1?'s':''}`);
@@ -884,14 +946,14 @@ function wheelLand(){if(wState!==1)return;wState=2;const w=wWin,c=$('wcard');$('
  else{c.classList.add('lost');A.slow()}
  $('wres').innerHTML=w[2]>=500?L(`<b class="jk">JACKPOT !</b> +${w[2]} pts`,`<b class="jk">JACKPOT!</b> +${w[2]} pts`):w[2]?L(`<b>Gagné !</b> +${w[2]} pts sur ton score`,`<b>You win!</b> +${w[2]} pts on your score`):w[3]?L('<b>Bonus !</b> Ta revanche démarre avec +1 café','<b>Bonus!</b> Your rematch starts with +1 coffee'):L('Raté… Rejoue pour retenter ta chance !','Missed… Play again to try your luck!');
  $('wgo').textContent=w[2]?L(`Récupérer +${w[2]} pts →`,`Collect +${w[2]} pts →`):w[3]?L('Garder mon café →','Keep my coffee →'):L('Voir mon score →','See my score →');$('wgo').className='btn wgo'+(w[2]||w[3]?' pulse':'');$('wgo').focus({preventScroll:true});clearTimeout(wAuto);wAuto=setTimeout(wheelClose,9000)}
-function wheelClose(){if(wState!==2)return;wState=3;clearTimeout(wAuto);const w=wWin;$('wcard').classList.add('out');setTimeout(()=>$('wheel').hidden=true,280);A.click();
+function wheelClose(){if(wState!==2)return;wState=3;clearTimeout(wAuto);const w=wWin;const from0=S.score;$('wcard').classList.add('out');setTimeout(()=>$('wheel').hidden=true,280);A.click();
  $('lotto').hidden=false;$('lotto').className='lotto '+(w[2]||w[3]?'won':'lost');
  if(w[2]){const from=S.score;S.score=Math.min(15000,S.score+w[2]);const add=S.score-from,t0=performance.now();setTimeout(()=>{$('fs').classList.add('bumpx');const cu=n=>{const q=Math.min(1,(n-t0-300)/700);if(q>0)$('fs').textContent=fmt(from+add*q)+' pts';if(q<1)requestAnimationFrame(cu);else $('fs').classList.remove('bumpx')};requestAnimationFrame(cu)},0);
   try{if(S.score>(+localStorage.getItem('astreinte-best')||0))localStorage.setItem('astreinte-best',S.score)}catch(e){}
   $('lres').innerHTML=L(`🎁 Roue bonus : <b>+${w[2]} pts</b>`,`🎁 Bonus wheel: <b>+${w[2]} pts</b>`);setLi()}
  else if(w[3]){bonusLife=1;$('lres').innerHTML=L('🎁 Roue bonus : <b>+1 café</b> pour ta revanche','🎁 Bonus wheel: <b>+1 coffee</b> for your rematch');$('again').textContent+=' · +1 ☕';$('again').classList.add('glow')}
  else $('lres').textContent=L('🎁 Roue bonus : raté cette fois. Rejoue pour retenter !','🎁 Bonus wheel: no luck this time. Play again to retry!');
- lbSubmit()}
+ openRank(from0);Promise.resolve(lbSubmit()).catch(()=>{}).finally(()=>fillRank())}
 $('wgo').addEventListener('click',()=>{if(wState===0)wheelSpin();else if(wState===2)wheelClose()});
 function pause(on){if(!S||!S.on||S.offer)return;paused=on;$('pause').hidden=!on;if(on)A.slow()}
 $('again').addEventListener('click',()=>start(againLv));
@@ -925,7 +987,7 @@ $('pz').addEventListener('click',()=>pause(true));$('resume').addEventListener('
 $('quit').addEventListener('click',()=>{paused=false;S.on=false;$('hud').hidden=true;$('prog').hidden=true;$('hpb').hidden=true;$('pyr').hidden=true;$('autob').hidden=true;$('ap').hidden=true;objs=[];GM=1;G=H*1.15;show('start');go(LS)});
 let back='start';
 const openCr=from=>{back=from;show('credits');A.click()};
-$('cr1').addEventListener('click',()=>openCr('start'));$('lb1').addEventListener('click',()=>openLb('start'));
+$('cr1').addEventListener('click',()=>openCr('start'));$('lb1').addEventListener('click',()=>openLb('start'));$('podlb').addEventListener('click',()=>openLb('start'));
 const shareGame=async b=>{const url=GAME+(EN?'?lang=en':'');A.click();try{if(navigator.share){await navigator.share({title:'Astreinte de nuit',text:L('Survis à une nuit d’astreinte SOC face au Baron Brute-Force 🌙 (1 min, sur téléphone)','Survive a SOC night shift against Baron Brute-Force 🌙 (1 min, on your phone)'),url});return}await navigator.clipboard.writeText(url);const t=b.textContent;b.textContent=L('Lien copié ✓','Link copied ✓');setTimeout(()=>b.textContent=t,1800)}catch(e){}};
 $('sg1').addEventListener('click',e=>shareGame(e.currentTarget));$('sg2').addEventListener('click',e=>shareGame(e.currentTarget));$('lb2').addEventListener('click',()=>openLb('share'));$('lbx').addEventListener('click',()=>show(back));$('tAll').addEventListener('click',()=>{lbSolo=false;openLb()});$('tSolo').addEventListener('click',()=>{lbSolo=true;openLb()});
 $('lgd').innerHTML=[['solo',L('sans aide','no help'),L('aucun outil','no tools')],['mid',L('1 à 3 outils','1 to 3 tools'),''],['sol',L('avec la solution','with the solution'),L('les 4 outils','all 4 tools')],['auto',L('pilote auto','autopilot'),L('l’agent a joué','the agent played')],['bd',`🏅 n/${BADGES.length}`,L('succès débloqués','achievements unlocked')]].map(([k,t,d])=>`<span><i class="tg ${k}">${t}</i>${d}</span>`).join('');
